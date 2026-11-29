@@ -419,6 +419,7 @@ export const ko: Messages = {
   'comment.emptyHint': '셀을 우클릭하거나 Shift+F2를 눌러 메모를 추가하세요.',
   'comment.noMatches': '일치하는 메모가 없습니다',
   'comment.jumpTooltip': '셀로 이동',
+  'comment.openList': '메모 목록',
 
   // Desktop Window Controls
   'desktop.pinWindow': '항상 위에 고정',
@@ -431,4 +432,17 @@ export const ko: Messages = {
   'desktop.dockBackShort': '도킹',
   'desktop.sidePanelTitle': '사이드 패널',
   'desktop.detachedWaiting': '메인 창에 연결 중...',
+  'desktop.recentFiles': '최근 연 파일',
+  'desktop.clearRecent': '지우기',
+  'desktop.removeFromRecent': '목록에서 제거',
+  'desktop.revealInExplorer': '폴더에서 표시',
+  'desktop.copyFilePath': '경로 복사',
+  'desktop.closeTab': '탭 닫기',
+
+  // Line Jump
+  'lineJump.placeholder': '행 이동...',
+  'lineJump.tooltip': '행으로 이동 (1–{max}, Enter로 기록 저장)',
+  'lineJump.historyTitle': '이동 기록 ({filtered}/{total})',
+  'lineJump.noHistory': '일치하는 기록 없음',
+  'lineJump.clearAria': '행 번호 지우기',
 };

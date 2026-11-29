@@ -237,17 +237,6 @@ export const RightSidePanel: React.FC<RightSidePanelProps> = ({
         <div style={{ display: 'inline-flex', alignItems: 'stretch' }}>
           <button
             type="button"
-            style={topTabStyle(activeTab === 'history')}
-            onClick={() => onSelectTab('history')}
-          >
-            <History size={13} />
-            <span>History</span>
-            {historyProps.savingSnapshot && (
-              <span style={{ fontSize: 10, fontWeight: 400, color: '#f59e0b' }}>saving...</span>
-            )}
-          </button>
-          <button
-            type="button"
             style={topTabStyle(activeTab === 'comments')}
             onClick={() => onSelectTab('comments')}
           >
@@ -256,6 +245,17 @@ export const RightSidePanel: React.FC<RightSidePanelProps> = ({
               {t('comment.tabTitle')}
               {commentsProps.comments.length > 0 ? ` (${commentsProps.comments.length})` : ''}
             </span>
+          </button>
+          <button
+            type="button"
+            style={topTabStyle(activeTab === 'history')}
+            onClick={() => onSelectTab('history')}
+          >
+            <History size={13} />
+            <span>History</span>
+            {historyProps.savingSnapshot && (
+              <span style={{ fontSize: 10, fontWeight: 400, color: '#f59e0b' }}>saving...</span>
+            )}
           </button>
           <button
             type="button"

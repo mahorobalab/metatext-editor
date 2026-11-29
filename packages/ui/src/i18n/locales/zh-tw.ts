@@ -418,6 +418,7 @@ export const zhTw: Messages = {
   'comment.emptyHint': '在儲存格上按右鍵或按 Shift+F2 新增註解。',
   'comment.noMatches': '沒有符合的註解',
   'comment.jumpTooltip': '跳至儲存格',
+  'comment.openList': '註解清單',
 
   // Desktop Window Controls
   'desktop.pinWindow': '視窗置頂',
@@ -430,4 +431,17 @@ export const zhTw: Messages = {
   'desktop.dockBackShort': '停靠',
   'desktop.sidePanelTitle': '側邊面板',
   'desktop.detachedWaiting': '正在連線主視窗...',
+  'desktop.recentFiles': '最近開啟的檔案',
+  'desktop.clearRecent': '清除',
+  'desktop.removeFromRecent': '從清單移除',
+  'desktop.revealInExplorer': '在資料夾中顯示',
+  'desktop.copyFilePath': '複製路徑',
+  'desktop.closeTab': '關閉分頁',
+
+  // Line Jump
+  'lineJump.placeholder': '跳至列...',
+  'lineJump.tooltip': '跳至指定列（1–{max}，按 Enter 儲存紀錄）',
+  'lineJump.historyTitle': '跳轉紀錄 ({filtered}/{total})',
+  'lineJump.noHistory': '無符合紀錄',
+  'lineJump.clearAria': '清除列號',
 };

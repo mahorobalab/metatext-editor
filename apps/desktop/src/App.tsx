@@ -23,6 +23,7 @@ import { useDesktopTabs } from './hooks/useDesktopTabs';
 import { useDetachedPanels } from './hooks/useDetachedPanels';
 import { DesktopTabBar } from './components/DesktopTabBar';
 import { DesktopWindowControls } from './components/DesktopWindowControls';
+import { RecentFilesCard, RecentFilesMenuSection } from './components/RecentFilesCard';
 
 export const App: React.FC = () => {
   const {
@@ -30,6 +31,7 @@ export const App: React.FC = () => {
     activeTabId,
     activeTab,
     themePref,
+    recentFiles,
     appSettings,
     editorRefs,
     activateTab,
@@ -37,6 +39,10 @@ export const App: React.FC = () => {
     handleNewTab,
     handleOpenFile,
     openFilePathsInTabs,
+    removeRecentFile,
+    clearRecentFiles,
+    revealInExplorer,
+    copyFilePath,
     saveTabAs,
     saveTabAsStream,
     handleThemeChange,
@@ -230,6 +236,15 @@ export const App: React.FC = () => {
         </span>
         {showHistoryPanel && <Check size={13} />}
       </button>
+      <RecentFilesMenuSection
+        recentFiles={recentFiles}
+        isDark={isDark}
+        border={border}
+        fg={barFg}
+        menuRowStyle={menuRowStyle}
+        onOpenFile={(p) => openFilePathsInTabs([p])}
+        onClearAll={clearRecentFiles}
+      />
     </div>
   );
 
@@ -301,6 +316,8 @@ export const App: React.FC = () => {
           onActivateTab={activateTab}
           onCloseTab={(id) => closeTab(id)}
           onNewTab={handleNewTab}
+          onRevealInExplorer={revealInExplorer}
+          onCopyFilePath={copyFilePath}
         />
 
         <div style={{ flex: 1, minHeight: 0, display: 'flex', overflow: 'hidden' }}>
@@ -568,6 +585,16 @@ export const App: React.FC = () => {
             )}
           </div>
         </div>
+        <RecentFilesCard
+          recentFiles={recentFiles}
+          isDark={isDark}
+          border={border}
+          fg={barFg}
+          onOpenFile={(p) => openFilePathsInTabs([p])}
+          onRevealInExplorer={revealInExplorer}
+          onRemoveRecent={removeRecentFile}
+          onClearAll={clearRecentFiles}
+        />
       </div>
 
       <SettingsModal

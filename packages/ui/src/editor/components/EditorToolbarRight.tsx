@@ -164,25 +164,6 @@ export const EditorToolbarRight: React.FC<EditorToolbarRightProps> = ({
     >
       <FileText size={basePx} />
     </ToolbarIconButton>
-    <ToolbarIconButton
-      isDark={isDark}
-      toolbarBorder={toolbarBorder}
-      fgColor={fgColor}
-      iconSize={iconSize}
-      active={savingSnapshot || showHistoryPanel}
-      accent={savingSnapshot ? 'amber' : 'blue'}
-      ariaLabel="History panel"
-      title={
-        savingSnapshot
-          ? 'Saving snapshot...'
-          : showHistoryPanel
-            ? 'Hide History panel'
-            : 'Show History panel'
-      }
-      onClick={onToggleHistoryPanel}
-    >
-      <History size={basePx} />
-    </ToolbarIconButton>
     <div style={{ position: 'relative', display: 'inline-flex' }}>
       <ToolbarIconButton
         isDark={isDark}
@@ -220,6 +201,25 @@ export const EditorToolbarRight: React.FC<EditorToolbarRightProps> = ({
         </span>
       )}
     </div>
+    <ToolbarIconButton
+      isDark={isDark}
+      toolbarBorder={toolbarBorder}
+      fgColor={fgColor}
+      iconSize={iconSize}
+      active={savingSnapshot || showHistoryPanel}
+      accent={savingSnapshot ? 'amber' : 'blue'}
+      ariaLabel="History panel"
+      title={
+        savingSnapshot
+          ? 'Saving snapshot...'
+          : showHistoryPanel
+            ? 'Hide History panel'
+            : 'Show History panel'
+      }
+      onClick={onToggleHistoryPanel}
+    >
+      <History size={basePx} />
+    </ToolbarIconButton>
     {onOpenExportBundle && (
       <ToolbarIconButton
         isDark={isDark}

@@ -421,6 +421,7 @@ export const es: Messages = {
   'comment.emptyHint': 'Haz clic derecho en una celda o pulsa Shift+F2 para añadir uno.',
   'comment.noMatches': 'No hay comentarios coincidentes',
   'comment.jumpTooltip': 'Ir a la celda',
+  'comment.openList': 'Lista de comentarios',
 
   // Desktop Window Controls
   'desktop.pinWindow': 'Fijar ventana siempre encima',
@@ -433,4 +434,17 @@ export const es: Messages = {
   'desktop.dockBackShort': 'Acoplar',
   'desktop.sidePanelTitle': 'Panel lateral',
   'desktop.detachedWaiting': 'Conectando con la ventana principal...',
+  'desktop.recentFiles': 'Archivos recientes',
+  'desktop.clearRecent': 'Limpiar',
+  'desktop.removeFromRecent': 'Quitar de la lista',
+  'desktop.revealInExplorer': 'Mostrar en carpeta',
+  'desktop.copyFilePath': 'Copiar ruta',
+  'desktop.closeTab': 'Cerrar pestaña',
+
+  // Line Jump
+  'lineJump.placeholder': 'Fila...',
+  'lineJump.tooltip': 'Ir a la fila (1–{max}, Enter para guardar historial)',
+  'lineJump.historyTitle': 'Historial ({filtered}/{total})',
+  'lineJump.noHistory': 'Sin historial coincidente',
+  'lineJump.clearAria': 'Borrar número de fila',
 };

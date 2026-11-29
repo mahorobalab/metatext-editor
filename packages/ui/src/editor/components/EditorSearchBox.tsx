@@ -19,6 +19,7 @@ export interface EditorSearchBoxProps {
   onPushHistory: (q: string) => void;
   onRemoveHistory: (q: string) => void;
   onClearHistory: () => void;
+  inputRef?: React.RefObject<HTMLInputElement>;
 }
 
 export const EditorSearchBox: React.FC<EditorSearchBoxProps> = ({
@@ -37,6 +38,7 @@ export const EditorSearchBox: React.FC<EditorSearchBoxProps> = ({
   onPushHistory,
   onRemoveHistory,
   onClearHistory,
+  inputRef,
 }) => {
   const { t } = useI18n();
   const isLarge = iconSize === 'large';
@@ -61,6 +63,7 @@ export const EditorSearchBox: React.FC<EditorSearchBoxProps> = ({
           }}
         />
         <input
+          ref={inputRef}
           type="text"
           value={searchQuery}
           onFocus={() => {

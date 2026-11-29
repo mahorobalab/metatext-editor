@@ -29,6 +29,7 @@ export interface DesktopAppSettings extends EditorAppSettings {
   lastDirectory?: string | null;
   lastOpenedFiles?: string[] | null;
   lastActiveFile?: string | null;
+  recentFiles?: string[] | null;
 }
 
 export interface DesktopTab {
@@ -61,6 +62,7 @@ export function useDesktopTabs() {
   const [activeTabId, setActiveTabId] = useState<string | null>(null);
   const [themePref, setThemePref] = useState<ThemePreference>('system');
   const [lastDirectory, setLastDirectory] = useState<string | undefined>(undefined);
+  const [recentFiles, setRecentFiles] = useState<string[]>([]);
   const [appSettings, setAppSettings] = useState<EditorAppSettings>({});
 
   const metaPanelSaveTimerRef = useRef<number | null>(null);
@@ -143,6 +145,52 @@ export function useDesktopTabs() {
     invoke('update_app_settings', { lastDirectory: dir }).catch(() => {});
   }, []);
 
+  const recordRecentFiles = useCallback((paths: string[]) => {
+    const valid = paths.filter((p) => typeof p === 'string' && p.trim().length > 0);
+    if (valid.length === 0) return;
+    setRecentFiles((prev) => {
+      const merged: string[] = [];
+      const seen = new Set<string>();
+      for (const p of [...valid.slice().reverse(), ...prev]) {
+        const key = normalizePathKey(p);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        merged.push(p);
+        if (merged.length >= 20) break;
+      }
+      invoke('update_app_settings', { recentFiles: merged }).catch(() => {});
+      return merged;
+    });
+  }, []);
+
+  const removeRecentFile = useCallback((targetPath: string) => {
+    const targetKey = normalizePathKey(targetPath);
+    setRecentFiles((prev) => {
+      const next = prev.filter((p) => normalizePathKey(p) !== targetKey);
+      invoke('update_app_settings', { recentFiles: next }).catch(() => {});
+      return next;
+    });
+  }, []);
+
+  const clearRecentFiles = useCallback(() => {
+    setRecentFiles([]);
+    invoke('update_app_settings', { recentFiles: [] }).catch(() => {});
+  }, []);
+
+  const revealInExplorer = useCallback((path: string) => {
+    if (!path) return;
+    void invoke('reveal_in_explorer', { path }).catch((err) => {
+      console.error('Failed to reveal in explorer:', err);
+    });
+  }, []);
+
+  const copyFilePath = useCallback((path: string) => {
+    if (!path) return;
+    void invoke('write_clipboard_text', { text: path }).catch(() => {
+      void navigator.clipboard?.writeText(path).catch(() => {});
+    });
+  }, []);
+
   const commitSaveAsDestination = useCallback(
     (tabId: string, selected: string, fileBytes: number) => {
       const currentTab = tabsRef.current.find((t) => t.id === tabId);
@@ -171,8 +219,9 @@ export function useDesktopTabs() {
       });
       setActiveTabId(tabId);
       updateLastDirectory(selected);
+      recordRecentFiles([selected]);
     },
-    [applyMemoryBudget, updateLastDirectory],
+    [applyMemoryBudget, updateLastDirectory, recordRecentFiles],
   );
 
   const saveTabAs = useCallback(
@@ -288,8 +337,9 @@ export function useDesktopTabs() {
       }
       if (targetActiveId) setActiveTabId(targetActiveId);
       updateLastDirectory(paths[activeIndex] ?? paths[paths.length - 1]!);
+      recordRecentFiles(paths);
     },
-    [updateLastDirectory, applyMemoryBudget],
+    [updateLastDirectory, recordRecentFiles, applyMemoryBudget],
   );
 
   const handleNewTab = useCallback(
@@ -364,6 +414,9 @@ export function useDesktopTabs() {
           setThemePref(settings.theme);
         }
         if (settings.lastDirectory) setLastDirectory(settings.lastDirectory);
+        if (Array.isArray(settings.recentFiles)) {
+          setRecentFiles(settings.recentFiles);
+        }
         setAppSettings({
           language: settings.language,
           defaultFontSize: settings.defaultFontSize,
@@ -530,6 +583,7 @@ export function useDesktopTabs() {
     activeTabId,
     activeTab,
     themePref,
+    recentFiles,
     appSettings,
     editorRefs,
     activateTab,
@@ -537,6 +591,10 @@ export function useDesktopTabs() {
     handleNewTab,
     handleOpenFile,
     openFilePathsInTabs,
+    removeRecentFile,
+    clearRecentFiles,
+    revealInExplorer,
+    copyFilePath,
     saveTabAs,
     saveTabAsStream,
     handleThemeChange,

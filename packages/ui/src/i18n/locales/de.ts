@@ -421,6 +421,7 @@ export const de: Messages = {
   'comment.emptyHint': 'Rechtsklick auf eine Zelle oder Shift+F2 zum Hinzufügen.',
   'comment.noMatches': 'Keine passenden Kommentare',
   'comment.jumpTooltip': 'Zur Zelle springen',
+  'comment.openList': 'Kommentarliste',
 
   // Desktop Window Controls
   'desktop.pinWindow': 'Fenster immer im Vordergrund',
@@ -433,4 +434,17 @@ export const de: Messages = {
   'desktop.dockBackShort': 'Andocken',
   'desktop.sidePanelTitle': 'Seitenleiste',
   'desktop.detachedWaiting': 'Verbinde mit Hauptfenster...',
+  'desktop.recentFiles': 'Zuletzt geöffnet',
+  'desktop.clearRecent': 'Leeren',
+  'desktop.removeFromRecent': 'Aus Liste entfernen',
+  'desktop.revealInExplorer': 'Im Ordner anzeigen',
+  'desktop.copyFilePath': 'Pfad kopieren',
+  'desktop.closeTab': 'Tab schließen',
+
+  // Line Jump
+  'lineJump.placeholder': 'Zeile...',
+  'lineJump.tooltip': 'Zur Zeile springen (1–{max}, Enter speichert Verlauf)',
+  'lineJump.historyTitle': 'Sprungverlauf ({filtered}/{total})',
+  'lineJump.noHistory': 'Kein passender Verlauf',
+  'lineJump.clearAria': 'Zeilennummer löschen',
 };

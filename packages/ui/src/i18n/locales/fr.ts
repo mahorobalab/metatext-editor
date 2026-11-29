@@ -421,6 +421,7 @@ export const fr: Messages = {
   'comment.emptyHint': 'Faites un clic droit sur une cellule ou appuyez sur Shift+F2.',
   'comment.noMatches': 'Aucun commentaire correspondant',
   'comment.jumpTooltip': 'Aller à la cellule',
+  'comment.openList': 'Liste des commentaires',
 
   // Desktop Window Controls
   'desktop.pinWindow': 'Épingler au premier plan',
@@ -433,4 +434,17 @@ export const fr: Messages = {
   'desktop.dockBackShort': 'Ancrer',
   'desktop.sidePanelTitle': 'Panneau latéral',
   'desktop.detachedWaiting': 'Connexion à la fenêtre principale...',
+  'desktop.recentFiles': 'Fichiers récents',
+  'desktop.clearRecent': 'Effacer',
+  'desktop.removeFromRecent': 'Retirer de la liste',
+  'desktop.revealInExplorer': 'Afficher dans le dossier',
+  'desktop.copyFilePath': 'Copier le chemin',
+  'desktop.closeTab': 'Fermer l’onglet',
+
+  // Line Jump
+  'lineJump.placeholder': 'Ligne...',
+  'lineJump.tooltip': 'Aller à la ligne (1–{max}, Entrée pour enregistrer)',
+  'lineJump.historyTitle': 'Historique ({filtered}/{total})',
+  'lineJump.noHistory': 'Aucun historique correspondant',
+  'lineJump.clearAria': 'Effacer le numéro de ligne',
 };

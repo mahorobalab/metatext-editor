@@ -40,6 +40,11 @@ export interface UseEditorShortcutsParams {
   startF2CellEdit: () => void;
   openCommentEditorForSelection: () => void;
   moveSelectionInRange: (direction: CellMoveDirection) => void;
+  handleToggleBold: () => void;
+  handleToggleItalic: () => void;
+  handleFocusSearch: () => void;
+  handleFocusLineJump: () => void;
+  handleFocusFilter: () => void;
 }
 
 export function useEditorShortcuts({
@@ -76,6 +81,11 @@ export function useEditorShortcuts({
   startF2CellEdit,
   openCommentEditorForSelection,
   moveSelectionInRange,
+  handleToggleBold,
+  handleToggleItalic,
+  handleFocusSearch,
+  handleFocusLineJump,
+  handleFocusFilter,
 }: UseEditorShortcutsParams) {
   useEffect(() => {
     if (!isActive) return;
@@ -109,6 +119,40 @@ export function useEditorShortcuts({
 
       if (!mod) return;
       const key = e.key.toLowerCase();
+
+      // Ctrl+F -> focus search, Ctrl+G -> focus line jump, Ctrl+L -> focus filter
+      if (!e.shiftKey && !e.altKey && key === 'f') {
+        e.preventDefault();
+        e.stopPropagation();
+        handleFocusSearch();
+        return;
+      }
+      if (!e.shiftKey && !e.altKey && key === 'g') {
+        e.preventDefault();
+        e.stopPropagation();
+        handleFocusLineJump();
+        return;
+      }
+      if (!e.shiftKey && !e.altKey && key === 'l') {
+        e.preventDefault();
+        e.stopPropagation();
+        handleFocusFilter();
+        return;
+      }
+      // Ctrl+B / Ctrl+I -> toggle Bold / Italic on selected cells, rows, or columns
+      if (!inTextInput && !e.shiftKey && !e.altKey && key === 'b') {
+        e.preventDefault();
+        e.stopPropagation();
+        handleToggleBold();
+        return;
+      }
+      if (!inTextInput && !e.shiftKey && !e.altKey && key === 'i') {
+        e.preventDefault();
+        e.stopPropagation();
+        handleToggleItalic();
+        return;
+      }
+
       // In VS Code, when the raw CSV has no edits (!dirtyCsv), VS Code won't fire saveCustomDocument.
       // Handle Ctrl+S inside the webview to flush .metatext.jsonc + record a snapshot without touching CSV mtime.
       if (hostMode === 'vscode') {
@@ -157,6 +201,11 @@ export function useEditorShortcuts({
     jumpPrevMarker,
     zoomScale,
     setZoomScale,
+    handleToggleBold,
+    handleToggleItalic,
+    handleFocusSearch,
+    handleFocusLineJump,
+    handleFocusFilter,
   ]);
 
   // Capture-phase keyboard shortcuts for Excel-like cell navigation (Tab/Enter), F2 inline edit,

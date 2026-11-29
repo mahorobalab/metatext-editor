@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MessageSquare, SendHorizontal, Trash2, X } from 'lucide-react';
+import { Bold, Italic, MessageSquare, SendHorizontal, Trash2, X } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import type { EditingCellCommentState, HoveredCellCommentState } from '../hooks/useCellComments';
+import { renderFormattedCommentText, toggleInlineMarker } from '../utils/commentFormat';
 
 export function formatCommentTimestamp(iso: string | undefined): string {
   if (!iso) return '';
@@ -63,6 +64,20 @@ export const CellCommentPopover: React.FC<CellCommentPopoverProps> = ({
   const inputBg = isDark ? '#141416' : '#ffffff';
   const canSubmit = draft.trim().length > 0 || comment.existingKey !== null;
   const updatedLabel = formatCommentTimestamp(comment.updatedAt);
+
+  const applyInlineFormat = (marker: '**' | '*') => {
+    const el = textareaRef.current;
+    const start = el ? el.selectionStart : draft.length;
+    const end = el ? el.selectionEnd : draft.length;
+    const res = toggleInlineMarker(draft, start, end, marker);
+    setDraft(res.nextText);
+    window.requestAnimationFrame(() => {
+      const target = textareaRef.current;
+      if (!target) return;
+      target.focus();
+      target.setSelectionRange(res.selectionStart, res.selectionEnd);
+    });
+  };
 
   return (
     <div
@@ -164,14 +179,24 @@ export const CellCommentPopover: React.FC<CellCommentPopoverProps> = ({
           placeholder={t('comment.placeholder')}
           rows={3}
           onKeyDown={(e) => {
+            const mod = e.ctrlKey || e.metaKey;
+            const key = e.key.toLowerCase();
             if (e.key === 'Escape') {
               e.preventDefault();
               e.stopPropagation();
               onClose();
-            } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            } else if (e.key === 'Enter' && mod) {
               e.preventDefault();
               e.stopPropagation();
               if (canSubmit) onSave(draft);
+            } else if (mod && !e.shiftKey && !e.altKey && key === 'b') {
+              e.preventDefault();
+              e.stopPropagation();
+              applyInlineFormat('**');
+            } else if (mod && !e.shiftKey && !e.altKey && key === 'i') {
+              e.preventDefault();
+              e.stopPropagation();
+              applyInlineFormat('*');
             }
           }}
           style={{
@@ -193,17 +218,61 @@ export const CellCommentPopover: React.FC<CellCommentPopoverProps> = ({
         />
       </div>
 
-      {/* Footer: optional Delete button + Ctrl+Enter hint + Excel-like Send button */}
+      {/* Footer: Bold/Italic mini buttons + optional Delete + Ctrl+Enter hint + Send button */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: 8,
+          gap: 6,
           padding: '0 10px 8px 10px',
         }}
       >
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <button
+            type="button"
+            title={`${t('common.bold')} (Ctrl+B)`}
+            aria-label={`${t('common.bold')} (Ctrl+B)`}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => applyInlineFormat('**')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 24,
+              height: 24,
+              padding: 0,
+              borderRadius: 4,
+              border: `1px solid ${toolbarBorder}`,
+              background: 'transparent',
+              color: toolbarFg,
+              cursor: 'pointer',
+            }}
+          >
+            <Bold size={12} />
+          </button>
+          <button
+            type="button"
+            title={`${t('common.italic')} (Ctrl+I)`}
+            aria-label={`${t('common.italic')} (Ctrl+I)`}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => applyInlineFormat('*')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 24,
+              height: 24,
+              padding: 0,
+              borderRadius: 4,
+              border: `1px solid ${toolbarBorder}`,
+              background: 'transparent',
+              color: toolbarFg,
+              cursor: 'pointer',
+            }}
+          >
+            <Italic size={12} />
+          </button>
           {comment.existingKey && (
             <button
               type="button"
@@ -226,33 +295,35 @@ export const CellCommentPopover: React.FC<CellCommentPopoverProps> = ({
               <span>{t('comment.deleteShort')}</span>
             </button>
           )}
-          <span style={{ fontSize: 10.5, color: mutedFg }}>Ctrl+Enter</span>
         </div>
 
-        <button
-          type="button"
-          disabled={!canSubmit}
-          title={t('comment.save')}
-          aria-label={t('comment.save')}
-          onClick={() => onSave(draft)}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 4,
-            minWidth: 34,
-            height: 28,
-            padding: '0 10px',
-            borderRadius: 5,
-            border: 'none',
-            background: canSubmit ? accent : isDark ? '#27272a' : '#e2e8f0',
-            color: canSubmit ? '#ffffff' : mutedFg,
-            cursor: canSubmit ? 'pointer' : 'default',
-            transition: 'background 0.12s ease',
-          }}
-        >
-          <SendHorizontal size={14} />
-        </button>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ fontSize: 10.5, color: mutedFg }}>Ctrl+Enter</span>
+          <button
+            type="button"
+            disabled={!canSubmit}
+            title={t('comment.save')}
+            aria-label={t('comment.save')}
+            onClick={() => onSave(draft)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 4,
+              minWidth: 34,
+              height: 28,
+              padding: '0 10px',
+              borderRadius: 5,
+              border: 'none',
+              background: canSubmit ? accent : isDark ? '#27272a' : '#e2e8f0',
+              color: canSubmit ? '#ffffff' : mutedFg,
+              cursor: canSubmit ? 'pointer' : 'default',
+              transition: 'background 0.12s ease',
+            }}
+          >
+            <SendHorizontal size={14} />
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -325,7 +396,7 @@ export const CellCommentTooltip: React.FC<CellCommentTooltipProps> = ({
           overflow: 'hidden',
         }}
       >
-        {hovered.text}
+        {renderFormattedCommentText(hovered.text)}
       </div>
     </div>
   );

@@ -212,7 +212,7 @@ export const StylePopover: React.FC<StylePopoverProps> = ({
           type="button"
           disabled={!hasStyleTarget}
           style={{ ...btnStyle, padding: '3px 8px', opacity: hasStyleTarget ? 1 : 0.45 }}
-          title={t('style.boldTooltip')}
+          title={`${t('style.boldTooltip')} (Ctrl+B)`}
           onClick={() => onApplyStyle((s) => ({ ...s, bold: !s.bold }))}
         >
           <Bold size={13} />
@@ -222,7 +222,7 @@ export const StylePopover: React.FC<StylePopoverProps> = ({
           type="button"
           disabled={!hasStyleTarget}
           style={{ ...btnStyle, padding: '3px 8px', opacity: hasStyleTarget ? 1 : 0.45 }}
-          title={t('style.italicTooltip')}
+          title={`${t('style.italicTooltip')} (Ctrl+I)`}
           onClick={() => onApplyStyle((s) => ({ ...s, italic: !s.italic }))}
         >
           <Italic size={13} />

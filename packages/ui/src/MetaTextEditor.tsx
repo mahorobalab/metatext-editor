@@ -313,9 +313,11 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
     onDirtyChange?.(dirtyCsv);
   }, [dirtyCsv, onDirtyChange]);
 
-  // Search state
+  // Search & Line Jump state
   const [searchQuery, setSearchQuery] = useState(initialViewSnapshot?.searchQuery ?? '');
   const searchHistory = useInputHistory('metatext.searchHistory');
+  const [lineJumpValue, setLineJumpValue] = useState('');
+  const lineJumpHistory = useInputHistory('metatext.lineJumpHistory');
 
   useEffect(() => {
     const trimmed = searchQuery.trim();
@@ -354,6 +356,9 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
 
   const gridRef = useRef<DataEditorRef | null>(null);
   const gridContainerRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const lineJumpInputRef = useRef<HTMLInputElement | null>(null);
+  const filterInputRef = useRef<HTMLInputElement | null>(null);
   const isActiveRef = useRef(isActive);
   isActiveRef.current = isActive;
   const visibleRegionRef = useRef<{ x: number; y: number }>({
@@ -867,6 +872,77 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
     ),
   });
 
+  const {
+    selectedColumnKeys,
+    isColumnSelectionMode,
+    selectedRowDataIndices,
+    isRowSelectionMode,
+    applyStyleToSelection,
+  } = useStyleActions({
+    csvData,
+    meta,
+    metaTextRef,
+    selection,
+    visibleColIndices,
+    viewRowIndices,
+    patchMeta,
+    scheduleMetaSave,
+  });
+
+  const handleToggleBold = useCallback(() => {
+    applyStyleToSelection((s) => ({ ...s, bold: !s.bold }));
+  }, [applyStyleToSelection]);
+
+  const handleToggleItalic = useCallback(() => {
+    applyStyleToSelection((s) => ({ ...s, italic: !s.italic }));
+  }, [applyStyleToSelection]);
+
+  const handleFocusSearch = useCallback(() => {
+    const el = searchInputRef.current;
+    if (!el) return;
+    el.focus();
+    el.select();
+  }, []);
+
+  const handleFocusLineJump = useCallback(() => {
+    const el = lineJumpInputRef.current;
+    if (!el) return;
+    el.focus();
+    el.select();
+  }, []);
+
+  const handleFocusFilter = useCallback(() => {
+    const el = filterInputRef.current;
+    if (!el) return;
+    el.focus();
+    el.select();
+  }, []);
+
+  const handleJumpToLine = useCallback(
+    (lineNumber: number, focusGrid = false) => {
+      if (viewRowIndices.length === 0) return;
+      const targetViewRow = Math.max(0, Math.min(viewRowIndices.length - 1, lineNumber - 1));
+      const targetCol = selection.current?.cell[0] ?? 0;
+      const clampedCol = Math.max(0, Math.min(Math.max(0, visibleColIndices.length - 1), targetCol));
+      setSelection({
+        columns: CompactSelection.empty(),
+        rows: CompactSelection.empty(),
+        current: {
+          cell: [clampedCol, targetViewRow],
+          range: { x: clampedCol, y: targetViewRow, width: 1, height: 1 },
+          rangeStack: [],
+        },
+      });
+      gridRef.current?.scrollTo(clampedCol, targetViewRow, 'vertical', 0, 0, {
+        vAlign: 'center',
+      });
+      if (focusGrid) {
+        gridRef.current?.focus();
+      }
+    },
+    [viewRowIndices.length, visibleColIndices.length, selection.current, setSelection, gridRef],
+  );
+
   useEditorShortcuts({
     isActive,
     hostMode,
@@ -901,23 +977,11 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
     startF2CellEdit,
     openCommentEditorForSelection,
     moveSelectionInRange,
-  });
-
-  const {
-    selectedColumnKeys,
-    isColumnSelectionMode,
-    selectedRowDataIndices,
-    isRowSelectionMode,
-    applyStyleToSelection,
-  } = useStyleActions({
-    csvData,
-    meta,
-    metaTextRef,
-    selection,
-    visibleColIndices,
-    viewRowIndices,
-    patchMeta,
-    scheduleMetaSave,
+    handleToggleBold,
+    handleToggleItalic,
+    handleFocusSearch,
+    handleFocusLineJump,
+    handleFocusFilter,
   });
 
   const {
@@ -1142,6 +1206,7 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
         fileMenuItems={fileMenuItems}
         searchQuery={searchQuery}
         onSearchQueryChange={setSearchQuery}
+        searchInputRef={searchInputRef}
         matchCount={matches.length}
         activeMatchIdx={activeMatchIdx}
         onPrevMatch={() => setActiveMatchIdx((i) => (i - 1 + matches.length) % matches.length)}
@@ -1150,6 +1215,14 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
         onPushSearchHistory={(q) => searchHistory.push(q)}
         onRemoveSearchHistory={(q) => searchHistory.remove(q)}
         onClearSearchHistory={() => searchHistory.clear()}
+        lineJumpValue={lineJumpValue}
+        onLineJumpValueChange={setLineJumpValue}
+        onJumpToLine={handleJumpToLine}
+        lineJumpHistoryItems={lineJumpHistory.items}
+        onPushLineJumpHistory={(val) => lineJumpHistory.push(val)}
+        onRemoveLineJumpHistory={(val) => lineJumpHistory.remove(val)}
+        onClearLineJumpHistory={() => lineJumpHistory.clear()}
+        lineJumpInputRef={lineJumpInputRef}
         markers={markers}
         visibleMarkerCount={markedViewRows.length}
         visibleMarkerRowSet={visibleMarkerRowSet}
@@ -1224,6 +1297,7 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
       {/* Row 2: Dedicated Filter Bar (Regex / NOT / Numeric Compare / grep -C / Dedupe / Facets / Presets) */}
       {csvData && (
         <FilterBar
+          inputRef={filterInputRef}
           query={filterQuery}
           onQueryChange={setFilterQuery}
           contextRows={filterContextRows}
@@ -1491,6 +1565,7 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
                     onPaste={(range, withStyle) => void handlePasteCells(range, withStyle)}
                     onEditComment={(range) => openCommentEditorForCell(range.x, range.y)}
                     onDeleteComment={(range) => deleteCommentForCell(range.x, range.y)}
+                    onOpenCommentList={() => setRightSidePanel('comments')}
                   />
                 );
               })()}

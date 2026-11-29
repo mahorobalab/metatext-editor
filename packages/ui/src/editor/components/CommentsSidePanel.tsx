@@ -3,6 +3,7 @@ import { Clock, MessageSquare, Pencil, Search, Trash2 } from 'lucide-react';
 import type { NormalizedCellComment } from '@metatext-editor/core';
 import { useI18n } from '../../i18n';
 import { formatCommentTimestamp } from './CellCommentPopover';
+import { renderFormattedCommentText } from '../utils/commentFormat';
 
 export interface CommentsSidePanelProps {
   isDark: boolean;
@@ -314,7 +315,7 @@ export const CommentsSidePanel: React.FC<CommentsSidePanelProps> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  {item.text}
+                  {renderFormattedCommentText(item.text)}
                 </button>
 
                 {/* Updated timestamp */}

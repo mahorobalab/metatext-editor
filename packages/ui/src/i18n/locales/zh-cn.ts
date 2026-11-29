@@ -418,6 +418,7 @@ export const zhCn: Messages = {
   'comment.emptyHint': '右键单击单元格或按 Shift+F2 添加批注。',
   'comment.noMatches': '没有匹配的批注',
   'comment.jumpTooltip': '跳转到单元格',
+  'comment.openList': '批注列表',
 
   // Desktop Window Controls
   'desktop.pinWindow': '窗口置顶',
@@ -430,4 +431,17 @@ export const zhCn: Messages = {
   'desktop.dockBackShort': '停靠',
   'desktop.sidePanelTitle': '侧边面板',
   'desktop.detachedWaiting': '正在连接主窗口...',
+  'desktop.recentFiles': '最近打开的文件',
+  'desktop.clearRecent': '清除',
+  'desktop.removeFromRecent': '从列表中移除',
+  'desktop.revealInExplorer': '在文件夹中显示',
+  'desktop.copyFilePath': '复制路径',
+  'desktop.closeTab': '关闭标签页',
+
+  // Line Jump
+  'lineJump.placeholder': '跳转行...',
+  'lineJump.tooltip': '跳转到指定行（1–{max}，按 Enter 保存历史）',
+  'lineJump.historyTitle': '跳转历史 ({filtered}/{total})',
+  'lineJump.noHistory': '无匹配历史',
+  'lineJump.clearAria': '清除行号',
 };

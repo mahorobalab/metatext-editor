@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FileSpreadsheet, Moon, Package, Plus, X } from 'lucide-react';
+import { Copy, FileSpreadsheet, FolderOpen, Moon, Package, Plus, X } from 'lucide-react';
 import { isMetaTextZipFileName } from '@metatext-editor/core';
 import { NEW_FILE_FORMAT_OPTIONS, useI18n, type NewFileFormat } from '@metatext-editor/ui';
 import type { DesktopTab } from '../hooks/useDesktopTabs';
@@ -20,6 +20,8 @@ export interface DesktopTabBarProps {
   onActivateTab: (tabId: string) => void;
   onCloseTab: (tabId: string) => void;
   onNewTab: (format?: NewFileFormat) => void;
+  onRevealInExplorer: (filePath: string) => void;
+  onCopyFilePath: (filePath: string) => void;
 }
 
 export const DesktopTabBar: React.FC<DesktopTabBarProps> = ({
@@ -36,11 +38,40 @@ export const DesktopTabBar: React.FC<DesktopTabBarProps> = ({
   onActivateTab,
   onCloseTab,
   onNewTab,
+  onRevealInExplorer,
+  onCopyFilePath,
 }) => {
   const { t } = useI18n();
   const [newMenuPos, setNewMenuPos] = useState<{ left: number; top: number } | null>(null);
+  const [tabContextMenu, setTabContextMenu] = useState<{
+    tab: DesktopTab;
+    left: number;
+    top: number;
+  } | null>(null);
   const plusBtnRef = useRef<HTMLButtonElement | null>(null);
   const newMenuRef = useRef<HTMLDivElement | null>(null);
+  const tabMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!tabContextMenu) return;
+    const onDocDown = (e: MouseEvent) => {
+      if (tabMenuRef.current && !tabMenuRef.current.contains(e.target as Node)) {
+        setTabContextMenu(null);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setTabContextMenu(null);
+      }
+    };
+    document.addEventListener('mousedown', onDocDown);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      document.removeEventListener('mousedown', onDocDown);
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
+  }, [tabContextMenu]);
 
   useEffect(() => {
     if (!newMenuPos) return;
@@ -152,6 +183,14 @@ export const DesktopTabBar: React.FC<DesktopTabBarProps> = ({
           aria-selected={isTabActive}
           title={tabTooltip}
           onClick={() => onActivateTab(tab.id)}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            setNewMenuPos(null);
+            const menuW = 210;
+            const left = Math.max(8, Math.min(e.clientX, window.innerWidth - menuW - 8));
+            const top = Math.max(36, Math.min(e.clientY, window.innerHeight - 130));
+            setTabContextMenu({ tab, left, top });
+          }}
           onMouseDown={(e) => {
             if (e.button === 1) {
               e.preventDefault();
@@ -345,6 +384,107 @@ export const DesktopTabBar: React.FC<DesktopTabBarProps> = ({
             <span style={{ fontSize: 10.5, opacity: 0.6 }}>{opt.extension}</span>
           </button>
         ))}
+      </div>
+    )}
+
+    {tabContextMenu && (
+      <div
+        ref={tabMenuRef}
+        role="menu"
+        style={{
+          position: 'fixed',
+          left: tabContextMenu.left,
+          top: tabContextMenu.top,
+          zIndex: 130,
+          width: 210,
+          padding: 4,
+          borderRadius: 6,
+          background: tabActiveBg,
+          color: barFg,
+          border: `1px solid ${border}`,
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+        }}
+      >
+        <button
+          type="button"
+          disabled={!tabContextMenu.tab.filePath}
+          onClick={() => {
+            const p = tabContextMenu.tab.filePath;
+            setTabContextMenu(null);
+            if (p) onRevealInExplorer(p);
+          }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '5px 8px',
+            borderRadius: 4,
+            border: 'none',
+            background: 'transparent',
+            color: barFg,
+            fontSize: 12,
+            opacity: tabContextMenu.tab.filePath ? 1 : 0.42,
+            cursor: tabContextMenu.tab.filePath ? 'pointer' : 'default',
+            textAlign: 'left',
+          }}
+        >
+          <FolderOpen size={13} />
+          <span>{t('desktop.revealInExplorer')}</span>
+        </button>
+        <button
+          type="button"
+          disabled={!tabContextMenu.tab.filePath}
+          onClick={() => {
+            const p = tabContextMenu.tab.filePath;
+            setTabContextMenu(null);
+            if (p) onCopyFilePath(p);
+          }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '5px 8px',
+            borderRadius: 4,
+            border: 'none',
+            background: 'transparent',
+            color: barFg,
+            fontSize: 12,
+            opacity: tabContextMenu.tab.filePath ? 1 : 0.42,
+            cursor: tabContextMenu.tab.filePath ? 'pointer' : 'default',
+            textAlign: 'left',
+          }}
+        >
+          <Copy size={13} />
+          <span>{t('desktop.copyFilePath')}</span>
+        </button>
+        <div style={{ height: 1, background: border, margin: '2px 2px' }} />
+        <button
+          type="button"
+          onClick={() => {
+            const id = tabContextMenu.tab.id;
+            setTabContextMenu(null);
+            onCloseTab(id);
+          }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '5px 8px',
+            borderRadius: 4,
+            border: 'none',
+            background: 'transparent',
+            color: barFg,
+            fontSize: 12,
+            cursor: 'pointer',
+            textAlign: 'left',
+          }}
+        >
+          <X size={13} />
+          <span>{t('desktop.closeTab')}</span>
+        </button>
       </div>
     )}
   </div>

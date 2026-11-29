@@ -40,6 +40,7 @@ export interface FilterBarProps {
   extraControls?: React.ReactNode;
   themeMode: 'light' | 'dark';
   iconSize?: ToolbarIconSize;
+  inputRef?: React.RefObject<HTMLInputElement>;
 }
 
 export const FilterBar: React.FC<FilterBarProps> = ({
@@ -63,6 +64,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   extraControls,
   themeMode,
   iconSize = 'small',
+  inputRef,
 }) => {
   const { t } = useI18n();
   const isLarge = iconSize === 'large';
@@ -164,6 +166,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         }}
       >
         <input
+          ref={inputRef}
           type="text"
           value={query}
           onFocus={() => {

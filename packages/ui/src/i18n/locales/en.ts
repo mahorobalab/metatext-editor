@@ -418,6 +418,7 @@ export const en = {
   'comment.emptyHint': 'Right-click a cell or press Shift+F2 to add a comment.',
   'comment.noMatches': 'No matching comments',
   'comment.jumpTooltip': 'Jump to cell',
+  'comment.openList': 'Comments List',
 
   // Desktop Window Controls
   'desktop.pinWindow': 'Pin window on top (Always on Top)',
@@ -430,6 +431,19 @@ export const en = {
   'desktop.dockBackShort': 'Dock',
   'desktop.sidePanelTitle': 'Side Panel',
   'desktop.detachedWaiting': 'Connecting to main window...',
+  'desktop.recentFiles': 'Recent Files',
+  'desktop.clearRecent': 'Clear',
+  'desktop.removeFromRecent': 'Remove from list',
+  'desktop.revealInExplorer': 'Show in Folder',
+  'desktop.copyFilePath': 'Copy Path',
+  'desktop.closeTab': 'Close Tab',
+
+  // Line Jump
+  'lineJump.placeholder': 'Line...',
+  'lineJump.tooltip': 'Jump to line (1–{max}, Enter to save history)',
+  'lineJump.historyTitle': 'Jump History ({filtered}/{total})',
+  'lineJump.noHistory': 'No matching history',
+  'lineJump.clearAria': 'Clear line jump input',
 } as const;
 
 export type MessageKey = keyof typeof en;

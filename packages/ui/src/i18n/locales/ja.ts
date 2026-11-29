@@ -419,6 +419,7 @@ export const ja: Messages = {
   'comment.emptyHint': 'セルを右クリック、または Shift+F2 でコメントを追加できます。',
   'comment.noMatches': '一致するコメントがありません',
   'comment.jumpTooltip': 'このセルへ移動',
+  'comment.openList': 'コメントリスト',
 
   // Desktop Window Controls
   'desktop.pinWindow': '最前面に固定',
@@ -431,4 +432,17 @@ export const ja: Messages = {
   'desktop.dockBackShort': '戻す',
   'desktop.sidePanelTitle': 'サイドパネル',
   'desktop.detachedWaiting': 'メインウィンドウと接続中...',
+  'desktop.recentFiles': '最近開いたファイル',
+  'desktop.clearRecent': '履歴をクリア',
+  'desktop.removeFromRecent': '履歴から削除',
+  'desktop.revealInExplorer': 'フォルダで表示',
+  'desktop.copyFilePath': 'パスをコピー',
+  'desktop.closeTab': 'タブを閉じる',
+
+  // Line Jump
+  'lineJump.placeholder': '行へ移動...',
+  'lineJump.tooltip': '指定行へジャンプ（1〜{max}、Enterで履歴保存）',
+  'lineJump.historyTitle': '移動履歴 ({filtered}/{total})',
+  'lineJump.noHistory': '一致する履歴がありません',
+  'lineJump.clearAria': '行番号をクリア',
 };

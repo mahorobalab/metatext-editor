@@ -1,5 +1,5 @@
 import React from 'react';
-import { ClipboardPaste, Copy, MessageSquarePlus, MessageSquareText, Palette, Trash2 } from 'lucide-react';
+import { ClipboardPaste, Copy, MessageSquare, MessageSquarePlus, MessageSquareText, Palette, Trash2 } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import type { CellContextMenuState, CellRangeRect } from '../types';
 
@@ -17,6 +17,7 @@ export interface CellContextMenuProps {
   onPaste: (range: CellRangeRect, withStyle: boolean) => void;
   onEditComment?: (range: CellRangeRect) => void;
   onDeleteComment?: (range: CellRangeRect) => void;
+  onOpenCommentList?: () => void;
   onClose: () => void;
 }
 
@@ -34,6 +35,7 @@ export const CellContextMenu: React.FC<CellContextMenuProps> = ({
   onPaste,
   onEditComment,
   onDeleteComment,
+  onOpenCommentList,
   onClose,
 }) => {
   const { t } = useI18n();
@@ -165,6 +167,21 @@ export const CellContextMenu: React.FC<CellContextMenuProps> = ({
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
                 <Trash2 size={13} />
                 <span>{t('comment.delete')}</span>
+              </span>
+            </button>
+          )}
+          {onOpenCommentList && (
+            <button
+              type="button"
+              style={ctxItemStyle(false)}
+              onClick={() => {
+                onClose();
+                onOpenCommentList();
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                <MessageSquare size={13} />
+                <span>{t('comment.openList')}</span>
               </span>
             </button>
           )}

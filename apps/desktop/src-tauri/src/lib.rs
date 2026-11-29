@@ -61,6 +61,8 @@ struct AppSettings {
     #[serde(default)]
     last_active_file: Option<String>,
     #[serde(default)]
+    recent_files: Vec<String>,
+    #[serde(default)]
     history_enabled: Option<bool>,
     #[serde(default)]
     history_retention_mode: Option<String>,
@@ -94,6 +96,7 @@ impl Default for AppSettings {
             reopen_last_files: None,
             last_opened_files: None,
             last_active_file: None,
+            recent_files: Vec::new(),
             history_enabled: None,
             history_retention_mode: None,
             history_max_count: None,
@@ -236,6 +239,7 @@ fn get_app_settings(state: tauri::State<'_, SettingsStore>) -> AppSettings {
             settings.last_active_file = None;
         }
     }
+    settings.recent_files.retain(|p| Path::new(p).is_file());
     settings
 }
 
@@ -257,6 +261,7 @@ fn update_app_settings(
     reopen_last_files: Option<bool>,
     last_opened_files: Option<Vec<String>>,
     last_active_file: Option<String>,
+    recent_files: Option<Vec<String>>,
     history_enabled: Option<bool>,
     history_retention_mode: Option<String>,
     history_max_count: Option<u32>,
@@ -327,6 +332,25 @@ fn update_app_settings(
         }
         if let Some(active) = last_active_file {
             data.last_active_file = if active.is_empty() { None } else { Some(active) };
+        }
+        if let Some(recent) = recent_files {
+            let mut deduped: Vec<String> = Vec::new();
+            for p in recent {
+                if p.trim().is_empty() {
+                    continue;
+                }
+                let norm = p.replace('\\', "/").to_lowercase();
+                if !deduped
+                    .iter()
+                    .any(|existing| existing.replace('\\', "/").to_lowercase() == norm)
+                {
+                    deduped.push(p);
+                    if deduped.len() >= 20 {
+                        break;
+                    }
+                }
+            }
+            data.recent_files = deduped;
         }
         if let Some(he) = history_enabled {
             data.history_enabled = Some(he);
@@ -869,6 +893,45 @@ async fn close_detached_panel(app: tauri::AppHandle, panel_id: String) -> Result
     detached::close_detached_panel(&app, &panel_id)
 }
 
+#[tauri::command]
+fn reveal_in_explorer(path: String) -> Result<(), String> {
+    let target = Path::new(&path);
+    #[cfg(target_os = "windows")]
+    {
+        if target.exists() {
+            std::process::Command::new("explorer")
+                .arg(format!("/select,{}", path))
+                .spawn()
+                .map_err(|e| format!("Failed to open Explorer: {e}"))?;
+        } else if let Some(parent) = target.parent() {
+            std::process::Command::new("explorer")
+                .arg(parent)
+                .spawn()
+                .map_err(|e| format!("Failed to open Explorer: {e}"))?;
+        } else {
+            return Err("File path does not exist".to_string());
+        }
+        Ok(())
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .args(["-R", &path])
+            .spawn()
+            .map_err(|e| format!("Failed to reveal in Finder: {e}"))?;
+        Ok(())
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        let dir = target.parent().unwrap_or(target);
+        std::process::Command::new("xdg-open")
+            .arg(dir)
+            .spawn()
+            .map_err(|e| format!("Failed to open file manager: {e}"))?;
+        Ok(())
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -923,6 +986,7 @@ pub fn run() {
             set_always_on_top,
             open_detached_panel,
             close_detached_panel,
+            reveal_in_explorer,
             get_initial_file,
             load_csv_bytes,
             read_file_append,

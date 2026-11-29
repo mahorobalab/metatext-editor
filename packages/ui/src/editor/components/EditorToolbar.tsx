@@ -16,6 +16,7 @@ import type { NewFileFormat } from '../../newFileTemplates';
 import { useI18n } from '../../i18n';
 import { MarkerControls } from '../../MarkerControls';
 import { EditorSearchBox } from './EditorSearchBox';
+import { EditorLineJumpBox } from './EditorLineJumpBox';
 import { EditorToolbarRight } from './EditorToolbarRight';
 import { FileMenuPopover } from './FileMenuPopover';
 import { StylePopover } from './StylePopover';
@@ -53,6 +54,7 @@ export interface EditorToolbarProps {
   fileMenuItems?: React.ReactNode;
   searchQuery: string;
   onSearchQueryChange: (q: string) => void;
+  searchInputRef?: React.RefObject<HTMLInputElement>;
   matchCount: number;
   activeMatchIdx: number;
   onPrevMatch: () => void;
@@ -61,6 +63,14 @@ export interface EditorToolbarProps {
   onPushSearchHistory: (q: string) => void;
   onRemoveSearchHistory: (q: string) => void;
   onClearSearchHistory: () => void;
+  lineJumpValue: string;
+  onLineJumpValueChange: (val: string) => void;
+  onJumpToLine: (lineNumber: number, focusGrid?: boolean) => void;
+  lineJumpHistoryItems: string[];
+  onPushLineJumpHistory: (val: string) => void;
+  onRemoveLineJumpHistory: (val: string) => void;
+  onClearLineJumpHistory: () => void;
+  lineJumpInputRef?: React.RefObject<HTMLInputElement>;
   markers: RowMarker[];
   visibleMarkerCount: number;
   visibleMarkerRowSet: Set<number>;
@@ -227,7 +237,27 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
       onPushHistory={p.onPushSearchHistory}
       onRemoveHistory={p.onRemoveSearchHistory}
       onClearHistory={p.onClearSearchHistory}
+      inputRef={p.searchInputRef}
     />
+
+    {p.csvData && (
+      <EditorLineJumpBox
+        isDark={p.isDark}
+        toolbarBorder={p.toolbarBorder}
+        toolbarFg={p.toolbarFg}
+        btnStyle={p.btnStyle}
+        iconSize={p.iconSize}
+        totalRows={p.viewRowIndices.length}
+        value={p.lineJumpValue}
+        onValueChange={p.onLineJumpValueChange}
+        onJumpToLine={p.onJumpToLine}
+        historyItems={p.lineJumpHistoryItems}
+        onPushHistory={p.onPushLineJumpHistory}
+        onRemoveHistory={p.onRemoveLineJumpHistory}
+        onClearHistory={p.onClearLineJumpHistory}
+        inputRef={p.lineJumpInputRef}
+      />
+    )}
 
     <EditorToolbarRight
       isDark={p.isDark}
