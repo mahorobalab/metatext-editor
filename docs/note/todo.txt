@@ -8,7 +8,7 @@
 ・ヘルプ用スクリーンショット
     対応言語のヘルプページ
 
-・SchemaStore に登録
+・SchemaStore に登録 2026/11/29 承認待ち
     → docs\plan\json.schemastore.org
     json.schemastore.org
 

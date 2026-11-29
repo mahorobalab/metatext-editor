@@ -1,9 +1,11 @@
-const CACHE_NAME = 'metatext-web-v5';
+const CACHE_NAME = 'metatext-web-v6';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
