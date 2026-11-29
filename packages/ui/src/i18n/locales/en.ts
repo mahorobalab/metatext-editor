@@ -363,6 +363,9 @@ export const en = {
   'about.shortcutZoom': 'Zoom grid in/out / reset 100%',
   'about.shortcutSave': 'Save file',
   'about.shortcutUndo': 'Undo / Redo',
+  'about.shortcutComment': 'Add / Edit cell comment',
+  'about.shortcutBoldItalic': 'Toggle Bold / Italic',
+  'about.shortcutSearchJumpFilter': 'Search / Jump to line / Filter',
   'about.website': 'Website',
   'about.licenseFooter':
     'Licensed under the MIT License · © 2026 MahorobaLab. The MetaText Editor name and official icons are assets of MahorobaLab.',

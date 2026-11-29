@@ -364,6 +364,9 @@ export const ja: Messages = {
   'about.shortcutZoom': 'グリッド拡大・縮小 / 100% リセット',
   'about.shortcutSave': 'ファイルを保存',
   'about.shortcutUndo': '元に戻す / やり直し',
+  'about.shortcutComment': 'セルコメントを追加 / 編集',
+  'about.shortcutBoldItalic': '太字 / 斜体を切替',
+  'about.shortcutSearchJumpFilter': '検索 / 行へ移動 / フィルタ',
   'about.website': 'ウェブサイト',
   'about.licenseFooter':
     'MIT ライセンスで公開されています · © 2026 MahorobaLab. MetaText Editor の名称および公式アイコンは MahorobaLab の資産です。',

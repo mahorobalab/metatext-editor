@@ -357,6 +357,9 @@ export const zhCn: Messages = {
   'about.shortcutZoom': '缩放网格 / 重置为 100%',
   'about.shortcutSave': '保存文件',
   'about.shortcutUndo': '撤销 / 重做',
+  'about.shortcutComment': '添加 / 编辑单元格批注',
+  'about.shortcutBoldItalic': '切换粗体 / 斜体',
+  'about.shortcutSearchJumpFilter': '搜索 / 跳转行 / 筛选',
   'about.website': '官方网站',
   'about.licenseFooter':
     '基于 MIT 许可证开源 · © 2026 MahorobaLab。MetaText Editor 名称及官方图标归 MahorobaLab 所有。',

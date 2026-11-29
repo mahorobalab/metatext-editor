@@ -360,6 +360,9 @@ export const de: Messages = {
   'about.shortcutZoom': 'Tabelle zoomen / auf 100% zurücksetzen',
   'about.shortcutSave': 'Datei speichern',
   'about.shortcutUndo': 'Rückgängig / Wiederholen',
+  'about.shortcutComment': 'Zellkommentar hinzufügen / bearbeiten',
+  'about.shortcutBoldItalic': 'Fett / Kursiv umschalten',
+  'about.shortcutSearchJumpFilter': 'Suche / Zeile springen / Filter',
   'about.website': 'Webseite',
   'about.licenseFooter':
     'Lizenziert unter der MIT-Lizenz · © 2026 MahorobaLab. Name und offizielle Symbole von MetaText Editor sind Eigentum von MahorobaLab.',

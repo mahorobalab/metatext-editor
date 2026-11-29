@@ -120,7 +120,10 @@ export const AboutModal: React.FC<AboutModalProps> = ({
 
   const shortcuts: Array<[string, string]> = [
     ['F2', t('about.shortcutEdit')],
+    ['Shift+F2', t('about.shortcutComment')],
     ['Tab / Enter', t('about.shortcutMove')],
+    ['Ctrl+B / Ctrl+I', t('about.shortcutBoldItalic')],
+    ['Ctrl+F / Ctrl+G / Ctrl+L', t('about.shortcutSearchJumpFilter')],
     ['Ctrl+M / Ctrl+F2', t('about.shortcutMarker')],
     ['Alt+F2 / Alt+Shift+F2', t('about.shortcutJumpMarker')],
     ['Ctrl+Wheel / Ctrl+0', t('about.shortcutZoom')],

@@ -358,6 +358,9 @@ export const ko: Messages = {
   'about.shortcutZoom': '그리드 확대/축소 / 100% 초기화',
   'about.shortcutSave': '파일 저장',
   'about.shortcutUndo': '실행 취소 / 다시 실행',
+  'about.shortcutComment': '셀 메모 추가 / 편집',
+  'about.shortcutBoldItalic': '굵게 / 기울임꼴 전환',
+  'about.shortcutSearchJumpFilter': '검색 / 줄 이동 / 필터',
   'about.website': '웹사이트',
   'about.licenseFooter':
     'MIT 라이선스 하에 배포됨 · © 2026 MahorobaLab. MetaText Editor 이름 및 공식 아이콘은 MahorobaLab의 자산입니다.',

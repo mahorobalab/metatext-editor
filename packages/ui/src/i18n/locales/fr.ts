@@ -360,6 +360,9 @@ export const fr: Messages = {
   'about.shortcutZoom': 'Zoomer / réinitialiser à 100%',
   'about.shortcutSave': 'Enregistrer le fichier',
   'about.shortcutUndo': 'Annuler / Rétablir',
+  'about.shortcutComment': 'Ajouter / modifier un commentaire de cellule',
+  'about.shortcutBoldItalic': 'Activer/désactiver Gras / Italique',
+  'about.shortcutSearchJumpFilter': 'Rechercher / Aller à la ligne / Filtrer',
   'about.website': 'Site web',
   'about.licenseFooter':
     'Sous licence MIT · © 2026 MahorobaLab. Le nom MetaText Editor et les icônes officielles appartiennent à MahorobaLab.',

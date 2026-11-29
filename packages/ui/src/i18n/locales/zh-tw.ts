@@ -357,6 +357,9 @@ export const zhTw: Messages = {
   'about.shortcutZoom': '縮放網格 / 重設為 100%',
   'about.shortcutSave': '儲存檔案',
   'about.shortcutUndo': '復原 / 重做',
+  'about.shortcutComment': '新增 / 編輯儲存格註解',
+  'about.shortcutBoldItalic': '切換粗體 / 斜體',
+  'about.shortcutSearchJumpFilter': '搜尋 / 跳至列 / 篩選',
   'about.website': '官方網站',
   'about.licenseFooter':
     '採用 MIT 授權條款 · © 2026 MahorobaLab。MetaText Editor 名稱與官方圖示為 MahorobaLab 之資產。',
