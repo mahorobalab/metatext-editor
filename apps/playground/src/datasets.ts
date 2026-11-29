@@ -1,24 +1,24 @@
 import type { CsvFilePayload, FileSystemAdapter } from '@metatext-editor/core';
 
 export const SPEC_SETTING_CSV = [
-  'A-9,MH-TranStroke,履歴・プリセット,プリセット,PresetSlotsAndLauncher,プリセット保存・切替（最大4スロット）・プリセット通知＆ランチャー',
-  'A-10,MH-TranStroke,キー・マウス,キー,DynamicKeyStrokeDisplay,動的ストローク表示（打鍵キーの動的オーバーレイ表示）',
-  'A-11,MH-TranStroke,キー・マウス,表示,HideAppLogoBadge,画面右上のアプリ名ロゴを非表示にする',
-  'A-12,MH-TranStroke,キー・マウス,マウス,CustomizeMouseColor,マウスの色変更（カラーピッカー・プリセット色）',
-  'B-1,MH-NewsTicker,基本・外観,表示,TickerBarDisplay,画面上端/下端ティッカー表示（AppBarドッキング/オーバーレイ）',
-  'B-2,MH-NewsTicker,基本・外観,表示,LedDotMatrixTheme,LED電光掲示板/レトロ液晶LCDドットマトリクス表示モード',
-  'B-3,MH-NewsTicker,フィード,フィード,FeedManagementAndOpml,RSS/Atomフィード管理・URL自動検出・OPML入出力',
-  'B-4,MH-NewsTicker,基本・外観,フィルター,WordFilterAndUnread,強調ワード・NGワードフィルター・未読のみ表示',
-  'B-5,MH-NewsTicker,リーダー,閲覧,HoverReaderSimple,ホバープレビュー（シンプル/HTMLリッチ）＆記事リーダー',
-  'B-6,MH-NewsTicker,リーダー,閲覧,HoverReaderWebView2,WebView2 ミニブラウザプレビュー',
-  'B-7,MH-NewsTicker,音声読み上げ,音声,SpeechReadAloudAivis,ニュース音声読み上げ（AivisSpeech連携）',
-  'B-8,MH-NewsTicker,外部RSS連携(β),同期,ExternalRssAndSync,外部RSS連携（β）＆複数PC間データ同期',
-  'C-1,MH-HachaMechaType,演奏,演奏,PlayImprovisedMelody,即興メロディ演奏（音階＝スケール・内蔵シンセ・外部MIDI OUT）',
-  'C-2,MH-HachaMechaType,演奏,演奏,PlayAutoBacking,自動バッキング演奏（プリセット伴奏）',
-  'C-3,MH-HachaMechaType,演奏,演奏,PlayClassicAutoSong,名曲自動進行モード（カノン・ハレルヤ等）',
-  'C-4,MH-HachaMechaType,演奏,演奏,PlayGimmicks,ギミック演奏（アルペジオ/ジョギング/ドラムフィル/ファンファーレ）',
-  'C-5,MH-HachaMechaType,演奏,演奏,PlayMouseAdlibAndTap,マウスアドリブ/タップ演奏（左右クリック・ホイール対応）',
-  'C-6,MH-HachaMechaType,演奏,録音,RecordMicRealtimeScale,マイクリアルタイム録音＆音階化（ボーカルサンプル生成）',
+  'A-9,MH-TranStroke,History & Presets,Presets,PresetSlotsAndLauncher,Save & switch presets (up to 4 slots) with preset notifications & launcher',
+  'A-10,MH-TranStroke,Keyboard & Mouse,Keyboard,DynamicKeyStrokeDisplay,Dynamic keystroke overlay displaying pressed keys in real time',
+  'A-11,MH-TranStroke,Keyboard & Mouse,Display,HideAppLogoBadge,Hide the application logo badge in the top-right corner',
+  'A-12,MH-TranStroke,Keyboard & Mouse,Mouse,CustomizeMouseColor,Customize mouse highlight color with color picker & presets',
+  'B-1,MH-NewsTicker,General & Appearance,Display,TickerBarDisplay,Top/bottom screen ticker bar (AppBar docking or floating overlay)',
+  'B-2,MH-NewsTicker,General & Appearance,Display,LedDotMatrixTheme,LED signboard and retro LCD dot-matrix display themes',
+  'B-3,MH-NewsTicker,Feeds,Feeds,FeedManagementAndOpml,RSS/Atom feed management with URL auto-discovery & OPML import/export',
+  'B-4,MH-NewsTicker,General & Appearance,Filter,WordFilterAndUnread,Highlight keywords, mute keywords, and unread-only filter',
+  'B-5,MH-NewsTicker,Reader,Viewing,HoverReaderSimple,Hover preview (simple / rich HTML) & built-in article reader',
+  'B-6,MH-NewsTicker,Reader,Viewing,HoverReaderWebView2,WebView2 mini-browser article preview',
+  'B-7,MH-NewsTicker,Text-to-Speech,Audio,SpeechReadAloudAivis,Read news articles aloud via AivisSpeech integration',
+  'B-8,MH-NewsTicker,External RSS (Beta),Sync,ExternalRssAndSync,External RSS service integration (beta) & multi-PC data sync',
+  'C-1,MH-HachaMechaType,Performance,Play,PlayImprovisedMelody,Improvised melody playback (musical scales, built-in synth, external MIDI OUT)',
+  'C-2,MH-HachaMechaType,Performance,Play,PlayAutoBacking,Automatic accompaniment playback with preset backing tracks',
+  'C-3,MH-HachaMechaType,Performance,Play,PlayClassicAutoSong,Classic song auto-progression mode (Canon, Hallelujah, etc.)',
+  'C-4,MH-HachaMechaType,Performance,Play,PlayGimmicks,Performance gimmicks (arpeggio, drum fill, fanfare effects)',
+  'C-5,MH-HachaMechaType,Performance,Play,PlayMouseAdlibAndTap,Mouse ad-lib & tap playback (left/right click and wheel support)',
+  'C-6,MH-HachaMechaType,Performance,Recording,RecordMicRealtimeScale,Real-time mic recording & pitch-scaled vocal sample generation',
 ].join('\r\n');
 
 export const SPEC_SETTING_META = `{
@@ -26,7 +26,7 @@ export const SPEC_SETTING_META = `{
   "version": "1.0",
   "format": "csv",
 
-  // ヘッダー行が無い仕様一覧 CSV の例
+  // Example of a headerless specification CSV
   "csv": {
     "hasHeader": false,
     "encoding": "utf-8",
@@ -36,8 +36,7 @@ export const SPEC_SETTING_META = `{
   "table": {
     "fontFamily": "'Segoe UI', 'Yu Gothic UI', sans-serif",
     "fontSize": 13,
-    "defaultRowHeight": 28,
-    "freezeColumns": 1
+    "defaultRowHeight": 28
   },
 
   "styles": {
@@ -57,31 +56,31 @@ export const SPEC_SETTING_META = `{
       "style": { "bold": true }
     },
     "1": {
-      "label": "アプリ",
+      "label": "App",
       "width": 160
     },
     "2": {
-      "label": "大分類",
-      "width": 120
+      "label": "Category",
+      "width": 150
     },
     "3": {
-      "label": "中分類",
-      "width": 100
+      "label": "Subcategory",
+      "width": 110
     },
     "4": {
-      "label": "設定キー",
+      "label": "Setting Key",
       "width": 210,
       "style": "codeCell"
     },
     "5": {
-      // 長文の説明列は広めに確保
-      "label": "説明",
+      // Keep the description column wide for longer text
+      "label": "Description",
       "width": 440,
       "wrap": true
     }
   },
 
-  // アプリごとに背景色を色分け（ソートしてもズレない）
+  // Color-code rows by app (stays aligned even when sorted)
   "rules": [
     {
       "name": "MH-TranStroke",
@@ -129,9 +128,9 @@ export const LARGE_CSV_META = `{
   "$schema": "https://mahorobalab.github.io/metatext-spec/schemas/v1/metatext.schema.json",
   "version": "1.0",
   "format": "csv",
-  // 10万行ベンチマーク用メタデータ
+  // Metadata for 100k-row benchmark
   "csv": { "hasHeader": true },
-  "table": { "freezeColumns": 1, "defaultRowHeight": 26 },
+  "table": { "defaultRowHeight": 26 },
   "styles": {
     "done": { "backgroundColor": "rgba(16, 185, 129, 0.16)" },
     "wip": { "backgroundColor": "rgba(59, 130, 246, 0.16)" },
@@ -250,8 +249,7 @@ export const EVENTS_JSONL_META = `{
   "table": {
     "fontFamily": "'Consolas', 'Courier New', monospace",
     "fontSize": 12,
-    "defaultRowHeight": 26,
-    "freezeColumns": 2
+    "defaultRowHeight": 26
   },
 
   "view": {
@@ -333,8 +331,7 @@ export const APP_LOG_META = `{
   "table": {
     "fontFamily": "'Consolas', 'Courier New', monospace",
     "fontSize": 12,
-    "defaultRowHeight": 24,
-    "freezeColumns": 2
+    "defaultRowHeight": 24
   },
 
   "view": {

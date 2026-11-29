@@ -137,7 +137,7 @@ const LINKS = {
 } as const;
 
 export const FloatingInfoCards: React.FC<FloatingInfoCardsProps> = ({ isDark }) => {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   if (collapsed) {
     return (
@@ -145,7 +145,7 @@ export const FloatingInfoCards: React.FC<FloatingInfoCardsProps> = ({ isDark }) 
         style={{
           position: 'fixed',
           right: 16,
-          bottom: 34,
+          bottom: 'calc(34px + env(safe-area-inset-bottom, 0px))',
           zIndex: 80,
         }}
       >
@@ -191,7 +191,7 @@ export const FloatingInfoCards: React.FC<FloatingInfoCardsProps> = ({ isDark }) 
       style={{
         position: 'fixed',
         right: 16,
-        bottom: 34,
+        bottom: 'calc(34px + env(safe-area-inset-bottom, 0px))',
         zIndex: 80,
         display: 'flex',
         flexDirection: 'column',

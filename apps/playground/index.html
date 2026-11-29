@@ -2,13 +2,23 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>MetaText Editor Web</title>
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="theme-color" content="#18181b" />
+    <style>
+      html, body, #root {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+    </style>
   </head>
-  <body style="margin: 0; padding: 0; overflow: hidden; font-family: 'Segoe UI', 'Yu Gothic UI', sans-serif;">
+  <body style="font-family: 'Segoe UI', 'Yu Gothic UI', sans-serif;">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <div id="portal" style="position: fixed; left: 0; top: 0; z-index: 9999;"></div>

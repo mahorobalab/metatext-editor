@@ -50,14 +50,14 @@ interface PlaygroundSettings extends EditorAppSettings {
 function loadPlaygroundSettings(): PlaygroundSettings {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { theme: 'system', showMetaPanel: true };
+    if (!raw) return { theme: 'system', showMetaPanel: false };
     const parsed = JSON.parse(raw) as Partial<PlaygroundSettings>;
     const theme: ThemePreference =
       parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system'
         ? parsed.theme
         : 'system';
     const showMetaPanel =
-      typeof parsed.showMetaPanel === 'boolean' ? parsed.showMetaPanel : true;
+      typeof parsed.showMetaPanel === 'boolean' ? parsed.showMetaPanel : false;
     return {
       theme,
       showMetaPanel,
@@ -73,7 +73,7 @@ function loadPlaygroundSettings(): PlaygroundSettings {
       noHeaderColumnStyle: parsed.noHeaderColumnStyle,
     };
   } catch {
-    return { theme: 'system', showMetaPanel: true };
+    return { theme: 'system', showMetaPanel: false };
   }
 }
 
@@ -81,9 +81,11 @@ export const App: React.FC = () => {
   const initial = useMemo(() => loadPlaygroundSettings(), []);
   const [preset, setPreset] = useState<PresetKey>('spec');
   const [themePref, setThemePref] = useState<ThemePreference>(initial.theme);
-  const [rightPanel, setRightPanel] = useState<RightSidePanelTab>(
-    initial.showMetaPanel ? 'meta' : 'none',
-  );
+  const [rightPanel, setRightPanel] = useState<RightSidePanelTab>(() => {
+    // Always start with side panel hidden on mobile/narrow screens so the grid is visible
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return 'none';
+    return initial.showMetaPanel ? 'meta' : 'none';
+  });
   const showMetaPanel = rightPanel === 'meta';
   const [appSettings, setAppSettings] = useState<EditorAppSettings>({
     language: initial.language,
@@ -389,8 +391,10 @@ export const App: React.FC = () => {
       }}
       style={{
         display: 'flex',
-        width: '100vw',
-        height: '100vh',
+        width: '100%',
+        height: '100dvh',
+        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        boxSizing: 'border-box',
         background: isDark ? '#1e1e1e' : '#ffffff',
         color: barFg,
         position: 'relative',

@@ -60,7 +60,22 @@ export const EditorStatusBar: React.FC<EditorStatusBarProps> = ({
   const { t } = useI18n();
   const [showPathTooltip, setShowPathTooltip] = useState(false);
   const [showZoomMenu, setShowZoomMenu] = useState(false);
+  const [barWidth, setBarWidth] = useState<number>(1200);
+  const barRef = useRef<HTMLDivElement | null>(null);
   const zoomWrapRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const update = () => setBarWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const isNarrow = barWidth > 0 && barWidth < 640;
+  const isVeryNarrow = barWidth > 0 && barWidth < 460;
 
   useEffect(() => {
     if (!showZoomMenu) return;
@@ -92,11 +107,12 @@ export const EditorStatusBar: React.FC<EditorStatusBarProps> = ({
 
   return (
     <div
+      ref={barRef}
       style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        gap: 12,
+        gap: isVeryNarrow ? 6 : 12,
         height: 24,
         padding: '0 10px',
         background: toolbarBg,
@@ -104,15 +120,41 @@ export const EditorStatusBar: React.FC<EditorStatusBarProps> = ({
         color: toolbarFg,
         fontSize: 11.5,
         flexShrink: 0,
+        position: 'relative',
       }}
     >
+      {showPathTooltip && filePath && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 'calc(100% + 6px)',
+            left: 10,
+            zIndex: 80,
+            maxWidth: 'min(76vw, 720px)',
+            padding: '4px 8px',
+            borderRadius: 5,
+            background: isDark ? '#18181b' : '#ffffff',
+            color: toolbarFg,
+            border: `1px solid ${toolbarBorder}`,
+            boxShadow: '0 6px 18px rgba(0, 0, 0, 0.28)',
+            fontSize: 11,
+            fontFamily: "'Consolas', 'Courier New', monospace",
+            lineHeight: 1.35,
+            wordBreak: 'break-all',
+            pointerEvents: 'none',
+          }}
+        >
+          {filePath}
+        </div>
+      )}
       <div
         style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: 10,
+          gap: isVeryNarrow ? 6 : 10,
+          flex: 1,
           minWidth: 0,
-          position: 'relative',
+          overflow: 'hidden',
         }}
       >
         {isMetaTextZipFileName(fileName) && (
@@ -142,6 +184,8 @@ export const EditorStatusBar: React.FC<EditorStatusBarProps> = ({
             overflow: 'hidden',
             textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
+            flexShrink: 1,
+            minWidth: 0,
             cursor: filePath ? 'default' : undefined,
           }}
           title={filePath || fileName}
@@ -149,46 +193,36 @@ export const EditorStatusBar: React.FC<EditorStatusBarProps> = ({
           {fileName || 'MetaText Editor'}
           {dirtyCsv ? ' *' : ''}
         </span>
-        {showPathTooltip && filePath && (
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 'calc(100% + 6px)',
-              left: 0,
-              zIndex: 80,
-              maxWidth: 'min(76vw, 720px)',
-              padding: '4px 8px',
-              borderRadius: 5,
-              background: isDark ? '#18181b' : '#ffffff',
-              color: toolbarFg,
-              border: `1px solid ${toolbarBorder}`,
-              boxShadow: '0 6px 18px rgba(0, 0, 0, 0.28)',
-              fontSize: 11,
-              fontFamily: "'Consolas', 'Courier New', monospace",
-              lineHeight: 1.35,
-              wordBreak: 'break-all',
-              pointerEvents: 'none',
-            }}
-          >
-            {filePath}
-          </div>
-        )}
-        {hasCsvData && encoding && lineEnding && (
-          <span style={{ opacity: 0.65, whiteSpace: 'nowrap' }}>
+        {hasCsvData && encoding && lineEnding && !isVeryNarrow && (
+          <span style={{ opacity: 0.65, whiteSpace: 'nowrap', flexShrink: 0 }}>
             {activeFormat.toUpperCase()} · {encoding.toUpperCase()} · {lineEnding.toUpperCase()}
             {isReadOnly ? ' · RO' : ''}
             {invalidLineCount ? ` · ${invalidLineCount} raw` : ''}
           </span>
         )}
-        {statusMsg && <span style={{ opacity: 0.78, whiteSpace: 'nowrap' }}>{statusMsg}</span>}
+        {statusMsg && !isNarrow && (
+          <span
+            style={{
+              opacity: 0.78,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              minWidth: 0,
+            }}
+            title={statusMsg}
+          >
+            {statusMsg}
+          </span>
+        )}
       </div>
       {hasCsvData && (
         <div
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: 10,
+            gap: isVeryNarrow ? 6 : 10,
             whiteSpace: 'nowrap',
+            flexShrink: 0,
           }}
         >
           {selectedCellLineCount > 1 && !showCellInspector && (

@@ -147,6 +147,23 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
 
   const wrapSearchRow = toolbarWidth > 0 && toolbarWidth < (isLarge ? 1260 : 1060);
   const isCompactWidth = toolbarWidth > 0 && toolbarWidth < (isLarge ? 820 : 680);
+  const isUltraNarrow = toolbarWidth > 0 && toolbarWidth < (isLarge ? 520 : 440);
+
+  const styleButton = (
+    <button
+      type="button"
+      title={t('toolbar.cellStylesTitle')}
+      aria-label={t('toolbar.cellStylesTitle')}
+      style={{
+        ...p.btnStyle,
+        borderColor: p.openMenu === 'edit' ? '#3b82f6' : p.toolbarBorder,
+      }}
+      onClick={() => p.setOpenMenu((m) => (m === 'edit' ? 'none' : 'edit'))}
+    >
+      <Palette size={isLarge ? 17 : 13} />
+      <span>{t('common.style')}</span>
+    </button>
+  );
 
   return (
     <div
@@ -164,7 +181,7 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
         position: 'relative',
       }}
     >
-      {/* Group 1: Menu, Open, Style (always top-left) */}
+      {/* Group 1: Menu, Open (+ Style on normal widths; Style wraps to row 2 on ultra-narrow phones) */}
       <div
         style={{
           display: 'inline-flex',
@@ -205,25 +222,13 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
           </>
         )}
 
-        <button
-          type="button"
-          title={t('toolbar.cellStylesTitle')}
-          aria-label={t('toolbar.cellStylesTitle')}
-          style={{
-            ...p.btnStyle,
-            borderColor: p.openMenu === 'edit' ? '#3b82f6' : p.toolbarBorder,
-          }}
-          onClick={() => p.setOpenMenu((m) => (m === 'edit' ? 'none' : 'edit'))}
-        >
-          <Palette size={isLarge ? 17 : 13} />
-          <span>{t('common.style')}</span>
-        </button>
+        {!isUltraNarrow && styleButton}
 
         {p.csvData && !isCompactWidth && <span style={{ opacity: 0.35 }}>|</span>}
       </div>
 
-      {/* Group 2: Marker controls (inline on desktop, own row on compact/mobile) */}
-      {p.csvData && (
+      {/* Group 2: Marker controls (+ wrapped Style button on ultra-narrow screens) */}
+      {(p.csvData || isUltraNarrow) && (
         <div
           style={{
             display: 'inline-flex',
@@ -234,32 +239,37 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
             flexBasis: isCompactWidth ? '100%' : 'auto',
           }}
         >
-          <MarkerControls
-            markers={p.markers}
-            visibleMarkerCount={p.visibleMarkerCount}
-            visibleMarkerRowSet={p.visibleMarkerRowSet}
-            selectedDataRow={p.selectedDataRow}
-            selectedMarker={p.selectedMarker}
-            activeColor={p.activeMarkerColor}
-            onActiveColorChange={p.onActiveMarkerColorChange}
-            onlyMarked={p.onlyMarked}
-            onOnlyMarkedChange={p.onOnlyMarkedChange}
-            usedMarkerColors={p.usedMarkerColors}
-            activeFilterColors={p.activeFilterColors}
-            onToggleFilterColor={p.onToggleFilterMarkerColor}
-            onToggleSelectedMarker={p.onToggleSelectedMarker}
-            onJumpPrev={p.onJumpPrevMarker}
-            onJumpNext={p.onJumpNextMarker}
-            onJumpToRow={p.onJumpToDataRow}
-            onUpdateMarkerNote={p.onUpdateMarkerNote}
-            onCycleMarkerColor={p.onCycleMarkerColor}
-            onRemoveMarker={p.onRemoveMarker}
-            onClearAll={p.onClearAllMarkers}
-            getRowPreview={p.getRowPreview}
-            themeMode={p.themeMode}
-            iconSize={p.iconSize}
-          />
-          {!wrapSearchRow && <span style={{ opacity: 0.35 }}>|</span>}
+          {isUltraNarrow && styleButton}
+          {p.csvData && (
+            <>
+              <MarkerControls
+                markers={p.markers}
+                visibleMarkerCount={p.visibleMarkerCount}
+                visibleMarkerRowSet={p.visibleMarkerRowSet}
+                selectedDataRow={p.selectedDataRow}
+                selectedMarker={p.selectedMarker}
+                activeColor={p.activeMarkerColor}
+                onActiveColorChange={p.onActiveMarkerColorChange}
+                onlyMarked={p.onlyMarked}
+                onOnlyMarkedChange={p.onOnlyMarkedChange}
+                usedMarkerColors={p.usedMarkerColors}
+                activeFilterColors={p.activeFilterColors}
+                onToggleFilterColor={p.onToggleFilterMarkerColor}
+                onToggleSelectedMarker={p.onToggleSelectedMarker}
+                onJumpPrev={p.onJumpPrevMarker}
+                onJumpNext={p.onJumpNextMarker}
+                onJumpToRow={p.onJumpToDataRow}
+                onUpdateMarkerNote={p.onUpdateMarkerNote}
+                onCycleMarkerColor={p.onCycleMarkerColor}
+                onRemoveMarker={p.onRemoveMarker}
+                onClearAll={p.onClearAllMarkers}
+                getRowPreview={p.getRowPreview}
+                themeMode={p.themeMode}
+                iconSize={p.iconSize}
+              />
+              {!wrapSearchRow && <span style={{ opacity: 0.35 }}>|</span>}
+            </>
+          )}
         </div>
       )}
 
