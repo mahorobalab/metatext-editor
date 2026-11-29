@@ -5,6 +5,13 @@ import type { EditorAppSettings, EditorHostMode } from '../SettingsAboutDialogs'
 import type { ThemePreference } from '../theme';
 import type { NativeClipboardBridge } from '../columnClipboard';
 import type { NewFileFormat } from '../newFileTemplates';
+import type {
+  DetachedLiveTailAction,
+  DetachedLiveTailSnapshot,
+  DetachedPanelKind,
+  DetachedRightPanelAction,
+  DetachedRightPanelSnapshot,
+} from './detachedTypes';
 
 export interface EditorViewSnapshot {
   scrollCol: number;
@@ -28,6 +35,8 @@ export interface MetaTextEditorHandle {
   markClean: () => void;
   setZoomScale: (scale: number) => void;
   captureViewSnapshot: () => EditorViewSnapshot;
+  dispatchRightPanelAction?: (action: DetachedRightPanelAction) => void;
+  dispatchLiveTailAction?: (action: DetachedLiveTailAction) => void;
 }
 
 export interface EditorStatusInfo {
@@ -45,7 +54,7 @@ export interface EditorStatusInfo {
   lineEnding?: string;
 }
 
-export type RightSidePanelTab = 'none' | 'history' | 'meta';
+export type RightSidePanelTab = 'none' | 'history' | 'comments' | 'meta';
 
 export interface MetaTextEditorProps {
   adapter: FileSystemAdapter;
@@ -94,6 +103,14 @@ export interface MetaTextEditorProps {
   externalSavingSnapshot?: boolean;
   /** Optional portable .metatext.zip bundle export handler */
   onExportBundle?: (options: { includeHistory: boolean }) => Promise<boolean | string | void>;
+  /** Optional Desktop-only detached floating window flags (hides docked copy while popped out) */
+  detachedPanels?: { right?: boolean; tail?: boolean };
+  /** Optional Desktop-only callback when user clicks "Pop out" on a panel */
+  onPopOutPanel?: (panel: DetachedPanelKind) => void;
+  /** Optional Desktop-only state publisher for the detached right side panel */
+  onDetachedRightStateChange?: (snapshot: DetachedRightPanelSnapshot) => void;
+  /** Optional Desktop-only state publisher for the detached Live Tail panel */
+  onDetachedTailStateChange?: (snapshot: DetachedLiveTailSnapshot) => void;
 }
 
 export interface HeaderContextMenuState {

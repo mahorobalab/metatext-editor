@@ -38,6 +38,7 @@ export interface UseEditorShortcutsParams {
   handleCopyCells: (range: CellRangeRect) => Promise<void>;
   handlePasteCells: (range: CellRangeRect, withStyle: boolean) => Promise<void>;
   startF2CellEdit: () => void;
+  openCommentEditorForSelection: () => void;
   moveSelectionInRange: (direction: CellMoveDirection) => void;
 }
 
@@ -73,6 +74,7 @@ export function useEditorShortcuts({
   handleCopyCells,
   handlePasteCells,
   startF2CellEdit,
+  openCommentEditorForSelection,
   moveSelectionInRange,
 }: UseEditorShortcutsParams) {
   useEffect(() => {
@@ -181,6 +183,14 @@ export function useEditorShortcuts({
         e.preventDefault();
         e.stopPropagation();
         startF2CellEdit();
+        return;
+      }
+
+      // Excel-like Shift+F2 -> add / edit cell comment
+      if (hasCellSel && e.key === 'F2' && !mod && !e.altKey && e.shiftKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        openCommentEditorForSelection();
         return;
       }
 
@@ -304,6 +314,7 @@ export function useEditorShortcuts({
     handleCopyCells,
     handlePasteCells,
     startF2CellEdit,
+    openCommentEditorForSelection,
     moveSelectionInRange,
   ]);
 

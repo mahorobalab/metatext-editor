@@ -16,6 +16,7 @@ import {
   UndoRedoHistory,
   doesCellMatchFilterTerms,
   formatCellValue,
+  resolveCellComment,
   resolveCellStyle,
   type ParsedCsvData,
   type ParsedFilterTerm,
@@ -273,9 +274,27 @@ export function useGridRendering({
         ctx.fillRect(rect.x + rect.width - 3, rect.y, 3, rect.height);
         ctx.restore();
       }
-      if (args.col !== 0) return;
       const dataRow = viewRowIndices[args.row];
       if (dataRow === undefined) return;
+      if (meta.comments && csvData) {
+        const actualCol = visibleColIndices[args.col];
+        if (actualCol !== undefined) {
+          const colKey = csvData.columnKeys[actualCol] ?? String(actualCol);
+          if (resolveCellComment(meta.comments, dataRow, colKey, actualCol)) {
+            const tri = Math.max(6, Math.min(10, Math.round(7 * zoomScale)));
+            ctx.save();
+            ctx.fillStyle = themeMode === 'dark' ? '#c084fc' : '#9333ea';
+            ctx.beginPath();
+            ctx.moveTo(rect.x + rect.width - tri, rect.y + 1);
+            ctx.lineTo(rect.x + rect.width - 1, rect.y + 1);
+            ctx.lineTo(rect.x + rect.width - 1, rect.y + 1 + tri);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+      if (args.col !== 0) return;
       const marker = markerMap.get(dataRow);
       if (!marker) return;
       const pal = MARKER_PALETTE[marker.color ?? 'amber'];
@@ -285,7 +304,11 @@ export function useGridRendering({
       ctx.restore();
     },
     [
+      csvData,
+      meta.comments,
+      visibleColIndices,
       viewRowIndices,
+      zoomScale,
       markerMap,
       selection.rows,
       selection.columns,

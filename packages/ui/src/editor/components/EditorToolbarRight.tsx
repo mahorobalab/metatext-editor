@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, History, Info, Lock, Package, Settings, Unlock } from 'lucide-react';
+import { FileText, History, Info, Lock, MessageSquare, Package, Settings, Unlock } from 'lucide-react';
 import type { MetaTextFormat } from '@metatext-editor/schema';
 import type { ToolbarIconSize } from '../../dialogs/types';
 import { FoxTailIcon } from '../../icons/FoxTailIcon';
@@ -20,6 +20,8 @@ export interface EditorToolbarRightProps {
   zebraEnabled: boolean;
   showCellInspector: boolean;
   showHistoryPanel: boolean;
+  showCommentsPanel: boolean;
+  commentCount: number;
   savingSnapshot?: boolean;
   onToggleUnlockPopover: () => void;
   onLockReadOnly: () => void;
@@ -29,6 +31,7 @@ export interface EditorToolbarRightProps {
   onToggleZebra: () => void;
   onToggleCellInspector: () => void;
   onToggleHistoryPanel: () => void;
+  onToggleCommentsPanel: () => void;
   onOpenExportBundle?: () => void;
   onOpenSettings: () => void;
   onOpenAbout: () => void;
@@ -47,6 +50,8 @@ export const EditorToolbarRight: React.FC<EditorToolbarRightProps> = ({
   zebraEnabled,
   showCellInspector,
   showHistoryPanel,
+  showCommentsPanel,
+  commentCount,
   savingSnapshot = false,
   onToggleUnlockPopover,
   onLockReadOnly,
@@ -56,6 +61,7 @@ export const EditorToolbarRight: React.FC<EditorToolbarRightProps> = ({
   onToggleZebra,
   onToggleCellInspector,
   onToggleHistoryPanel,
+  onToggleCommentsPanel,
   onOpenExportBundle,
   onOpenSettings,
   onOpenAbout,
@@ -177,6 +183,43 @@ export const EditorToolbarRight: React.FC<EditorToolbarRightProps> = ({
     >
       <History size={basePx} />
     </ToolbarIconButton>
+    <div style={{ position: 'relative', display: 'inline-flex' }}>
+      <ToolbarIconButton
+        isDark={isDark}
+        toolbarBorder={toolbarBorder}
+        fgColor={fgColor}
+        iconSize={iconSize}
+        active={showCommentsPanel}
+        accent="blue"
+        ariaLabel={t('comment.panelAria')}
+        title={showCommentsPanel ? t('comment.hidePanel') : t('comment.showPanel')}
+        onClick={onToggleCommentsPanel}
+      >
+        <MessageSquare size={basePx} />
+      </ToolbarIconButton>
+      {commentCount > 0 && (
+        <span
+          style={{
+            position: 'absolute',
+            top: -3,
+            right: -4,
+            minWidth: 14,
+            height: 14,
+            padding: '0 3px',
+            borderRadius: 999,
+            background: isDark ? '#a855f7' : '#9333ea',
+            color: '#ffffff',
+            fontSize: 9.5,
+            fontWeight: 700,
+            lineHeight: '14px',
+            textAlign: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          {commentCount > 99 ? '99+' : commentCount}
+        </span>
+      )}
+    </div>
     {onOpenExportBundle && (
       <ToolbarIconButton
         isDark={isDark}

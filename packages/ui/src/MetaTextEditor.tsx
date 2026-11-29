@@ -45,6 +45,7 @@ import type {
   PendingDeleteColState,
   PendingDeleteRowsState,
   PendingHideColState,
+  RightSidePanelTab,
   RowContextMenuState,
 } from './editor/types';
 import type { CopiedCellsPayload } from './editor/utils/cellClipboard';
@@ -58,6 +59,8 @@ import { useLiveTail } from './editor/hooks/useLiveTail';
 import { useColumnOperations } from './editor/hooks/useColumnOperations';
 import { useRowOperations } from './editor/hooks/useRowOperations';
 import { useCellOperations } from './editor/hooks/useCellOperations';
+import { useCellComments } from './editor/hooks/useCellComments';
+import { useDetachedPanelSync } from './editor/hooks/useDetachedPanelSync';
 import { useFileSaveAndUndo } from './editor/hooks/useFileSaveAndUndo';
 import { useViewSnapshotRestore } from './editor/hooks/useViewSnapshotRestore';
 import { useStyleActions } from './editor/hooks/useStyleActions';
@@ -71,6 +74,7 @@ import { EditorToolbar } from './editor/components/EditorToolbar';
 import { ColumnContextMenu } from './editor/components/ColumnContextMenu';
 import { RowContextMenu } from './editor/components/RowContextMenu';
 import { CellContextMenu } from './editor/components/CellContextMenu';
+import { CellCommentPopover, CellCommentTooltip } from './editor/components/CellCommentPopover';
 import { RowResizeOverlay } from './editor/components/RowResizeOverlay';
 import { LoadingProgressOverlay } from './editor/components/LoadingProgressOverlay';
 import { GridCornerAndHeaderInput } from './editor/components/GridCornerAndHeaderInput';
@@ -126,14 +130,18 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
       historyRefreshTick,
       externalSavingSnapshot = false,
       onExportBundle,
+      detachedPanels,
+      onPopOutPanel,
+      onDetachedRightStateChange,
+      onDetachedTailStateChange,
     },
     ref,
   ) {
-  const [internalRightPanel, setInternalRightPanel] = useState<'none' | 'history' | 'meta'>('none');
-  const [internalSubTabWhenLegacyOpen, setInternalSubTabWhenLegacyOpen] = useState<'history' | 'meta'>('history');
+  const [internalRightPanel, setInternalRightPanel] = useState<RightSidePanelTab>('none');
+  const [internalSubTabWhenLegacyOpen, setInternalSubTabWhenLegacyOpen] = useState<'history' | 'comments' | 'meta'>('history');
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportHistoryBytes, setExportHistoryBytes] = useState<number | null>(null);
-  const activeRightPanel: 'none' | 'history' | 'meta' =
+  const activeRightPanel: RightSidePanelTab =
     controlledRightSidePanel !== undefined
       ? controlledRightSidePanel
       : controlledShowHistoryPanel !== undefined
@@ -142,8 +150,9 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
           : 'none'
         : internalRightPanel;
   const showHistoryPanel = activeRightPanel === 'history';
+  const showCommentsPanel = activeRightPanel === 'comments';
   const setRightSidePanel = useCallback(
-    (next: 'none' | 'history' | 'meta') => {
+    (next: RightSidePanelTab) => {
       if (controlledRightSidePanelChange) {
         controlledRightSidePanelChange(next);
       } else if (controlledToggleHistoryPanel) {
@@ -161,6 +170,9 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
   );
   const handleToggleHistoryPanel = useCallback(() => {
     setRightSidePanel(activeRightPanel === 'history' ? 'none' : 'history');
+  }, [activeRightPanel, setRightSidePanel]);
+  const handleToggleCommentsPanel = useCallback(() => {
+    setRightSidePanel(activeRightPanel === 'comments' ? 'none' : 'comments');
   }, [activeRightPanel, setRightSidePanel]);
   const [fileName, setFileName] = useState<string>('');
   const [csvData, setCsvData] = useState<ParsedCsvData | null>(null);
@@ -692,6 +704,35 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
     nativeClipboard,
   });
 
+  const {
+    commentsList,
+    editingComment,
+    hoveredComment,
+    getCommentForCell,
+    openCommentEditorForCell,
+    openCommentEditorForSelection,
+    saveEditingComment,
+    deleteCommentByKey,
+    deleteCommentForCell,
+    jumpToComment,
+    handleGridItemHovered,
+    closeCommentEditor,
+    clearHoveredComment,
+  } = useCellComments({
+    csvData,
+    meta,
+    metaTextRef,
+    visibleColIndices,
+    viewRowIndices,
+    selection,
+    setSelection,
+    gridRef,
+    getDefaultColumnTitle,
+    patchMeta,
+    scheduleMetaSave,
+    setStatusMsg,
+  });
+
   const handleGridCellContextMenu = useCallback(
     (
       cell: readonly [number, number],
@@ -781,6 +822,13 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
     skipSnapshotBytesCapture: Boolean(historyAdapter?.readsSavedFileDirectly),
   });
 
+  const dispatchRightActionRef = useRef<
+    ((action: import('./editor/detachedTypes').DetachedRightPanelAction) => void) | null
+  >(null);
+  const dispatchTailActionRef = useRef<
+    ((action: import('./editor/detachedTypes').DetachedLiveTailAction) => void) | null
+  >(null);
+
   const { applyPendingViewRestore } = useViewSnapshotRestore({
     ref,
     csvData,
@@ -805,6 +853,18 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
     applyRedoLocal,
     setReloadTick,
     setDirtyCsv,
+    dispatchRightPanelAction: useCallback(
+      (action: import('./editor/detachedTypes').DetachedRightPanelAction) => {
+        dispatchRightActionRef.current?.(action);
+      },
+      [],
+    ),
+    dispatchLiveTailAction: useCallback(
+      (action: import('./editor/detachedTypes').DetachedLiveTailAction) => {
+        dispatchTailActionRef.current?.(action);
+      },
+      [],
+    ),
   });
 
   useEditorShortcuts({
@@ -839,6 +899,7 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
     handleCopyCells,
     handlePasteCells,
     startF2CellEdit,
+    openCommentEditorForSelection,
     moveSelectionInRange,
   });
 
@@ -962,6 +1023,76 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
           : 48;
   const rowMarkerWidth = Math.max(44, Math.round(baseRowMarkerWidth * zoomScale));
 
+  const resolveCommentColumnLabel = useCallback(
+    (colKey: string): string => {
+      if (!csvData) return colKey;
+      const explicit = meta.columns?.[colKey]?.label;
+      if (explicit) return explicit;
+      const idx = csvData.columnKeys.indexOf(colKey);
+      if (idx >= 0) return getDefaultColumnTitle(idx);
+      if (/^\d+$/.test(colKey)) {
+        const n = Number(colKey);
+        if (n >= 0 && n < csvData.columnKeys.length) return getDefaultColumnTitle(n);
+      }
+      return colKey;
+    },
+    [csvData, meta.columns, getDefaultColumnTitle],
+  );
+
+  const { tailColumns, dispatchRightPanelAction, dispatchLiveTailAction } = useDetachedPanelSync({
+    isActive,
+    themeMode,
+    language: appSettings?.language,
+    fileName,
+    csvData,
+    meta,
+    metaText: externalMetaText ?? metaTextRef.current ?? '',
+    dataVersion,
+    activeRightPanel,
+    setRightSidePanel,
+    detachedPanels,
+    onDetachedRightStateChange,
+    onDetachedTailStateChange,
+    historyRef,
+    hasSnapshotBackend: Boolean(historyAdapter && (filePath || hostMode === 'web')),
+    historyRecordingEnabled: historyPolicy.enabled,
+    snapshots,
+    loadingSnapshots,
+    savingSnapshot: savingSnapshot || externalSavingSnapshot,
+    activeSnapshotId,
+    storageUsageBytes,
+    diffBySnapshotId,
+    loadingDiffId,
+    jumpToHistoryCursor,
+    refreshSnapshots,
+    restoreSnapshotToView,
+    computeSnapshotDiffWithCurrent,
+    scheduleMetaSave,
+    commentsList,
+    resolveColumnLabel: resolveCommentColumnLabel,
+    jumpToComment,
+    deleteCommentByKey,
+    canTail: canTail && !isMetaTextZipFileName(fileName),
+    visibleColIndices,
+    columns,
+    getDefaultColumnTitle,
+    showRowNums,
+    rowMarkerWidth,
+    scaledFontSize,
+    scaledDefaultRowHeight,
+    scaledHeaderHeight,
+    tailLines,
+    tailMaxLines,
+    tailPanelPaused,
+    tailFollowGrid,
+    setTailMaxLines,
+    setTailPanelPaused,
+    toggleTailFollowGrid,
+    clearTailLines,
+  });
+  dispatchRightActionRef.current = dispatchRightPanelAction;
+  dispatchTailActionRef.current = dispatchLiveTailAction;
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
       {/* Row 1: Navigation, Search, Marker, Popovers, Settings & About */}
@@ -1042,6 +1173,8 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
         zebraEnabled={zebraEnabled}
         showCellInspector={showCellInspector}
         showHistoryPanel={showHistoryPanel}
+        showCommentsPanel={showCommentsPanel}
+        commentCount={commentsList.length}
         savingSnapshot={savingSnapshot || externalSavingSnapshot}
         onLockReadOnly={() => {
           setOpenMenu('none');
@@ -1059,6 +1192,7 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
         onToggleZebra={() => patchMeta(['table', 'zebraStriping'], !zebraEnabled)}
         onToggleCellInspector={() => setShowCellInspector((s) => !s)}
         onToggleHistoryPanel={handleToggleHistoryPanel}
+        onToggleCommentsPanel={handleToggleCommentsPanel}
         onOpenSettings={() => {
           setOpenMenu('none');
           setShowSettingsModal(true);
@@ -1128,7 +1262,11 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
       {/* Main horizontal area: Grid + optional right-side History panel */}
       <div style={{ flex: 1, minHeight: 0, display: 'flex', overflow: 'hidden' }}>
       {/* Grid container */}
-      <div ref={gridContainerRef} style={{ flex: 1, minWidth: 0, minHeight: 0, position: 'relative' }}>
+      <div
+        ref={gridContainerRef}
+        onMouseLeave={clearHoveredComment}
+        style={{ flex: 1, minWidth: 0, minHeight: 0, position: 'relative' }}
+      >
         {showProgressOverlay && loadingProgress && (
           <LoadingProgressOverlay
             loadingProgress={loadingProgress}
@@ -1161,6 +1299,7 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
                   onHeaderContextMenu(col, ev);
                 }}
                 onCellContextMenu={handleGridCellContextMenu}
+                onItemHovered={handleGridItemHovered}
                 onMouseMove={onGridMouseMove}
                 onVisibleRegionChanged={(range) => {
                   if (range.width <= 0 || range.height <= 0) return;
@@ -1316,30 +1455,68 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
               )}
 
               {/* Cell Right-Click Context Menu (single & multi-cell selection) */}
-              {cellContextMenu && (
-                <CellContextMenu
-                  menuRef={cellMenuRef}
-                  menu={cellContextMenu}
+              {cellContextMenu && (() => {
+                const ctxVisCol = cellContextMenu.range.x;
+                const ctxViewRow = cellContextMenu.range.y;
+                const ctxActualCol = visibleColIndices[ctxVisCol];
+                const ctxDataRow = viewRowIndices[ctxViewRow];
+                const hasCtxComment =
+                  ctxActualCol !== undefined &&
+                  ctxDataRow !== undefined &&
+                  Boolean(getCommentForCell(ctxDataRow, ctxActualCol));
+                return (
+                  <CellContextMenu
+                    menuRef={cellMenuRef}
+                    menu={cellContextMenu}
+                    isDark={isDark}
+                    toolbarBorder={toolbarBorder}
+                    toolbarFg={toolbarFg}
+                    menuItemStyle={menuItemStyle}
+                    isReadOnly={isReadOnly}
+                    hasComment={hasCtxComment}
+                    onClose={() => setCellContextMenu(null)}
+                    onOpenStyle={(range) => {
+                      setSelection({
+                        columns: CompactSelection.empty(),
+                        rows: CompactSelection.empty(),
+                        current: {
+                          cell: [range.x, range.y],
+                          range,
+                          rangeStack: [],
+                        },
+                      });
+                      setOpenMenu('edit');
+                    }}
+                    onCopy={(range) => void handleCopyCells(range)}
+                    onPaste={(range, withStyle) => void handlePasteCells(range, withStyle)}
+                    onEditComment={(range) => openCommentEditorForCell(range.x, range.y)}
+                    onDeleteComment={(range) => deleteCommentForCell(range.x, range.y)}
+                  />
+                );
+              })()}
+
+              {/* Excel-style cell comment hover preview & editor popover */}
+              {hoveredComment && !editingComment && !cellContextMenu && (
+                <CellCommentTooltip
+                  hovered={hoveredComment}
+                  isDark={isDark}
+                  toolbarFg={toolbarFg}
+                />
+              )}
+              {editingComment && (
+                <CellCommentPopover
+                  comment={editingComment}
                   isDark={isDark}
                   toolbarBorder={toolbarBorder}
                   toolbarFg={toolbarFg}
-                  menuItemStyle={menuItemStyle}
-                  isReadOnly={isReadOnly}
-                  onClose={() => setCellContextMenu(null)}
-                  onOpenStyle={(range) => {
-                    setSelection({
-                      columns: CompactSelection.empty(),
-                      rows: CompactSelection.empty(),
-                      current: {
-                        cell: [range.x, range.y],
-                        range,
-                        rangeStack: [],
-                      },
-                    });
-                    setOpenMenu('edit');
+                  onSave={saveEditingComment}
+                  onDelete={() => {
+                    if (editingComment.existingKey) {
+                      deleteCommentByKey(editingComment.existingKey);
+                    }
+                    closeCommentEditor();
                   }}
-                  onCopy={(range) => void handleCopyCells(range)}
-                  onPaste={(range, withStyle) => void handlePasteCells(range, withStyle)}
+                  onClose={closeCommentEditor}
                 />
               )}
             </>
@@ -1359,12 +1536,13 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
         />
       </div>
 
-      {/* Unified right-side panel with History / Metadata tabs */}
-      {activeRightPanel !== 'none' && (
+      {/* Unified right-side panel with History / Comments / Metadata tabs */}
+      {activeRightPanel !== 'none' && !detachedPanels?.right && (
         <RightSidePanel
           activeTab={activeRightPanel}
           onSelectTab={(tab) => setRightSidePanel(tab)}
           onClose={() => setRightSidePanel('none')}
+          onPopOut={onPopOutPanel ? () => onPopOutPanel('right') : undefined}
           isDark={isDark}
           toolbarBg={toolbarBg}
           toolbarBorder={toolbarBorder}
@@ -1396,6 +1574,12 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
             onRestoreSnapshot: (snap) => void restoreSnapshotToView(snap),
             onToggleSnapshotDiff: (snap) => void computeSnapshotDiffWithCurrent(snap),
           }}
+          commentsProps={{
+            comments: commentsList,
+            resolveColumnLabel: resolveCommentColumnLabel,
+            onJumpToComment: jumpToComment,
+            onDeleteComment: deleteCommentByKey,
+          }}
         />
       )}
       </div>
@@ -1422,22 +1606,14 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
       )}
 
       {/* Optional Independent Live Tail Panel */}
-      {showTailPanel && canTail && (
+      {showTailPanel && canTail && !detachedPanels?.tail && (
         <LiveTailPanel
           isDark={isDark}
           toolbarBg={toolbarBg}
           toolbarBorder={toolbarBorder}
           toolbarFg={toolbarFg}
           btnStyle={btnStyle}
-          columns={visibleColIndices.map((actualCol, visIdx) => {
-            const col = columns[visIdx];
-            const width = col && 'width' in col && typeof col.width === 'number' ? col.width : 140;
-            return {
-              actualCol,
-              title: col?.title ?? getDefaultColumnTitle(actualCol),
-              width,
-            };
-          })}
+          columns={tailColumns}
           showRowNums={showRowNums}
           rowMarkerWidth={rowMarkerWidth}
           scaledFontSize={scaledFontSize}
@@ -1452,6 +1628,7 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
           onToggleFollowGrid={toggleTailFollowGrid}
           onClear={clearTailLines}
           onClose={toggleTailPanel}
+          onPopOut={onPopOutPanel ? () => onPopOutPanel('tail') : undefined}
         />
       )}
 

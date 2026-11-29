@@ -5,7 +5,14 @@ import {
   type GridSelection,
 } from '@glideapps/glide-data-grid';
 import type { ParsedCsvData } from '@metatext-editor/core';
-import type { EditorViewSnapshot, MetaTextEditorHandle } from '../types';
+import type {
+  EditorViewSnapshot,
+  MetaTextEditorHandle,
+} from '../types';
+import type {
+  DetachedLiveTailAction,
+  DetachedRightPanelAction,
+} from '../detachedTypes';
 
 export interface UseViewSnapshotRestoreParams {
   ref: React.ForwardedRef<MetaTextEditorHandle>;
@@ -31,6 +38,8 @@ export interface UseViewSnapshotRestoreParams {
   applyRedoLocal: () => boolean;
   setReloadTick: React.Dispatch<React.SetStateAction<number>>;
   setDirtyCsv: (dirty: boolean) => void;
+  dispatchRightPanelAction?: (action: DetachedRightPanelAction) => void;
+  dispatchLiveTailAction?: (action: DetachedLiveTailAction) => void;
 }
 
 export function useViewSnapshotRestore({
@@ -57,6 +66,8 @@ export function useViewSnapshotRestore({
   applyRedoLocal,
   setReloadTick,
   setDirtyCsv,
+  dispatchRightPanelAction,
+  dispatchLiveTailAction,
 }: UseViewSnapshotRestoreParams) {
   useImperativeHandle(
     ref,
@@ -92,6 +103,8 @@ export function useViewSnapshotRestore({
         searchQuery,
         showCellInspector,
       }),
+      dispatchRightPanelAction,
+      dispatchLiveTailAction,
     }),
     [
       handleSaveCsv,
@@ -110,6 +123,8 @@ export function useViewSnapshotRestore({
       onlyMarked,
       searchQuery,
       showCellInspector,
+      dispatchRightPanelAction,
+      dispatchLiveTailAction,
     ],
   );
 

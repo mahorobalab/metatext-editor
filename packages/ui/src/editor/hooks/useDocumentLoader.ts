@@ -29,6 +29,7 @@ function inferMetaHistoryLabel(path: Array<string | number>): string {
   if (root === 'columns') return 'Update column style';
   if (root === 'rows') return 'Update row style';
   if (root === 'cells' || root === 'ranges') return 'Update cell style';
+  if (root === 'comments') return 'Update cell comment';
   if (root === 'rules') return 'Update conditional rules';
   if (root === 'table') return 'Update table settings';
   return 'Update metadata';

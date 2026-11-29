@@ -1,4 +1,5 @@
 mod bundle;
+mod detached;
 mod history;
 
 use bundle::{BundleExportResult, BundleOpenMeta};
@@ -845,6 +846,29 @@ async fn save_bundle_meta(path: String, meta_text: String) -> Result<(), String>
     .map_err(|e| format!("Bundle save meta task join error: {e}"))?
 }
 
+#[tauri::command]
+fn set_always_on_top(window: tauri::WebviewWindow, enabled: bool) -> Result<(), String> {
+    window
+        .set_always_on_top(enabled)
+        .map_err(|e| format!("Failed to set always-on-top: {e}"))
+}
+
+#[tauri::command]
+async fn open_detached_panel(
+    app: tauri::AppHandle,
+    panel_id: String,
+    title: String,
+    width: f64,
+    height: f64,
+) -> Result<(), String> {
+    detached::open_detached_panel(&app, &panel_id, &title, width, height)
+}
+
+#[tauri::command]
+async fn close_detached_panel(app: tauri::AppHandle, panel_id: String) -> Result<(), String> {
+    detached::close_detached_panel(&app, &panel_id)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -871,6 +895,7 @@ pub fn run() {
         })
         .on_window_event(|window, event| {
             if window.label() != "main" {
+                detached::handle_detached_window_event(window.app_handle(), window.label(), event);
                 return;
             }
             match event {
@@ -886,6 +911,7 @@ pub fn run() {
                         capture_window_state(&webview, &store);
                         store.persist();
                     }
+                    detached::close_all_detached_panels(window.app_handle());
                 }
                 _ => {}
             }
@@ -894,6 +920,9 @@ pub fn run() {
             get_app_settings,
             update_app_settings,
             set_window_title,
+            set_always_on_top,
+            open_detached_panel,
+            close_detached_panel,
             get_initial_file,
             load_csv_bytes,
             read_file_append,

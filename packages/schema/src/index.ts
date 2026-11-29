@@ -133,6 +133,13 @@ export interface RowConfig {
   style?: StyleRef;
 }
 
+export interface CellCommentObject {
+  text: string;
+  updatedAt?: string;
+}
+
+export type CellComment = string | CellCommentObject;
+
 export type MetaTextVersion = '1.0' | '0.1';
 
 export interface MetaTextDocument {
@@ -151,6 +158,7 @@ export interface MetaTextDocument {
   ranges?: RangeStyleRule[];
   rows?: Record<string, RowConfig>;
   cells?: Record<string, StyleRef>;
+  comments?: Record<string, CellComment>;
   extensions?: Record<string, unknown>;
   [key: `x-${string}`]: unknown;
 }

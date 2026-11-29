@@ -10,3 +10,4 @@ export * from './history';
 export * from './historyAdapter';
 export * from './cellDiff';
 export * from './bundle';
+export * from './comments';

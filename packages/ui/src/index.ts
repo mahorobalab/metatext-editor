@@ -4,7 +4,25 @@ export {
   type EditorViewSnapshot,
   type MetaTextEditorHandle,
   type MetaTextEditorProps,
+  type RightSidePanelTab,
 } from './MetaTextEditor';
+export {
+  RightSidePanel,
+  type RightSidePanelOpenTab,
+  type RightSidePanelProps,
+} from './editor/components/RightSidePanel';
+export {
+  LiveTailPanel,
+  type LiveTailColumn,
+  type LiveTailPanelProps,
+} from './editor/components/LiveTailPanel';
+export type {
+  DetachedLiveTailAction,
+  DetachedLiveTailSnapshot,
+  DetachedPanelKind,
+  DetachedRightPanelAction,
+  DetachedRightPanelSnapshot,
+} from './editor/detachedTypes';
 export type { NativeClipboardBridge } from './columnClipboard';
 export {
   NEW_FILE_FORMAT_OPTIONS,

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlignLeft,
   ArrowDownToLine,
+  ExternalLink,
   Pause,
   Play,
   Table2,
@@ -43,6 +44,10 @@ export interface LiveTailPanelProps {
   onToggleFollowGrid: () => void;
   onClear: () => void;
   onClose: () => void;
+  /** Optional pop-out handler (Desktop edition opens a native floating window) */
+  onPopOut?: () => void;
+  /** When rendered inside a standalone detached window, fill 100% height and hide top splitter/close */
+  standalone?: boolean;
 }
 
 function getLevelStyle(level: TailLogLevel, isDark: boolean): React.CSSProperties {
@@ -87,6 +92,8 @@ export const LiveTailPanel: React.FC<LiveTailPanelProps> = ({
   onToggleFollowGrid,
   onClear,
   onClose,
+  onPopOut,
+  standalone = false,
 }) => {
   const { t } = useI18n();
   const [viewMode, setViewMode] = useState<'grid' | 'raw'>('grid');
@@ -153,18 +160,32 @@ export const LiveTailPanel: React.FC<LiveTailPanelProps> = ({
 
   return (
     <div
-      style={{
-        height: panelHeight,
-        minHeight: 100,
-        background: isDark ? '#1e1e1e' : '#ffffff',
-        color: toolbarFg,
-        display: 'flex',
-        flexDirection: 'column',
-        flexShrink: 0,
-        position: 'relative',
-      }}
+      style={
+        standalone
+          ? {
+              flex: 1,
+              minHeight: 0,
+              height: '100%',
+              background: isDark ? '#1e1e1e' : '#ffffff',
+              color: toolbarFg,
+              display: 'flex',
+              flexDirection: 'column',
+              position: 'relative',
+            }
+          : {
+              height: panelHeight,
+              minHeight: 100,
+              background: isDark ? '#1e1e1e' : '#ffffff',
+              color: toolbarFg,
+              display: 'flex',
+              flexDirection: 'column',
+              flexShrink: 0,
+              position: 'relative',
+            }
+      }
     >
       {/* Drag-to-resize top splitter handle */}
+      {!standalone && (
       <div
         role="separator"
         aria-orientation="horizontal"
@@ -182,6 +203,7 @@ export const LiveTailPanel: React.FC<LiveTailPanelProps> = ({
           transition: isResizing ? undefined : 'background 120ms ease',
         }}
       />
+      )}
 
       <div
         style={{
@@ -306,15 +328,28 @@ export const LiveTailPanel: React.FC<LiveTailPanelProps> = ({
             <Trash2 size={11} />
             <span>{t('common.clear')}</span>
           </button>
-          <button
-            type="button"
-            aria-label={t('tail.closeAria')}
-            title={t('tail.closeAria')}
-            onClick={onClose}
-            style={{ ...btnStyle, height: 22, padding: '0 5px' }}
-          >
-            <X size={12} />
-          </button>
+          {!standalone && onPopOut && (
+            <button
+              type="button"
+              aria-label={t('desktop.popOutPanel')}
+              title={t('desktop.popOutPanel')}
+              onClick={onPopOut}
+              style={{ ...btnStyle, height: 22, padding: '0 5px' }}
+            >
+              <ExternalLink size={12} />
+            </button>
+          )}
+          {!standalone && (
+            <button
+              type="button"
+              aria-label={t('tail.closeAria')}
+              title={t('tail.closeAria')}
+              onClick={onClose}
+              style={{ ...btnStyle, height: 22, padding: '0 5px' }}
+            >
+              <X size={12} />
+            </button>
+          )}
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ClipboardPaste, Copy, Palette } from 'lucide-react';
+import { ClipboardPaste, Copy, MessageSquarePlus, MessageSquareText, Palette, Trash2 } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import type { CellContextMenuState, CellRangeRect } from '../types';
 
@@ -11,9 +11,12 @@ export interface CellContextMenuProps {
   toolbarFg: string;
   menuItemStyle: React.CSSProperties;
   isReadOnly: boolean;
+  hasComment?: boolean;
   onOpenStyle: (range: CellRangeRect) => void;
   onCopy: (range: CellRangeRect) => void;
   onPaste: (range: CellRangeRect, withStyle: boolean) => void;
+  onEditComment?: (range: CellRangeRect) => void;
+  onDeleteComment?: (range: CellRangeRect) => void;
   onClose: () => void;
 }
 
@@ -25,9 +28,12 @@ export const CellContextMenu: React.FC<CellContextMenuProps> = ({
   toolbarFg,
   menuItemStyle,
   isReadOnly,
+  hasComment = false,
   onOpenStyle,
   onCopy,
   onPaste,
+  onEditComment,
+  onDeleteComment,
   onClose,
 }) => {
   const { t } = useI18n();
@@ -120,6 +126,50 @@ export const CellContextMenu: React.FC<CellContextMenuProps> = ({
         </span>
         <span style={{ fontSize: 10.5, opacity: 0.6 }}>Ctrl+Shift+V</span>
       </button>
+
+      {onEditComment && (
+        <>
+          <div
+            style={{
+              height: 1,
+              background: toolbarBorder,
+              margin: '3px 2px',
+            }}
+          />
+          <button
+            type="button"
+            style={ctxItemStyle(false)}
+            onClick={() => {
+              onClose();
+              onEditComment(range);
+            }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              {hasComment ? <MessageSquareText size={13} /> : <MessageSquarePlus size={13} />}
+              <span>{hasComment ? t('comment.edit') : t('comment.add')}</span>
+            </span>
+            <span style={{ fontSize: 10.5, opacity: 0.6 }}>Shift+F2</span>
+          </button>
+          {hasComment && onDeleteComment && (
+            <button
+              type="button"
+              style={{
+                ...ctxItemStyle(false),
+                color: isDark ? '#f87171' : '#dc2626',
+              }}
+              onClick={() => {
+                onClose();
+                onDeleteComment(range);
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                <Trash2 size={13} />
+                <span>{t('comment.delete')}</span>
+              </span>
+            </button>
+          )}
+        </>
+      )}
     </div>
   );
 };

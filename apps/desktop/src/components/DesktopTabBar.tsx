@@ -4,6 +4,7 @@ import { isMetaTextZipFileName } from '@metatext-editor/core';
 import { NEW_FILE_FORMAT_OPTIONS, useI18n, type NewFileFormat } from '@metatext-editor/ui';
 import type { DesktopTab } from '../hooks/useDesktopTabs';
 import { formatBytesShort } from '../utils/pathUtils';
+import { DesktopWindowControls } from './DesktopWindowControls';
 
 export interface DesktopTabBarProps {
   tabs: DesktopTab[];
@@ -14,6 +15,8 @@ export interface DesktopTabBarProps {
   tabInactiveBg: string;
   barFg: string;
   border: string;
+  alwaysOnTop: boolean;
+  onToggleAlwaysOnTop: () => void;
   onActivateTab: (tabId: string) => void;
   onCloseTab: (tabId: string) => void;
   onNewTab: (format?: NewFileFormat) => void;
@@ -28,6 +31,8 @@ export const DesktopTabBar: React.FC<DesktopTabBarProps> = ({
   tabInactiveBg,
   barFg,
   border,
+  alwaysOnTop,
+  onToggleAlwaysOnTop,
   onActivateTab,
   onCloseTab,
   onNewTab,
@@ -80,18 +85,53 @@ export const DesktopTabBar: React.FC<DesktopTabBarProps> = ({
 
   return (
   <div
-    role="tablist"
-    aria-label={t('desktop.openFilesAria')}
     style={{
       display: 'flex',
       alignItems: 'stretch',
-      height: 32,
+      height: 34,
       background: tabBarBg,
       borderBottom: `1px solid ${border}`,
-      overflowX: 'auto',
-      overflowY: 'hidden',
       flexShrink: 0,
       userSelect: 'none',
+    }}
+  >
+  {/* Top-left app icon */}
+  <div
+    data-tauri-drag-region
+    title="MetaText Editor"
+    style={{
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 36,
+      flexShrink: 0,
+      borderRight: `1px solid ${border}`,
+    }}
+  >
+    <img
+      src="/icon.png"
+      alt="MetaText Editor"
+      width={18}
+      height={18}
+      draggable={false}
+      style={{
+        display: 'block',
+        borderRadius: 3,
+        pointerEvents: 'none',
+      }}
+    />
+  </div>
+
+  <div
+    role="tablist"
+    aria-label={t('desktop.openFilesAria')}
+    style={{
+      flex: 1,
+      minWidth: 0,
+      display: 'flex',
+      alignItems: 'stretch',
+      overflowX: 'auto',
+      overflowY: 'hidden',
     }}
   >
     {tabs.map((tab) => {
@@ -238,6 +278,26 @@ export const DesktopTabBar: React.FC<DesktopTabBarProps> = ({
     >
       <Plus size={14} />
     </button>
+
+    {/* Draggable title bar spacer */}
+    <div
+      data-tauri-drag-region
+      style={{
+        flex: 1,
+        minWidth: 28,
+        height: '100%',
+      }}
+    />
+  </div>
+
+  {/* Right-aligned Always-on-Top pin + Windows minimize/maximize/close controls */}
+  <DesktopWindowControls
+    isDark={isDark}
+    fg={barFg}
+    border={border}
+    alwaysOnTop={alwaysOnTop}
+    onToggleAlwaysOnTop={onToggleAlwaysOnTop}
+  />
 
     {newMenuPos && (
       <div

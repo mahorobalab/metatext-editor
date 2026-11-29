@@ -397,6 +397,39 @@ export const en = {
   'export.rawTotal': 'Raw total: ~{size}',
   'export.exportBtn': 'Export',
   'export.exportingBtn': 'Exporting...',
+
+  // Cell Comments
+  'comment.tabTitle': 'Comments',
+  'comment.add': 'Add Comment',
+  'comment.edit': 'Edit Comment',
+  'comment.delete': 'Delete Comment',
+  'comment.deleteShort': 'Delete',
+  'comment.save': 'Save Comment (Ctrl+Enter)',
+  'comment.placeholder': 'Write a comment...',
+  'comment.dialogAria': 'Cell comment editor',
+  'comment.panelAria': 'Comments panel',
+  'comment.showPanel': 'Show Comments panel',
+  'comment.hidePanel': 'Hide Comments panel',
+  'comment.searchPlaceholder': 'Filter comments...',
+  'comment.countLabel': '{count} comments',
+  'comment.sortRow': 'Row order',
+  'comment.sortUpdated': 'Recently updated',
+  'comment.emptyTitle': 'No cell comments yet',
+  'comment.emptyHint': 'Right-click a cell or press Shift+F2 to add a comment.',
+  'comment.noMatches': 'No matching comments',
+  'comment.jumpTooltip': 'Jump to cell',
+
+  // Desktop Window Controls
+  'desktop.pinWindow': 'Pin window on top (Always on Top)',
+  'desktop.unpinWindow': 'Unpin window from top',
+  'desktop.minimize': 'Minimize',
+  'desktop.maximize': 'Maximize',
+  'desktop.restore': 'Restore',
+  'desktop.popOutPanel': 'Open in floating window',
+  'desktop.dockBackPanel': 'Dock back to main window',
+  'desktop.dockBackShort': 'Dock',
+  'desktop.sidePanelTitle': 'Side Panel',
+  'desktop.detachedWaiting': 'Connecting to main window...',
 } as const;
 
 export type MessageKey = keyof typeof en;

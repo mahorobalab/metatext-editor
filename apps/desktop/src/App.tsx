@@ -17,9 +17,12 @@ import {
   useSystemTheme,
   type MessageKey,
   type NativeClipboardBridge,
+  type RightSidePanelTab,
 } from '@metatext-editor/ui';
 import { useDesktopTabs } from './hooks/useDesktopTabs';
+import { useDetachedPanels } from './hooks/useDetachedPanels';
 import { DesktopTabBar } from './components/DesktopTabBar';
+import { DesktopWindowControls } from './components/DesktopWindowControls';
 
 export const App: React.FC = () => {
   const {
@@ -44,12 +47,28 @@ export const App: React.FC = () => {
 
   const [showEmptySettings, setShowEmptySettings] = useState(false);
   const [showEmptyAbout, setShowEmptyAbout] = useState(false);
-  const [rightPanel, setRightPanel] = useState<'none' | 'meta' | 'history'>('none');
+  const [alwaysOnTop, setAlwaysOnTop] = useState(false);
+  const {
+    detachedPanels,
+    handlePopOutPanel,
+    handleDetachedRightStateChange,
+    handleDetachedTailStateChange,
+  } = useDetachedPanels({ activeTabId, editorRefs });
+  const [rightPanel, setRightPanel] = useState<RightSidePanelTab>('none');
   const showMetaPanel = rightPanel === 'meta';
   const showHistoryPanel = rightPanel === 'history';
   const [isDraggingFile, setIsDraggingFile] = useState(false);
   const [showWelcomeNewMenu, setShowWelcomeNewMenu] = useState(false);
   const welcomeNewMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const handleToggleAlwaysOnTop = () => {
+    const next = !alwaysOnTop;
+    setAlwaysOnTop(next);
+    void invoke('set_always_on_top', { enabled: next }).catch((err) => {
+      console.error('Failed to toggle always-on-top:', err);
+      setAlwaysOnTop(!next);
+    });
+  };
 
   useEffect(() => {
     if (!showWelcomeNewMenu) return;
@@ -277,6 +296,8 @@ export const App: React.FC = () => {
           tabInactiveBg={tabInactiveBg}
           barFg={barFg}
           border={border}
+          alwaysOnTop={alwaysOnTop}
+          onToggleAlwaysOnTop={handleToggleAlwaysOnTop}
           onActivateTab={activateTab}
           onCloseTab={(id) => closeTab(id)}
           onNewTab={handleNewTab}
@@ -322,7 +343,20 @@ export const App: React.FC = () => {
                     nativeClipboard={nativeClipboard}
                     historyAdapter={tab.historyAdapter}
                     rightSidePanel={rightPanel}
-                    onRightSidePanelChange={setRightPanel}
+                    onRightSidePanelChange={(next) => {
+                      setRightPanel(next);
+                      if (detachedPanels.right) {
+                        if (next === 'none') {
+                          void invoke('close_detached_panel', { panelId: 'right' }).catch(() => {});
+                        } else {
+                          handlePopOutPanel('right');
+                        }
+                      }
+                    }}
+                    detachedPanels={detachedPanels}
+                    onPopOutPanel={handlePopOutPanel}
+                    onDetachedRightStateChange={handleDetachedRightStateChange}
+                    onDetachedTailStateChange={handleDetachedTailStateChange}
                     onExportBundle={
                       tab.filePath
                         ? async ({ includeHistory }) => {
@@ -388,28 +422,68 @@ export const App: React.FC = () => {
       <div
         style={{
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-          gap: 6,
-          padding: '8px 12px',
+          alignItems: 'stretch',
+          justifyContent: 'space-between',
+          height: 34,
+          background: tabBarBg,
+          borderBottom: `1px solid ${border}`,
+          flexShrink: 0,
+          userSelect: 'none',
         }}
       >
-        <button
-          type="button"
-          style={{ ...btnStyle, padding: '5px 8px' }}
-          title={t('common.settings')}
-          onClick={() => setShowEmptySettings(true)}
+        <div
+          data-tauri-drag-region
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            paddingLeft: 10,
+            fontSize: 12,
+            fontWeight: 600,
+            color: barFg,
+            opacity: 0.9,
+          }}
         >
-          <Settings size={14} />
-        </button>
-        <button
-          type="button"
-          style={{ ...btnStyle, padding: '5px 8px' }}
-          title={t('toolbar.aboutTitle')}
-          onClick={() => setShowEmptyAbout(true)}
-        >
-          <Info size={14} />
-        </button>
+          <img
+            src="/icon.png"
+            alt="MetaText Editor"
+            width={18}
+            height={18}
+            draggable={false}
+            style={{
+              display: 'block',
+              borderRadius: 3,
+              pointerEvents: 'none',
+            }}
+          />
+          <span data-tauri-drag-region>MetaText Editor</span>
+        </div>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, paddingRight: 6 }}>
+          <button
+            type="button"
+            style={{ ...btnStyle, padding: '4px 7px' }}
+            title={t('common.settings')}
+            onClick={() => setShowEmptySettings(true)}
+          >
+            <Settings size={13} />
+          </button>
+          <button
+            type="button"
+            style={{ ...btnStyle, padding: '4px 7px' }}
+            title={t('toolbar.aboutTitle')}
+            onClick={() => setShowEmptyAbout(true)}
+          >
+            <Info size={13} />
+          </button>
+        </div>
+        <DesktopWindowControls
+          isDark={isDark}
+          fg={barFg}
+          border={border}
+          alwaysOnTop={alwaysOnTop}
+          onToggleAlwaysOnTop={handleToggleAlwaysOnTop}
+        />
       </div>
 
       <div

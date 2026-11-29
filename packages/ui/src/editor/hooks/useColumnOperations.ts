@@ -4,6 +4,9 @@ import type { MetaTextDocument, MetaTextFormat } from '@metatext-editor/schema';
 import {
   UndoRedoHistory,
   patchMetaJsonc,
+  remapCommentsOnDeleteCols,
+  remapCommentsOnInsertCols,
+  remapCommentsOnRenameCol,
   type ColumnSnapshot,
   type EditCommand,
   type ParsedCsvData,
@@ -184,12 +187,21 @@ export function useColumnOperations({
           afterKey: uniqueKey,
         },
       ];
-      if (colKey !== uniqueKey && meta.columns?.[colKey]) {
+      if (colKey !== uniqueKey) {
         let text = prevMetaText;
-        text = patchMetaJsonc(text, ['columns', uniqueKey], meta.columns[colKey]);
-        text = patchMetaJsonc(text, ['columns', colKey], undefined);
-        scheduleMetaSave(text, { skipHistory: true });
-        if (text !== prevMetaText) {
+        let metaChanged = false;
+        if (meta.columns?.[colKey]) {
+          text = patchMetaJsonc(text, ['columns', uniqueKey], meta.columns[colKey]);
+          text = patchMetaJsonc(text, ['columns', colKey], undefined);
+          metaChanged = true;
+        }
+        const commentRemap = remapCommentsOnRenameCol(meta.comments, colKey, uniqueKey);
+        if (commentRemap.changed) {
+          text = patchMetaJsonc(text, ['comments'], commentRemap.nextComments);
+          metaChanged = true;
+        }
+        if (metaChanged && text !== prevMetaText) {
+          scheduleMetaSave(text, { skipHistory: true });
           steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText: text });
         }
       }
@@ -213,6 +225,7 @@ export function useColumnOperations({
     isReadOnly,
     activeFormat,
     meta.columns,
+    meta.comments,
     metaTextRef,
     historyRef,
     scheduleMetaSave,
@@ -283,20 +296,30 @@ export function useColumnOperations({
       const steps: EditCommand[] = [
         { type: 'deleteCols', cols: snapshots, reindexKeys: !csvData.dialect.hasHeader },
       ];
-      if (csvData.dialect.hasHeader) {
+      {
         let text = prevMetaText;
         let changed = false;
-        for (const k of colKeys) {
-          if (meta.columns?.[k]) {
-            text = patchMetaJsonc(text, ['columns', k], undefined);
-            changed = true;
+        if (csvData.dialect.hasHeader) {
+          for (const k of colKeys) {
+            if (meta.columns?.[k]) {
+              text = patchMetaJsonc(text, ['columns', k], undefined);
+              changed = true;
+            }
           }
         }
-        if (changed) {
+        const commentRemap = remapCommentsOnDeleteCols(
+          meta.comments,
+          sortedAsc,
+          colKeys,
+          csvData.dialect.hasHeader,
+        );
+        if (commentRemap.changed) {
+          text = patchMetaJsonc(text, ['comments'], commentRemap.nextComments);
+          changed = true;
+        }
+        if (changed && text !== prevMetaText) {
           scheduleMetaSave(text, { skipHistory: true });
-          if (text !== prevMetaText) {
-            steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText: text });
-          }
+          steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText: text });
         }
       }
       historyRef.current.push(
@@ -322,6 +345,7 @@ export function useColumnOperations({
       rowsRef,
       historyRef,
       meta.columns,
+      meta.comments,
       metaTextRef,
       scheduleMetaSave,
       setCsvData,
@@ -504,13 +528,25 @@ export function useColumnOperations({
           reindexKeys: !csvData.dialect.hasHeader,
         },
       ];
-      if (metaCopies.length > 0) {
+      {
         let text = prevMetaText;
+        let changed = false;
         for (const item of metaCopies) {
           text = patchMetaJsonc(text, ['columns', item.newKey], item.cfg);
+          changed = true;
         }
-        scheduleMetaSave(text, { skipHistory: true });
-        if (text !== prevMetaText) {
+        const commentRemap = remapCommentsOnInsertCols(
+          meta.comments,
+          insertIdx,
+          actualCols.length,
+          csvData.dialect.hasHeader,
+        );
+        if (commentRemap.changed) {
+          text = patchMetaJsonc(text, ['comments'], commentRemap.nextComments);
+          changed = true;
+        }
+        if (changed && text !== prevMetaText) {
+          scheduleMetaSave(text, { skipHistory: true });
           steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText: text });
         }
       }
@@ -533,6 +569,7 @@ export function useColumnOperations({
       isReadOnly,
       autoWidths,
       meta.columns,
+      meta.comments,
       rowsRef,
       historyRef,
       metaTextRef,
@@ -587,7 +624,8 @@ export function useColumnOperations({
         rowsRef.current[r]!.splice(insertIdx, 0, ...emptyCells);
       }
 
-      historyRef.current.push(
+      const prevMetaText = metaTextRef.current ?? '';
+      const steps: EditCommand[] = [
         {
           type: 'insertCols',
           index: insertIdx,
@@ -596,6 +634,22 @@ export function useColumnOperations({
           widths: blankWidths,
           reindexKeys: !csvData.dialect.hasHeader,
         },
+      ];
+      const commentRemap = remapCommentsOnInsertCols(
+        meta.comments,
+        insertIdx,
+        count,
+        csvData.dialect.hasHeader,
+      );
+      if (commentRemap.changed) {
+        const nextText = patchMetaJsonc(prevMetaText, ['comments'], commentRemap.nextComments);
+        if (nextText !== prevMetaText) {
+          scheduleMetaSave(nextText, { skipHistory: true });
+          steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText: nextText });
+        }
+      }
+      historyRef.current.push(
+        steps.length === 1 ? steps[0]! : { type: 'composite', steps },
         `Insert ${count} blank column${count === 1 ? '' : 's'} ${side}`,
       );
 
@@ -610,6 +664,9 @@ export function useColumnOperations({
       csvData,
       isReadOnly,
       autoWidths,
+      meta.comments,
+      metaTextRef,
+      scheduleMetaSave,
       rowsRef,
       historyRef,
       setCsvData,
@@ -709,6 +766,7 @@ export function useColumnOperations({
       rowsRef,
       historyRef,
       meta.columns,
+      meta.comments,
       metaTextRef,
       scheduleMetaSave,
       setCsvData,

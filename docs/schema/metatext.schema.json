@@ -312,12 +312,43 @@
         "$ref": "#/definitions/styleRef"
       }
     },
+    "comments": {
+      "type": "object",
+      "description": "Per-cell comments keyed by '<rowIndex>:<colKey>' (0-based raw data row index and column key, e.g. '2:status' or '2:4').",
+      "additionalProperties": {
+        "$ref": "#/definitions/cellComment"
+      }
+    },
     "extensions": {
       "type": "object",
       "description": "Namespaced tool-specific extension settings preserved without modification by other tools."
     }
   },
   "definitions": {
+    "cellComment": {
+      "description": "Either a plain comment string or a structured comment object with an optional ISO-8601 updatedAt timestamp.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Comment body text (may contain newlines)."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "ISO-8601 timestamp when the comment was last updated."
+            }
+          }
+        }
+      ]
+    },
     "styleRef": {
       "description": "Either a named style key defined in top-level 'styles', or an inline cellStyle object.",
       "oneOf": [

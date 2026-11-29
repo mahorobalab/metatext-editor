@@ -16,6 +16,7 @@ import {
   type MessageKey,
   type MetaTextEditorHandle,
   type NewFileFormat,
+  type RightSidePanelTab,
   type ThemePreference,
 } from '@metatext-editor/ui';
 import {
@@ -80,7 +81,7 @@ export const App: React.FC = () => {
   const initial = useMemo(() => loadPlaygroundSettings(), []);
   const [preset, setPreset] = useState<PresetKey>('spec');
   const [themePref, setThemePref] = useState<ThemePreference>(initial.theme);
-  const [rightPanel, setRightPanel] = useState<'none' | 'history' | 'meta'>(
+  const [rightPanel, setRightPanel] = useState<RightSidePanelTab>(
     initial.showMetaPanel ? 'meta' : 'none',
   );
   const showMetaPanel = rightPanel === 'meta';

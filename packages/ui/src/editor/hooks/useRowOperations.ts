@@ -9,6 +9,8 @@ import type { MetaTextDocument, RowMarker } from '@metatext-editor/schema';
 import {
   UndoRedoHistory,
   patchMetaJsonc,
+  remapCommentsOnDeleteRows,
+  remapCommentsOnInsertRows,
   type CellChange,
   type EditCommand,
   type ParsedCsvData,
@@ -364,6 +366,8 @@ export function useRowOperations({
       }
       removeRowsFromOrder(uniqueDesc);
       const steps: EditCommand[] = [{ type: 'deleteRows', rows: deletedSnapshots }];
+      let nextMetaText = prevMetaText;
+      let metaChanged = false;
       if (markers.length > 0) {
         const nextMarkers = markers
           .filter((m) => !removedSet.has(m.row))
@@ -374,11 +378,21 @@ export function useRowOperations({
             }
             return shift > 0 ? { ...m, row: m.row - shift } : m;
           });
-        persistMarkers(nextMarkers, { skipHistory: true });
-        const afterMetaText = metaTextRef.current ?? '';
-        if (afterMetaText !== prevMetaText) {
-          steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText });
-        }
+        nextMetaText = patchMetaJsonc(
+          nextMetaText,
+          ['view', 'markers'],
+          nextMarkers.length > 0 ? nextMarkers : undefined,
+        );
+        metaChanged = true;
+      }
+      const commentRemap = remapCommentsOnDeleteRows(meta.comments, uniqueAsc);
+      if (commentRemap.changed) {
+        nextMetaText = patchMetaJsonc(nextMetaText, ['comments'], commentRemap.nextComments);
+        metaChanged = true;
+      }
+      if (metaChanged && nextMetaText !== prevMetaText) {
+        scheduleMetaSave(nextMetaText, { skipHistory: true });
+        steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText: nextMetaText });
       }
       historyRef.current.push(
         steps.length === 1 ? steps[0]! : { type: 'composite', steps },
@@ -401,7 +415,8 @@ export function useRowOperations({
       historyRef,
       removeRowsFromOrder,
       markers,
-      persistMarkers,
+      meta.comments,
+      scheduleMetaSave,
       setSelection,
       setDirtyCsv,
       setDataVersion,
@@ -442,15 +457,23 @@ export function useRowOperations({
       const steps: EditCommand[] = [
         { type: 'insertRows', index: insertIdx, rows: copies.map((r) => [...r]) },
       ];
+      let nextMetaText = prevMetaText;
+      let metaChanged = false;
       if (markers.length > 0 && markers.some((m) => m.row >= insertIdx)) {
-        persistMarkers(
-          markers.map((m) => (m.row >= insertIdx ? { ...m, row: m.row + copies.length } : m)),
-          { skipHistory: true },
+        const nextMarkers = markers.map((m) =>
+          m.row >= insertIdx ? { ...m, row: m.row + copies.length } : m,
         );
-        const afterMetaText = metaTextRef.current ?? '';
-        if (afterMetaText !== prevMetaText) {
-          steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText });
-        }
+        nextMetaText = patchMetaJsonc(nextMetaText, ['view', 'markers'], nextMarkers);
+        metaChanged = true;
+      }
+      const commentRemap = remapCommentsOnInsertRows(meta.comments, insertIdx, copies.length);
+      if (commentRemap.changed) {
+        nextMetaText = patchMetaJsonc(nextMetaText, ['comments'], commentRemap.nextComments);
+        metaChanged = true;
+      }
+      if (metaChanged && nextMetaText !== prevMetaText) {
+        scheduleMetaSave(nextMetaText, { skipHistory: true });
+        steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText: nextMetaText });
       }
       historyRef.current.push(
         steps.length === 1 ? steps[0]! : { type: 'composite', steps },
@@ -471,7 +494,8 @@ export function useRowOperations({
       historyRef,
       insertRowsIntoOrder,
       markers,
-      persistMarkers,
+      meta.comments,
+      scheduleMetaSave,
       setDirtyCsv,
       setDataVersion,
       onDocumentEdit,
@@ -503,15 +527,23 @@ export function useRowOperations({
       const steps: EditCommand[] = [
         { type: 'insertRows', index: insertIdx, rows: blanks.map((r) => [...r]) },
       ];
+      let nextMetaText = prevMetaText;
+      let metaChanged = false;
       if (markers.length > 0 && markers.some((m) => m.row >= insertIdx)) {
-        persistMarkers(
-          markers.map((m) => (m.row >= insertIdx ? { ...m, row: m.row + count } : m)),
-          { skipHistory: true },
+        const nextMarkers = markers.map((m) =>
+          m.row >= insertIdx ? { ...m, row: m.row + count } : m,
         );
-        const afterMetaText = metaTextRef.current ?? '';
-        if (afterMetaText !== prevMetaText) {
-          steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText });
-        }
+        nextMetaText = patchMetaJsonc(nextMetaText, ['view', 'markers'], nextMarkers);
+        metaChanged = true;
+      }
+      const commentRemap = remapCommentsOnInsertRows(meta.comments, insertIdx, count);
+      if (commentRemap.changed) {
+        nextMetaText = patchMetaJsonc(nextMetaText, ['comments'], commentRemap.nextComments);
+        metaChanged = true;
+      }
+      if (metaChanged && nextMetaText !== prevMetaText) {
+        scheduleMetaSave(nextMetaText, { skipHistory: true });
+        steps.push({ type: 'metaChange', beforeMetaText: prevMetaText, afterMetaText: nextMetaText });
       }
       historyRef.current.push(
         steps.length === 1 ? steps[0]! : { type: 'composite', steps },
@@ -539,7 +571,8 @@ export function useRowOperations({
       historyRef,
       insertRowsIntoOrder,
       markers,
-      persistMarkers,
+      meta.comments,
+      scheduleMetaSave,
       debouncedFilterQuery,
       onlyMarked,
       pendingJumpAfterInsertRef,

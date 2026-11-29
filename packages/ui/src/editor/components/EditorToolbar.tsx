@@ -84,6 +84,8 @@ export interface EditorToolbarProps {
   zebraEnabled: boolean;
   showCellInspector: boolean;
   showHistoryPanel: boolean;
+  showCommentsPanel: boolean;
+  commentCount: number;
   savingSnapshot?: boolean;
   onLockReadOnly: () => void;
   onUnlockEditing: () => void;
@@ -91,6 +93,7 @@ export interface EditorToolbarProps {
   onToggleZebra: () => void;
   onToggleCellInspector: () => void;
   onToggleHistoryPanel: () => void;
+  onToggleCommentsPanel: () => void;
   onOpenSettings: () => void;
   onOpenAbout: () => void;
   isColumnSelectionMode: boolean;
@@ -239,6 +242,8 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
       zebraEnabled={p.zebraEnabled}
       showCellInspector={p.showCellInspector}
       showHistoryPanel={p.showHistoryPanel}
+      showCommentsPanel={p.showCommentsPanel}
+      commentCount={p.commentCount}
       savingSnapshot={p.savingSnapshot}
       onToggleUnlockPopover={() => p.setOpenMenu((m) => (m === 'unlock' ? 'none' : 'unlock'))}
       onLockReadOnly={p.onLockReadOnly}
@@ -248,6 +253,7 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
       onToggleZebra={p.onToggleZebra}
       onToggleCellInspector={p.onToggleCellInspector}
       onToggleHistoryPanel={p.onToggleHistoryPanel}
+      onToggleCommentsPanel={p.onToggleCommentsPanel}
       onOpenExportBundle={p.onOpenExportBundle}
       onOpenSettings={p.onOpenSettings}
       onOpenAbout={p.onOpenAbout}
