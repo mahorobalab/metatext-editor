@@ -32,15 +32,15 @@
      "url": "https://mahorobalab.github.io/metatext-spec/schemas/v1/metatext.schema.json"
    }
    ```
-3. テスト用サンプルを SchemaStore リポジトリにコピーする：
-   - `docs/plan/json.schemastore.org/test/csv-sample.metatext.jsonc` → `src/test/metatext/csv-sample.metatext.jsonc`
-   - `docs/plan/json.schemastore.org/test/log-sample.metatext.jsonc` → `src/test/metatext/log-sample.metatext.jsonc`
-4. ローカル検証（任意・SchemaStore の CONTRIBUTING.md に従う）：
+   > ※ 外部 URL ホスト型（self-hosted / remote）として登録するため、`src/schemas/json/` や `src/test/` へのファイル配置は不要です（`src/test/metatext/` のみを配置すると `src/schemas/json/metatext.json` 不在でチェックがエラーになります）。
+3. ローカル検証（任意・SchemaStore の CONTRIBUTING.md に従う）：
    ```bash
    npm ci
-   npm test
+   node ./cli.js check
+   # catalog.json 関連のみ素早く確認する場合:
+   # node ./cli.js check --schema-name=schema-catalog.json
    ```
-5. commit & push して `SchemaStore/schemastore` へ Pull Request を作成する。
+4. commit & push して `SchemaStore/schemastore` へ Pull Request を作成する。
 
 ---
 
@@ -66,7 +66,6 @@ MetaText is an open JSONC sidecar specification for plain-text tabular and log f
 
 ## Changes
 - Added `MetaText` entry to `src/api/json/catalog.json` matching `*.metatext.jsonc`
-- Added validation test fixtures under `src/test/metatext/`
 ```
 
 ---
