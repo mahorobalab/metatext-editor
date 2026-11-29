@@ -50,10 +50,13 @@ Open and edit 100,000+ rows smoothly at 60fps in a spreadsheet-like Canvas grid 
 
 Instead of modifying or converting your original CSV file, MetaText Editor saves all visual metadata — column widths, cell/row colors, conditional formatting rules, view sort order, row markers, and filter presets — in a companion `.metatext.jsonc` sidecar file next to your data.
 
-■ Why MetaText Editor for CSV & Structured Text?
-- Opens huge CSV files (100k+ rows) smoothly without freezing like traditional spreadsheet apps.
+■ Why MetaText Editor Desktop?
+- Standalone ~9 MB native Rust + Tauri v2 app — launches instantly with no IDE or browser overhead.
+- Opens huge CSV files (100k to 1M+ rows) smoothly with native Rust I/O and safe atomic chunked saving that never corrupts your source file.
+- Multi-tab workspace with automatic tab sleeping (frees RAM for inactive large files) and automatic session & window layout restore.
+- Direct `.metatext.zip` editing: open, edit, and save portable bundles in place without unzipping.
 - Preserves your original encoding (UTF-8, UTF-8 BOM, Shift-JIS), line endings (LF/CRLF), and delimiters — no unwanted date auto-conversion or broken leading zeros.
-- Keeps diffs clean in Git because formatting lives in `.metatext.jsonc` with comments preserved.
+- 100% offline & local with zero telemetry — safe for confidential business data and production logs.
 
 ■ Powerful Data Exploration
 - Instant query filtering (`col:val`, `OR`, `-not`, `>100`, `/regex/`), context rows (`grep -C`), consecutive duplicate collapse, column value facets, and reusable filter presets.

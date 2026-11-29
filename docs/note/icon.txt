@@ -1,0 +1,11 @@
+    VG（元データ）
+    docs/site/assets/icon.svg — LP 用
+    apps/playground/public/icon.svg — Web / PWA アプリ用（docs/site/assets/icon.svg と同一）
+    デスクトップアプリ（Tauri）用
+    apps/desktop/src-tauri/icons/icon.ico
+    apps/desktop/src-tauri/icons/icon.png（※現在は 32×32 のみ入っています）
+    調整した画像（SVG または 1024×1024 程度の透過 PNG）ができたら教えていただければ、以下へまとめて反映・書き出しできます。
+
+    LP / Web (PWA) 用 SVG・PNG
+    Tauri デスクトップ 用（icon.ico / 各サイズ PNG / ストア用サイズ）
+    VS Code Marketplace 用アイコン（apps/vscode/、128×128 以上 PNG）

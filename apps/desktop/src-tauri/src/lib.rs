@@ -658,6 +658,39 @@ fn resolve_history_repo_for_read(file_path: &Path) -> Result<Option<GixHistoryRe
 }
 
 #[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    let trimmed = url.trim();
+    if !trimmed.starts_with("https://") && !trimmed.starts_with("http://") {
+        return Err("Only http:// and https:// URLs are allowed".to_string());
+    }
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        std::process::Command::new("rundll32")
+            .args(["url.dll,FileProtocolHandler", trimmed])
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn()
+            .map_err(|e| format!("Failed to open URL: {e}"))?;
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .arg(trimmed)
+            .spawn()
+            .map_err(|e| format!("Failed to open URL: {e}"))?;
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        std::process::Command::new("xdg-open")
+            .arg(trimmed)
+            .spawn()
+            .map_err(|e| format!("Failed to open URL: {e}"))?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
 async fn history_save_snapshot(
     file_path: String,
     message: String,
@@ -884,7 +917,8 @@ pub fn run() {
             load_bundle_meta,
             load_bundle_data,
             save_bundle_data,
-            save_bundle_meta
+            save_bundle_meta,
+            open_external_url
         ])
         .run(tauri::generate_context!())
         .expect("error while running MetaText Editor desktop application");

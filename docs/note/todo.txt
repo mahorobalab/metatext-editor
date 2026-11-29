@@ -1,9 +1,62 @@
 
 ・アイコン確認
+    docs\note\icon.txt
 
-・アバウト 「ウェブサイト」のリンクが無い
-    
- ・SchemaStore に登録
+
+・Feature
+    Gemini案
+        docs\plan\v1.1-features-and-desktop-differentiation-plan.md
+        ◯ 1. セルコメント機能               → 自分案
+        ◯ 2A. 最前面固定 (Always on Top)    → 自分案
+        ◯ 2B. 最近開いたファイル＆フォルダで開く
+
+        後 2C. クリップボードから新規グリッド展開
+        ◯ 3. 履歴・メタデータ＆Live Tail フローティング化 → 自分案
+
+        後 4. フィルタ結果 / マーカー行の別 CSV 書き出し
+        後 5. 2ファイル差分比較ビュー（CSV Diff）
+
+    自分案
+        1.0に含める
+        ・コメント書き込み機能
+        ・ラインジャンプ 検索の右
+        ・フィルタで ↓キーで履歴
+        ・Ctrl+F 検索、Ctrl+FF
+        デスクトップ版のみ
+        ・フローティングウィンドウは、デスクトップ版のみ
+        ・デスクトップ版は、最前面は、メイン、履歴、Live Tail 個別でできる
+        ・デスクトップ版は、マウスフロートコメント表示(クリック不要)、コメントリスト(履歴ウィンドウと同じタブ)
+        ・デスクトップ版は、履歴・メタデータパネル、Live Tailフローティング対応
+
+        1.1以降
+        ・ウィンドウ分割機能
+        ・フィルタ結果 / マーカー行の別 CSV 書き出し
+        ・Diff → 後回し
+        ・ファイル分割、行単位、条件 
+        ・列挙型ウィンドウ分割
+        ・GBクラスのファイルがフリーズせずに開けるか → チューニングの余地ありだったはず
+        ・.gz 読込
+        ・マーカー別フィルター
+        ・型バリデーション
+        ・入力補完
+        ・条件付き書式
+
+
+・スマホ表示
+    デフォルトで履歴ウィンドウでてて見えない
+    サンプルのメタデータのコメントが日本語
+    右下のリンクは閉じた状態で
+    サンプルが固定列 スマホで操作不明になる 固定列なしをサンプル
+    ステータスバーが見えない
+    iPhoneでスタイルが見えない
+
+・GIF動画作成する
+    ScreenToGif
+    横幅 800px〜1000px 程度・FPS 10〜15・容量 2〜3MB以内
+
+・ヘルプ用スクリーンショット
+
+・SchemaStore に登録
     → docs\plan\json.schemastore.org
     json.schemastore.org
 
@@ -18,10 +71,6 @@
 
 ・概要に関連アプリのリンク
 
-
-・Versionを1.0.0 にする Infoダイアログ二表示されてる
-    v0.1.0 · デスクトップアプリ (Tauri)
-
 ・Web版のカードのURL 確定
     ・アマゾンアソシエイトも？ X 審査だるい
         → 忍者AdMax 検討
@@ -29,17 +78,18 @@
 ・デスクトップ版のメリット洗い出す
     メモリー節約
 
-
-
-
 ・ヘルプ作成
     MH-Portalの方で作業
+    ・MH-Portal に載せる ヘルプリンク
+
 ・リリース
+    GIF動画作成する
     VSIX (Visual Studio Marketplace
         ・VS Code マーケットプレイス、 MS Store, BOOTH版
     MSIX (Microsoft Store)
         npm install @microsoft/winappcli --save-dev
         ・VS Marketplaces CSV,TSV,Log,jsonl ヒットするよう調整
+
 ・ビルド
     一発で publishしたい
 ・アップデート
@@ -47,9 +97,6 @@
 
 ・Windows版の差別化ポイント洗い出し
 
-・型バリデーション
-・入力補完
-・条件付き書式
 
 ・ README.mdに追記
     • Installation / Download セクション:
@@ -57,8 +104,6 @@
 	• GitHub Releases でのバイナリ配布は行わない旨を明記。
 
 
-・Web LP ダサすぎる問題、いかにもAI モノトーンでビジネスっぽく
-・MH-Portal に載せる ヘルプリンク
 
 
 -- 保留 --
@@ -87,198 +132,6 @@
 
 -- 済 --
 
-・テーマ、ウィンドウ位置記憶
-・JSON Schema 定義必要？
-・マーカー機能 次々打って、ジャンプできる
-・行の高さ
-・デフォルトスキーマ
-・Ctrl＋マウスホイールで拡大縮小
-・ファイル 新規 閉じる 名前を付けて保存
-・タブ表示 → デスクトップ版だけ、Webは無し
-・左下のファイル名にマウスを乗せるとフルパス
-・MetaLogの検討
-・複数ファイル→ タブ表示
-・設定がタブを変えると高さが変わる、上を固定
-・行列の左上は、チェックですべて選択になってる
-    → Excel形式表示 A1かR1C1 設定に合わせる
-・列クリックをデフォルトソートでいいのか
-    → ダブルクリックに変更 → 行の挿入で変な動きになるので右クリックに変更
-・最後のファイルを自動で開く
-    → デスクトップ版だけ
-・行ごと色変える
-・セルの書式の行挿入は削除
-
-・列右クリック ※ 複数列も対応 飛んだ列は非対応
-    タイトル編集 → 列の中でインライン編集
-    スタイル → 上のスタイルが展開
-    コピー → 他のアプリに貼れるように
-    貼り付け (スタイルあり) → 直前が列コピーの場合 できればExcel 互換
-    値のみ貼り付け → 直前が列コピーじゃなくても区切り文字等の場合可能な限り対応
-    削除 → 列削除
-    列の非表示 → 間の縦線を太く
-    -
-    列を左に複製
-    列を右に複製
-    -
-    左に空白列挿入
-    右に空白列挿入
-    -
-    列を左にずらず → 位置が入れ替わる
-    列を右にずらす → 位置が入れ替わる
-    ・行列削除で、確認ダイアログ
-    ・列の非表示 → 再表示は設定から行ってくださいダイアログ
-    ・2列以上選んで右クリックすると１列だけになる → 連続列は処理できるように対応
-
-・行右クリック ※ ショートカットは列と同じ
-    右クリック時 １列目しか選択されない その行の列全体選択
-    スタイル → 上のスタイルが展開 書式(format は非表示) タイトルが Rows Style
-    コピー → 他のアプリに貼れるように
-    貼り付け (スタイルあり) → 直前が行コピーの場合、できれば Excel 互換
-    値のみ貼り付け → 直前が行コピーじゃなくてもCSV、TSV スペース区切り等の場合、可能な限り対応
-    削除 → 行削除 確認ダイアログ → 設定は無し
-    -
-    行を上に複製 → 連続複数行も対応
-    行を下に複製 → 連続複数行も対応
-    -
-    上に空白行挿入 → 連続複数行も対応同じ数
-    下に空白行挿入 → 連続複数行も対応同じ数
-
-・リファクタリング計画
-    → AGENTS.mdで今後は随時
-
-・テストメトリクス計測
-・1000行以上のソース調べる
-    ^(?:[^\n]*\n){1000}
-
-・セル右クリック 複数選択も対応
-    スタイル → 上のスタイルが展開
-    コピー
-    貼り付け (スタイルあり)
-    値のみ貼り付け
-・選択セル内移動、Tab 右 一番右→左下、Enter 下 一番下 → セルない範囲の右上 ※ Excelに合わせる 
-・F2でセル内編集 ※ Excelに合わせる 今はマーカーになってる？ マーカー編集とは、テキストが全部選択じゃなくてカーソルが一番後ろに入った状態になること
-・meta-csv の記述がまだ結構残ってる → Ctrl+Shift+F → metatext-editor
-・Style ESCで閉じるように
-・マーカーアイコンの右に「Marker」テキスト
-・マーカーとSearchの位置を逆に
-・D%Dでオープン、デスクトップ版とWeb版 → デスクトップ版は、新規タブ、Web版は、編集が入っていたら確認ダイアログ VS Codeは、おまかせでいいはず
-・新規で何もない画面出る 100x100 のセルが出るようにする
-・Filterの幅広すぎ 2/3 位に
-・拡大率がマウスホイールだけだと気が付かないのでステータスバー右下に100％表示 
-    クリックで変更可能に VS Code版は上にでてクリックすると100％に戻るけど選べるようにする ステータスバーでいけるならステータスバー
-・何も開いてない時の画面    ボタンラベルは、「ファイルを開く」、「新規作成」
-・アバウトにオープンソースライセンス表示 タブで分ける
-・新規作成 → ファイルの種類選べるように プルダウン出る デスクトップ版、Web版
-・VS Code で .metatext.jsonc の非表示設定は作れるか確認
-・ログ用末尾監視
-    画面分割？
-・メタデータのツリー展開はもともとできる？
-    → アドオン動かすとメインでも反応するらしい
-・多言語化
-    MS Storeの設定は、日本語と英語だけにするけど、説明に対応してる言語書く
-      → 英語、日本語、中国語（簡体字）、中国語（繁体字）、韓国語、ドイツ語、フランス語、スペイン具
-
-・metatext-spec に JSONスキーマ定義公開 GitHub Pages
-    index.html
-    .metatext.jsonc のヘッダに入れる    ・インストール場所
-
-    SchemaStore に登録
-    json.schemastore.org
 
 
-・exe の名称は、MetaTextEditor.exe にする？ VS Code Extensionも？ 
-    表示用の名前は、MetaText Editor ストアやWebページなど
-    ファイルパスに関するものは、MetaText-Editor (リポジトリやプロジェクト等)
-    実行に関連するものは - (ハイフン)が入ってると具合が悪いので入れない？
 
-    Gemini
-    VS Code Extension は MetaTextEditor にしない方がいい VS Code 拡張の name（package.json）は小文字ハイフン繋ぎ（metatext-editor）＋ displayName: "MetaText Editor" が公式の王道です。vsix ファイルも metatext-editor-0.1.0.vsix になって綺麗です。
-    .exe だけ MetaTextEditor.exe にしたい場合 「タスクマネージャーやエクスプローラーで MetaTextEditor.exe って見えた方が Windows アプリっぽい」という好みなら、tauri.conf.json に "mainBinaryName": "MetaTextEditor" を 1 行足すだけで変えられます（Cargo や他ファイルを触る必要なし）。metatext-editor.exe のままでも全く問題ないです。
-
-    → VS Code Marketplace（metatext-editor）＋ displayName: "MetaText Editor"
-    → Windows MetaTextEditor.exe 
-
-・MH-付けるのか問題
-    まほろばラボシリーズとしてMHを付けるかどうか？
-    MH- は主にBOOTH 向けのツールとして考えてた時のブランディング
-    開発者や世界中で使ってもらう想定でMH-って・・・？
-    → 世界で戦うやつには付けない！ で決！
-
-・履歴フォルダをツリーにぶら下げ表示
-    → 無理
-・普通のテキストを開くとどうなるのか確認
-    → グリッドで開く
-・ZIPのときは、Tailボタン無効、意味がないし文字化けする → 非表示
-
-・Web版は、OPFS に記録してるのか確認
-    → メモリー内のみ、対策済み fflate.Inflate を使って 先頭ヘッダー（blob <size>\0 の数十バイト）だけ展開して即停止 する
-
-PLAN
-    docs\plan\history-gix-plan.md
-        ・Undo Ctrl+Z 実装 → metatext-editor\docs\plan\history-gix-plan.md のとき対応
-        ・履歴ファイルは作らない設定も作る Undoはできるように
-
-    docs\plan\packaging-metatext-zip-plan.md
-        ・Web版は、OPFS に .metatext.jsonc 保存 パッケージのときに一緒に
-        ・同じタイミングでWeb版もメタデータウィンドウと履歴 表示実装
-
-        Gemini
-        実装時のちょっとした注意点
-        localStorage はオリジン全体で 約 5 MB 上限 かつ同期 I/O なので、10万行級のファイルで大量にセル装飾をしたり、複数ファイルを次々開いたりすると容量エラー（QuotaExceededError）に当たる可能性があります。
-        キー設計（例：ファイル名＋先頭ハッシュやサイズで紐付け＋LRUで古いものを削除）を入れておくか、Phase C で導入予定の OPFS（または IndexedDB）を .metatext.jsonc の一時保存先としても兼用できるようにしておくと
-
-・Web版で、Ctrl+S 押すとSnapshotとともにDLが始まる → 抑止
-・新規作成に ndjson がない 開くにはある → JSONL / NDJSON 表示で調整
-・ファイルを変更してないとスナップショットが撮られない
-・履歴はやメタデータサイドパネルは、最後に開いてたら開いたまま新しいファイルを開く
-・Web版は、VS Code Addon と デスクトップ版のリンク 表示する
-    ・MetaText Spec 
-        Schema https://mahorobalab.github.io/metatext-spec/
-        manifest.json
-    ・Development 
-        Visual Studio Code Extension
-    ・Desktop App
-        Windows Microsoft Store BOOTH
-        Mac Coming soon...
-
-・MS Storeの名前予約 → MetaText Editor
-・Largeアイコン 1.6倍は大きすぎ？ 1.4倍で確認
-・アプリ設定 日本語化されてない部分がある
-・ダイアログがダサい 
-    Info、Setting、Export、ファイルを開く
-    青がイマイチ？
-・Export ダイアログがESCで閉じない
-・リンクの後ろの右上アイコン要らない
-
-
-----------------------------------------
-Gemin talk
-
-1.VS Code / Antigravity 拡張の .vsix パッケージ化
-F5 起動ではなく、普段使っている IDE にそのままインストールして spec_setting.csv 等で実戦ドッグフーディング開始できます。
-
-2.GitHub プッシュ & CI/CD（GitHub Actions）構築
-Push だけで Windows / Mac（ユニバーサル）の Tauri ビルドやテストが自動実行されるワークフローを整備します。
-
-3.エディタ機能のさらなる磨き込み
-列ヘッダーのラベル編集 GUI、Enum ドロップダウン選択、条件付き書式（rules）の GUI 編集、外部ファイル変更時の自動リロード、Shift-JIS 保存の完全対応など。
-
-
-・GitHub Pages Wasmで動く？
-
-    Web 化するときは Wasm になる？
-
-    いいえ、Wasm は不要で純粋な JS / TypeScript（＋ Canvas ＋ Web Worker）のまま動きます。
-
-    Tauri 側の Rust コード（lib.rs）はローカルファイルの読み書きだけの薄いラッパーにしてあり、100 万行パース・ソート・フィルター・JSONC パッチ・Canvas 描画はすべて TypeScript（@meta-csv/core + @meta-csv/ui）側に寄せてあります。
-    実際に最初動かした apps/playground が、そのまま Web 版そのものです。
-
-・PWA
-    はい、余裕で動きますし相性抜群です！
-    vite-plugin-pwa（manifest.json ＋ Service Worker）を足して Cloudflare Pages や GitHub Pages に静的デプロイするだけで：
-
-    完全オフライン動作（サーバー通信ゼロなので、機密 CSV や 180 MB の巨大ファイルも外部送信せず安全に処理）
-    ブラウザから「アプリとしてインストール」してウィンドウ単体で起動可能
-    Chrome / Edge なら File System Access API でローカルファイルの直接読み書きにも対応可能（Safari / Firefox はダウンロード保存にフォールバック）
-
-    なので、「普段使い＆自動 .meta.jsonc 連携は Tauri / VS Code 拡張、インストール不要のお試し・配布用は PWA（Web 版）」という 3 段構えが、ほぼ追加コストなしでそのまま実現できます！

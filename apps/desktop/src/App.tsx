@@ -118,6 +118,23 @@ export const App: React.FC = () => {
     };
   }, [openFilePathsInTabs]);
 
+  useEffect(() => {
+    const onLinkClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') ?? '';
+      if (href.startsWith('https://') || href.startsWith('http://')) {
+        e.preventDefault();
+        void invoke('open_external_url', { url: href }).catch((err) => {
+          console.error('[MetaText Desktop] Failed to open external URL:', err);
+        });
+      }
+    };
+    document.addEventListener('click', onLinkClick);
+    return () => document.removeEventListener('click', onLinkClick);
+  }, []);
+
   const systemTheme = useSystemTheme();
   const resolvedTheme = resolveThemeMode(themePref, systemTheme);
   const resolvedLocale = resolveLocale(appSettings.language);

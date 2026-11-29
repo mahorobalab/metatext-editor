@@ -39,6 +39,12 @@
         --row-amber: rgba(245, 158, 11, 0.12);
         --row-emerald: rgba(16, 185, 129, 0.10);
         --status-dot: #10b981;
+        --hl-rose-bg: rgba(244, 63, 94, 0.10);
+        --hl-rose-border: #f43f5e;
+        --hl-amber-bg: rgba(245, 158, 11, 0.12);
+        --hl-amber-border: #f59e0b;
+        --hl-sky-bg: rgba(14, 165, 233, 0.10);
+        --hl-sky-border: #0ea5e9;
       }
 
       [data-theme='dark'] {
@@ -70,6 +76,12 @@
         --row-amber: rgba(245, 158, 11, 0.16);
         --row-emerald: rgba(16, 185, 129, 0.14);
         --status-dot: #34d399;
+        --hl-rose-bg: rgba(244, 63, 94, 0.16);
+        --hl-rose-border: #fb7185;
+        --hl-amber-bg: rgba(245, 158, 11, 0.16);
+        --hl-amber-border: #fbbf24;
+        --hl-sky-bg: rgba(14, 165, 233, 0.16);
+        --hl-sky-border: #38bdf8;
       }
 
       * {
@@ -227,15 +239,15 @@
       }
 
       .btn-lg {
-        height: 40px;
-        padding: 0 18px;
-        font-size: 13.5px;
+        height: 36px;
+        padding: 0 15px;
+        font-size: 13px;
         font-weight: 600;
-        border-radius: 8px;
+        border-radius: 7px;
       }
 
       .icon-btn {
-        width: 34px;
+        width: 32px;
         padding: 0;
       }
 
@@ -246,7 +258,7 @@
         background-image:
           linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
           linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-        background-size: 40px 40px;
+        background-size: 36px 36px;
         background-position: top center;
       }
 
@@ -265,61 +277,61 @@
       .hero {
         position: relative;
         z-index: 1;
-        padding: 72px 0 64px;
+        padding: 36px 0 42px;
       }
 
       .hero-top {
-        max-width: 760px;
-        margin: 0 auto 44px;
+        max-width: 720px;
+        margin: 0 auto 26px;
         text-align: center;
       }
 
       .eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 4px 12px;
+        gap: 7px;
+        padding: 3px 10px;
         border-radius: 999px;
         border: 1px solid var(--border);
         background: var(--surface);
         color: var(--text-secondary);
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 500;
-        margin-bottom: 22px;
+        margin-bottom: 14px;
       }
 
       .eyebrow-dot {
-        width: 7px;
-        height: 7px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
         background: var(--status-dot);
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-dot) 22%, transparent);
       }
 
       h1 {
-        margin: 0 0 18px;
-        font-size: clamp(32px, 4.8vw, 54px);
+        margin: 0 0 12px;
+        font-size: clamp(24px, 3.2vw, 37px);
         font-weight: 700;
-        line-height: 1.12;
-        letter-spacing: -0.035em;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
       }
 
       .hero-sub-line {
-        color: var(--text-muted);
+        color: var(--text-secondary);
       }
 
       .hero-desc {
-        margin: 0 auto 28px;
-        max-width: 640px;
-        font-size: 15.5px;
-        line-height: 1.65;
+        margin: 0 auto 20px;
+        max-width: 600px;
+        font-size: 14px;
+        line-height: 1.62;
         color: var(--text-secondary);
       }
 
       .inline-code {
         font-size: 0.88em;
-        padding: 2px 6px;
-        border-radius: 5px;
+        padding: 1px 5px;
+        border-radius: 4px;
         background: var(--code-bg);
         border: 1px solid var(--border);
         color: var(--text);
@@ -329,12 +341,12 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
+        gap: 8px;
       }
 
       /* Product Showcase Window */
       .showcase {
-        border-radius: 12px;
+        border-radius: 10px;
         border: 1px solid var(--window-border);
         background: var(--window-bg);
         box-shadow: var(--shadow-window);
@@ -345,23 +357,24 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 9px 14px;
+        gap: 10px;
+        padding: 8px 12px;
         background: var(--window-chrome);
         border-bottom: 1px solid var(--border);
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--text-secondary);
       }
 
       .win-dots {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
+        flex-shrink: 0;
       }
 
       .win-dots span {
-        width: 10px;
-        height: 10px;
+        width: 9px;
+        height: 9px;
         border-radius: 50%;
         background: var(--border-strong);
       }
@@ -369,25 +382,27 @@
       .win-title {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        font-size: 12px;
+        gap: 7px;
+        font-size: 11.5px;
         font-weight: 500;
         color: var(--text);
+        min-width: 0;
       }
 
       .win-badge {
-        font-size: 10.5px;
+        font-size: 10px;
         padding: 1px 6px;
         border-radius: 4px;
         border: 1px solid var(--border);
         background: var(--surface);
         color: var(--text-secondary);
+        white-space: nowrap;
       }
 
       .win-split {
         display: grid;
-        grid-template-columns: 1.38fr 1fr;
-        min-height: 312px;
+        grid-template-columns: 1.32fr 1fr;
+        min-height: 280px;
       }
 
       .win-grid-pane {
@@ -401,28 +416,36 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 7px 12px;
+        padding: 6px 10px;
         border-bottom: 1px solid var(--border);
         background: var(--bg-subtle);
-        font-size: 11.5px;
+        font-size: 11px;
         color: var(--text-muted);
       }
 
       .mock-query {
         flex: 1;
+        min-width: 0;
         padding: 3px 8px;
         border-radius: 5px;
         border: 1px solid var(--border);
         background: var(--surface);
         color: var(--text);
-        font-size: 11.5px;
+        font-size: 11px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
+      .mock-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
       .mock-table {
         width: 100%;
+        min-width: 420px;
         border-collapse: collapse;
         font-size: 11.5px;
         table-layout: fixed;
@@ -430,7 +453,7 @@
 
       .mock-table th,
       .mock-table td {
-        padding: 6px 10px;
+        padding: 5.5px 9px;
         text-align: left;
         border-bottom: 1px solid var(--border);
         border-right: 1px solid var(--border);
@@ -443,7 +466,7 @@
         background: var(--bg-subtle);
         font-weight: 600;
         color: var(--text-secondary);
-        font-size: 11px;
+        font-size: 10.5px;
       }
 
       .mock-table th:last-child,
@@ -459,6 +482,20 @@
         font-variant-numeric: tabular-nums;
       }
 
+      .mock-table tbody tr {
+        cursor: pointer;
+        transition: filter 100ms ease;
+      }
+
+      .mock-table tbody tr.is-active td {
+        box-shadow: inset 0 1px 0 var(--border-strong), inset 0 -1px 0 var(--border-strong);
+      }
+
+      .mock-table tbody tr.is-active td.col-idx {
+        color: var(--text);
+        font-weight: 700;
+      }
+
       .mock-row-rose td:not(.col-idx) {
         background: var(--row-rose);
       }
@@ -472,7 +509,20 @@
       }
 
       .marker-bar {
-        box-shadow: inset 3px 0 0 #f59e0b;
+        box-shadow: inset 3px 0 0 #f59e0b !important;
+      }
+
+      .status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .status-chip-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
       }
 
       .mock-status {
@@ -480,12 +530,13 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 6px 12px;
+        gap: 10px;
+        padding: 5px 10px;
         border-top: 1px solid var(--border);
         background: var(--window-chrome);
-        font-size: 11px;
+        font-size: 10.5px;
         color: var(--text-muted);
+        flex-wrap: wrap;
       }
 
       /* Right sidecar / diff inspector mock */
@@ -500,20 +551,23 @@
         display: flex;
         align-items: center;
         gap: 2px;
-        padding: 6px 8px;
+        padding: 5px 8px;
         border-bottom: 1px solid var(--border);
         background: var(--window-chrome);
+        overflow-x: auto;
+        white-space: nowrap;
       }
 
       .side-tab {
         border: 1px solid transparent;
         background: transparent;
         color: var(--text-muted);
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 500;
-        padding: 4px 9px;
+        padding: 3.5px 8px;
         border-radius: 5px;
         cursor: pointer;
+        flex-shrink: 0;
         transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
       }
 
@@ -530,12 +584,36 @@
 
       .side-code {
         margin: 0;
-        padding: 14px 16px;
-        font-size: 11.5px;
-        line-height: 1.62;
+        padding: 11px 14px;
+        font-size: 11px;
+        line-height: 1.58;
         overflow-x: auto;
         color: var(--text);
         flex: 1;
+      }
+
+      .code-line {
+        display: block;
+        padding: 0 6px;
+        margin: 0 -6px;
+        border-left: 2px solid transparent;
+        border-radius: 2px;
+        transition: background-color 140ms ease, border-color 140ms ease;
+      }
+
+      .code-line.hl-rose {
+        background: var(--hl-rose-bg);
+        border-left-color: var(--hl-rose-border);
+      }
+
+      .code-line.hl-amber {
+        background: var(--hl-amber-bg);
+        border-left-color: var(--hl-amber-border);
+      }
+
+      .code-line.hl-sky {
+        background: var(--hl-sky-bg);
+        border-left-color: var(--hl-sky-border);
       }
 
       .syn-k {
@@ -561,7 +639,7 @@
 
       /* Sections */
       .section {
-        padding: 72px 0;
+        padding: 48px 0;
         border-bottom: 1px solid var(--border);
       }
 
@@ -569,33 +647,33 @@
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 20px;
-        margin-bottom: 32px;
+        gap: 16px;
+        margin-bottom: 22px;
         flex-wrap: wrap;
       }
 
       .section-kicker {
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--text-muted);
-        margin-bottom: 8px;
+        margin-bottom: 5px;
       }
 
       .section-title {
         margin: 0;
-        font-size: clamp(22px, 3vw, 30px);
+        font-size: clamp(20px, 2.5vw, 25px);
         font-weight: 700;
         letter-spacing: -0.025em;
-        line-height: 1.2;
+        line-height: 1.22;
       }
 
       .section-sub {
-        margin: 8px 0 0;
-        font-size: 14.5px;
+        margin: 6px 0 0;
+        font-size: 13.5px;
         color: var(--text-secondary);
-        max-width: 620px;
+        max-width: 600px;
       }
 
       /* Benchmark Strip */
@@ -603,14 +681,15 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: 9px;
         overflow: hidden;
         background: var(--surface);
       }
 
       .metric-cell {
-        padding: 24px 22px;
+        padding: 16px 18px;
         border-right: 1px solid var(--border);
+        min-width: 0;
       }
 
       .metric-cell:last-child {
@@ -618,7 +697,7 @@
       }
 
       .metric-val {
-        font-size: clamp(24px, 2.8vw, 30px);
+        font-size: clamp(19px, 2.2vw, 24px);
         font-weight: 700;
         letter-spacing: -0.03em;
         line-height: 1.15;
@@ -626,27 +705,29 @@
       }
 
       .metric-label {
-        margin-top: 8px;
-        font-size: 13px;
+        margin-top: 5px;
+        font-size: 12.5px;
         color: var(--text-secondary);
+        line-height: 1.45;
       }
 
       /* Bento Capabilities Grid */
       .bento {
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 14px;
+        gap: 11px;
       }
 
       .bento-card {
         grid-column: span 2;
+        min-width: 0;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 22px;
+        border-radius: 9px;
+        padding: 17px 18px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 7px;
         transition: border-color 140ms ease;
       }
 
@@ -659,7 +740,7 @@
       }
 
       .bento-num {
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 600;
         color: var(--text-muted);
         letter-spacing: 0.04em;
@@ -667,25 +748,25 @@
 
       .bento-card h3 {
         margin: 0;
-        font-size: 16px;
+        font-size: 14.5px;
         font-weight: 600;
         letter-spacing: -0.015em;
       }
 
       .bento-card p {
         margin: 0;
-        font-size: 13.5px;
+        font-size: 13px;
         color: var(--text-secondary);
-        line-height: 1.62;
+        line-height: 1.56;
       }
 
       .bento-snippet {
         margin-top: auto;
-        padding: 10px 12px;
-        border-radius: 7px;
+        padding: 8px 10px;
+        border-radius: 6px;
         background: var(--bg-subtle);
         border: 1px solid var(--border);
-        font-size: 11.5px;
+        font-size: 11px;
         color: var(--text-secondary);
         overflow-x: auto;
         white-space: nowrap;
@@ -695,14 +776,14 @@
         margin-top: auto;
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 5px;
         padding-top: 4px;
       }
 
       .format-pill {
-        font-size: 11.5px;
-        padding: 2px 8px;
-        border-radius: 5px;
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 4px;
         border: 1px solid var(--border);
         background: var(--bg-subtle);
         color: var(--text);
@@ -712,17 +793,18 @@
       .platform-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
+        gap: 11px;
       }
 
       .platform-card {
+        min-width: 0;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 24px;
+        border-radius: 9px;
+        padding: 18px 20px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 9px;
       }
 
       .platform-head {
@@ -730,13 +812,14 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
+        flex-wrap: wrap;
       }
 
       .platform-badge {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 600;
         padding: 2px 8px;
         border-radius: 999px;
@@ -754,36 +837,36 @@
 
       .platform-card h3 {
         margin: 0;
-        font-size: 17px;
+        font-size: 15.5px;
         font-weight: 600;
         letter-spacing: -0.015em;
       }
 
       .platform-card p {
         margin: 0;
-        font-size: 13.5px;
+        font-size: 13px;
         color: var(--text-secondary);
-        line-height: 1.62;
+        line-height: 1.56;
       }
 
       .platform-meta {
-        font-size: 11.5px;
+        font-size: 11px;
         color: var(--text-muted);
       }
 
       .platform-actions {
         margin-top: auto;
-        padding-top: 8px;
+        padding-top: 6px;
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 7px;
       }
 
       /* Footer */
       footer {
-        padding: 36px 0 48px;
+        padding: 28px 0 36px;
         color: var(--text-muted);
-        font-size: 12.5px;
+        font-size: 12px;
       }
 
       .footer-top {
@@ -791,14 +874,14 @@
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 16px;
-        margin-bottom: 16px;
+        gap: 12px;
+        margin-bottom: 12px;
       }
 
       .footer-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 14px;
       }
 
       .footer-links a {
@@ -838,16 +921,69 @@
         }
       }
 
-      @media (max-width: 720px) {
+      @media (max-width: 640px) {
+        .container {
+          padding: 0 14px;
+        }
+        .nav {
+          height: 52px;
+          gap: 8px;
+        }
         .nav-links,
-        .brand-tag {
+        .brand-tag,
+        .win-meta-right {
           display: none;
         }
+        .brand {
+          font-size: 13.5px;
+          gap: 7px;
+        }
+        .nav-actions {
+          gap: 4px;
+        }
+        .nav-actions .btn {
+          height: 30px;
+          padding: 0 9px;
+          font-size: 12px;
+        }
+        .nav-actions .icon-btn {
+          width: 30px;
+          padding: 0;
+        }
         .hero {
-          padding: 48px 0 44px;
+          padding: 26px 0 32px;
+        }
+        .hero-top {
+          margin-bottom: 20px;
+        }
+        .eyebrow {
+          font-size: 10.5px;
+          max-width: 100%;
+        }
+        .hero-desc {
+          font-size: 13.5px;
+        }
+        .cta-group {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .cta-group .btn-lg {
+          width: 100%;
+          padding: 0 10px;
+          font-size: 12.5px;
         }
         .section {
-          padding: 52px 0;
+          padding: 36px 0;
+        }
+        .metric-cell {
+          padding: 13px 14px;
+        }
+        .metric-val {
+          font-size: 17px;
+        }
+        .metric-label {
+          font-size: 11.5px;
         }
       }
     </style>
@@ -899,7 +1035,7 @@
             <span data-i18n="heroPill">v1.0.0 · MIT Open Source · CSV / TSV / JSONL / LOG</span>
           </div>
           <h1 data-i18n="heroTitle">
-            Plain CSV stays plain.<br /><span class="hero-sub-line">The view gets superpowers.</span>
+            Plain CSV stays plain.<br /><span class="hero-sub-line">Edit 1M rows at 60fps.</span>
           </h1>
           <p class="hero-desc" data-i18n="heroDesc">
             A 60fps Canvas grid built for 1,000,000-row structured text. Column widths, cell styles,
@@ -950,7 +1086,7 @@
               <span>orders_1m.csv</span>
               <span class="win-badge">UTF-8 · LF</span>
             </div>
-            <div class="mono" style="font-size: 11px; color: var(--text-muted)">
+            <div class="win-meta-right mono" style="font-size: 11px; color: var(--text-muted)">
               60 fps · 0% idle CPU
             </div>
           </div>
@@ -961,54 +1097,56 @@
                 <span class="mono" style="font-weight: 600">Filter</span>
                 <div class="mock-query mono">status:blocked OR status:review -owner:suzuki amount:&gt;50000</div>
               </div>
-              <table class="mock-table mono">
-                <thead>
-                  <tr>
-                    <th class="col-idx">#</th>
-                    <th style="width: 24%">order_id</th>
-                    <th style="width: 20%">status</th>
-                    <th style="width: 22%">owner</th>
-                    <th>amount</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="mock-row-rose">
-                    <td class="col-idx marker-bar">14</td>
-                    <td>ORD-00014</td>
-                    <td>blocked</td>
-                    <td>sato</td>
-                    <td>128,400</td>
-                  </tr>
-                  <tr class="mock-row-amber">
-                    <td class="col-idx">29</td>
-                    <td>ORD-00029</td>
-                    <td>review</td>
-                    <td>tanaka</td>
-                    <td>94,200</td>
-                  </tr>
-                  <tr class="mock-row-rose">
-                    <td class="col-idx">42</td>
-                    <td>ORD-00042</td>
-                    <td>blocked</td>
-                    <td>watanabe</td>
-                    <td>210,000</td>
-                  </tr>
-                  <tr class="mock-row-emerald">
-                    <td class="col-idx">58</td>
-                    <td>ORD-00058</td>
-                    <td>review</td>
-                    <td>ito</td>
-                    <td>67,850</td>
-                  </tr>
-                  <tr>
-                    <td class="col-idx">71</td>
-                    <td>ORD-00071</td>
-                    <td>review</td>
-                    <td>takahashi</td>
-                    <td>52,100</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="mock-table-wrap">
+                <table class="mock-table mono">
+                  <thead>
+                    <tr>
+                      <th class="col-idx">#</th>
+                      <th style="width: 24%">order_id</th>
+                      <th style="width: 22%">status</th>
+                      <th style="width: 22%">owner</th>
+                      <th>amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="mock-row-rose is-active" data-demo-row="14">
+                      <td class="col-idx marker-bar">14</td>
+                      <td>ORD-00014</td>
+                      <td><span class="status-chip"><span class="status-chip-dot" style="background:#f43f5e"></span>blocked</span></td>
+                      <td>sato</td>
+                      <td>128,400</td>
+                    </tr>
+                    <tr class="mock-row-amber" data-demo-row="29">
+                      <td class="col-idx">29</td>
+                      <td>ORD-00029</td>
+                      <td><span class="status-chip"><span class="status-chip-dot" style="background:#f59e0b"></span>review</span></td>
+                      <td>tanaka</td>
+                      <td>94,200</td>
+                    </tr>
+                    <tr class="mock-row-rose" data-demo-row="42">
+                      <td class="col-idx">42</td>
+                      <td>ORD-00042</td>
+                      <td><span class="status-chip"><span class="status-chip-dot" style="background:#f43f5e"></span>blocked</span></td>
+                      <td>watanabe</td>
+                      <td>210,000</td>
+                    </tr>
+                    <tr class="mock-row-emerald" data-demo-row="58">
+                      <td class="col-idx">58</td>
+                      <td>ORD-00058</td>
+                      <td><span class="status-chip"><span class="status-chip-dot" style="background:#10b981"></span>review</span></td>
+                      <td>ito</td>
+                      <td>67,850</td>
+                    </tr>
+                    <tr data-demo-row="71">
+                      <td class="col-idx">71</td>
+                      <td>ORD-00071</td>
+                      <td><span class="status-chip"><span class="status-chip-dot" style="background:#94a3b8"></span>review</span></td>
+                      <td>takahashi</td>
+                      <td>52,100</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <div class="mock-status mono">
                 <span>orders_1m.csv · CSV · UTF-8 · LF</span>
                 <span>1,000,000 rows × 10 cols</span>
@@ -1224,9 +1362,9 @@
               </div>
               <h3 data-i18n="pDesktopTitle">Desktop App</h3>
               <p data-i18n="pDesktopDesc">
-                Native Rust + Tauri v2 desktop app with multi-tab workspace, instant startup,
-                <code class="inline-code">gix</code> Shadow Git snapshots, and automatic sidecar sync.
-                macOS coming soon.
+                ~9 MB Rust + Tauri v2 native app — no IDE required. Multi-tab with automatic tab sleeping,
+                session restore, safe chunked large-file I/O, direct <code class="inline-code">.metatext.zip</code>
+                editing, Live Tail, and <code class="inline-code">gix</code> Shadow Git. macOS coming soon.
               </p>
               <div class="platform-actions">
                 <a
@@ -1302,21 +1440,7 @@
 
     <script>
       const sideSnippets = {
-        jsonc: `<span class="syn-c">// Hand-written comments are preserved on every GUI edit</span>
-{
-  <span class="syn-k">"$schema"</span>: <span class="syn-s">"https://mahorobalab.github.io/metatext-spec/schemas/v1/metatext.schema.json"</span>,
-  <span class="syn-k">"version"</span>: <span class="syn-s">"1.0"</span>,
-  <span class="syn-k">"columns"</span>: {
-    <span class="syn-k">"order_id"</span>: { <span class="syn-k">"width"</span>: <span class="syn-n">120</span>, <span class="syn-k">"pinned"</span>: <span class="syn-n">true</span> },
-    <span class="syn-k">"amount"</span>:   { <span class="syn-k">"numberFormat"</span>: <span class="syn-s">"#,##0"</span> }
-  },
-  <span class="syn-k">"rules"</span>: [
-    { <span class="syn-k">"when"</span>: { <span class="syn-k">"column"</span>: <span class="syn-s">"status"</span>, <span class="syn-k">"equals"</span>: <span class="syn-s">"blocked"</span> }, <span class="syn-k">"style"</span>: <span class="syn-s">"danger"</span> }
-  ],
-  <span class="syn-k">"markers"</span>: [
-    { <span class="syn-k">"row"</span>: <span class="syn-n">14</span>, <span class="syn-k">"color"</span>: <span class="syn-s">"amber"</span>, <span class="syn-k">"note"</span>: <span class="syn-s">"Follow up with ops"</span> }
-  ]
-}`,
+        jsonc: `<span class="code-line"><span class="syn-c">// Hand-written comments are preserved on every GUI edit</span></span><span class="code-line">{</span><span class="code-line">  <span class="syn-k">"$schema"</span>: <span class="syn-s">"https://mahorobalab.github.io/metatext-spec/schemas/v1/metatext.schema.json"</span>,</span><span class="code-line">  <span class="syn-k">"version"</span>: <span class="syn-s">"1.0"</span>,</span><span class="code-line" data-hl-key="cols">  <span class="syn-k">"columns"</span>: { <span class="syn-k">"order_id"</span>: { <span class="syn-k">"width"</span>: <span class="syn-n">120</span>, <span class="syn-k">"pinned"</span>: <span class="syn-n">true</span> }, <span class="syn-k">"amount"</span>: { <span class="syn-k">"numberFormat"</span>: <span class="syn-s">"#,##0"</span> } },</span><span class="code-line">  <span class="syn-k">"rules"</span>: [</span><span class="code-line" data-hl-key="rule-blocked">    { <span class="syn-k">"when"</span>: { <span class="syn-k">"column"</span>: <span class="syn-s">"status"</span>, <span class="syn-k">"equals"</span>: <span class="syn-s">"blocked"</span> }, <span class="syn-k">"style"</span>: <span class="syn-s">"rose"</span> },</span><span class="code-line" data-hl-key="rule-review">    { <span class="syn-k">"when"</span>: { <span class="syn-k">"column"</span>: <span class="syn-s">"status"</span>, <span class="syn-k">"equals"</span>: <span class="syn-s">"review"</span> },  <span class="syn-k">"style"</span>: <span class="syn-s">"amber"</span> }</span><span class="code-line">  ],</span><span class="code-line">  <span class="syn-k">"markers"</span>: [</span><span class="code-line" data-hl-key="marker-14">    { <span class="syn-k">"row"</span>: <span class="syn-n">14</span>, <span class="syn-k">"color"</span>: <span class="syn-s">"amber"</span>, <span class="syn-k">"note"</span>: <span class="syn-s">"Follow up with ops"</span> }</span><span class="code-line">  ]</span><span class="code-line">}</span>`,
         git: `<span class="syn-c">$ git status --short</span>
 <span class="syn-a">M  orders_1m.csv.metatext.jsonc</span>
 
@@ -1336,14 +1460,50 @@ orders_1m.csv.metatext.zip
     └── objects/`,
       };
 
+      const rowHighlights = {
+        '14': [
+          { key: 'rule-blocked', cls: 'hl-rose' },
+          { key: 'marker-14', cls: 'hl-amber' },
+        ],
+        '29': [{ key: 'rule-review', cls: 'hl-amber' }],
+        '42': [{ key: 'rule-blocked', cls: 'hl-rose' }],
+        '58': [{ key: 'cols', cls: 'hl-sky' }],
+        '71': [{ key: 'cols', cls: 'hl-sky' }],
+      };
+
       const sideCodeEl = document.getElementById('sideCode');
       const sideTabs = document.querySelectorAll('.side-tab');
+      const demoRows = document.querySelectorAll('[data-demo-row]');
+      let activeSideTab = 'jsonc';
+      let activeDemoRow = '14';
+
+      function applyRowHighlights() {
+        if (activeSideTab !== 'jsonc') return;
+        sideCodeEl.querySelectorAll('.code-line').forEach((line) => {
+          line.classList.remove('hl-rose', 'hl-amber', 'hl-sky');
+        });
+        const targets = rowHighlights[activeDemoRow] || [];
+        targets.forEach(({ key, cls }) => {
+          const el = sideCodeEl.querySelector(`[data-hl-key="${key}"]`);
+          if (el) el.classList.add(cls);
+        });
+      }
+
+      function selectDemoRow(rowId) {
+        activeDemoRow = rowId;
+        demoRows.forEach((tr) => {
+          tr.classList.toggle('is-active', tr.getAttribute('data-demo-row') === rowId);
+        });
+        applyRowHighlights();
+      }
 
       function selectSideTab(key) {
+        activeSideTab = key;
         sideCodeEl.innerHTML = sideSnippets[key] || '';
         sideTabs.forEach((btn) => {
           btn.classList.toggle('active', btn.getAttribute('data-tab') === key);
         });
+        applyRowHighlights();
       }
 
       sideTabs.forEach((btn) => {
@@ -1351,6 +1511,18 @@ orders_1m.csv.metatext.zip
           selectSideTab(btn.getAttribute('data-tab'));
         });
       });
+
+      demoRows.forEach((tr) => {
+        const rowId = tr.getAttribute('data-demo-row');
+        tr.addEventListener('click', () => {
+          if (activeSideTab !== 'jsonc') selectSideTab('jsonc');
+          selectDemoRow(rowId);
+        });
+        tr.addEventListener('mouseenter', () => {
+          if (activeSideTab === 'jsonc') selectDemoRow(rowId);
+        });
+      });
+
       selectSideTab('jsonc');
 
       const i18n = {
@@ -1363,7 +1535,7 @@ orders_1m.csv.metatext.zip
           launchApp: 'Launch Web App →',
           heroPill: 'v1.0.0 · MIT Open Source · CSV / TSV / JSONL / LOG',
           heroTitle:
-            'Plain CSV stays plain.<br /><span class="hero-sub-line">The view gets superpowers.</span>',
+            'Plain CSV stays plain.<br /><span class="hero-sub-line">Edit 1M rows at 60fps.</span>',
           heroDesc:
             'A 60fps Canvas grid built for 1,000,000-row structured text. Column widths, cell styles, non-destructive sorts, and filter presets live in an adjacent <code class="inline-code">.metatext.jsonc</code> sidecar — leaving your raw data encoding-safe and Git-clean.',
           ctaTryWeb: 'Launch Web App →',
@@ -1408,7 +1580,7 @@ orders_1m.csv.metatext.zip
             'Custom Editor inside VS Code, Antigravity, and Cursor with IDE theme sync, <code class="inline-code">.metatext.jsonc</code> schema IntelliSense, and Shadow Git snapshots.',
           pDesktopTitle: 'Desktop App',
           pDesktopDesc:
-            'Native Rust + Tauri v2 desktop app with multi-tab workspace, instant startup, <code class="inline-code">gix</code> Shadow Git snapshots, and automatic sidecar sync. macOS coming soon.',
+            '~9 MB Rust + Tauri v2 native app — no IDE required. Multi-tab with automatic tab sleeping, session restore, safe chunked large-file I/O, direct <code class="inline-code">.metatext.zip</code> editing, Live Tail, and <code class="inline-code">gix</code> Shadow Git. macOS coming soon.',
           openMarketplace: 'VS Marketplace →',
           openStore: 'Microsoft Store →',
           viewSource: 'Source',
@@ -1428,7 +1600,7 @@ orders_1m.csv.metatext.zip
           launchApp: 'Web 版を開く →',
           heroPill: 'v1.0.0 · MIT オープンソース · CSV / TSV / JSONL / LOG',
           heroTitle:
-            'プレーンな CSV はそのままに。<br /><span class="hero-sub-line">編集体験だけを、別次元へ。</span>',
+            'プレーンな CSV はそのままに。<br /><span class="hero-sub-line">100万行の編集体験を、手元に。</span>',
           heroDesc:
             '100万行を 60fps で扱う Canvas グリッド。列幅・装飾・非破壊ソート・フィルタプリセットは隣の <code class="inline-code">.metatext.jsonc</code> に分離保存し、元データの文字コード・改行・先頭ゼロ・Git 差分を一切汚しません。',
           ctaTryWeb: 'Web 版を試す →',
@@ -1473,7 +1645,7 @@ orders_1m.csv.metatext.zip
             'VS Code・Antigravity・Cursor 内でカスタムエディタとして動作。IDE テーマ同期、<code class="inline-code">.metatext.jsonc</code> スキーマ補完、Shadow Git 履歴に対応。',
           pDesktopTitle: 'デスクトップアプリ',
           pDesktopDesc:
-            '約 9 MB の軽量 Rust + Tauri v2 ネイティブアプリ。マルチタブ、爆速起動、<code class="inline-code">gix</code> による Shadow Git 履歴、サイドカー自動同期に対応。macOS 版は近日公開予定。',
+            'IDE 不要・約 9 MB の Rust + Tauri v2 ネイティブアプリ。自動タブスリープ付きマルチタブ、セッション復元、安全な大容量チャンク保存、<code class="inline-code">.metatext.zip</code> 解凍不要の直接編集、Live Tail、<code class="inline-code">gix</code> Shadow Git に対応。macOS 版は近日公開予定。',
           openMarketplace: 'VS Marketplace →',
           openStore: 'Microsoft Store →',
           viewSource: 'ソースコード',
