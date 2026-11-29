@@ -44,6 +44,8 @@ export const fr: Messages = {
   'toolbar.unlockBody':
     'Ce fichier est actuellement protégé en lecture seule. Les métadonnées associées (filtres, marqueurs, styles) peuvent toujours être enregistrées sans déverrouiller.',
   'toolbar.unlockConfirm': 'Déverrouiller l’édition',
+  'toolbar.collapseControls': 'Réduire la barre d’outils et le filtre',
+  'toolbar.expandControls': 'Développer la barre d’outils et le filtre',
 
   // File Menu
   'fileMenu.newFile': 'Nouveau fichier',

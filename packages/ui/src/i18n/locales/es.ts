@@ -44,6 +44,8 @@ export const es: Messages = {
   'toolbar.unlockBody':
     'Este archivo está protegido como solo lectura. Los metadatos adjuntos (filtros, marcadores, estilos) se pueden guardar sin desbloquear.',
   'toolbar.unlockConfirm': 'Desbloquear edición',
+  'toolbar.collapseControls': 'Contraer barra de herramientas y filtro',
+  'toolbar.expandControls': 'Expandir barra de herramientas y filtro',
 
   // File Menu
   'fileMenu.newFile': 'Nuevo archivo',

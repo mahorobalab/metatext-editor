@@ -44,6 +44,8 @@ export const de: Messages = {
   'toolbar.unlockBody':
     'Diese Datei ist derzeit schreibgeschützt. Begleit-Metadaten (Filter, Marker, Stile) können auch ohne Entsperren gespeichert werden.',
   'toolbar.unlockConfirm': 'Bearbeitung entsperren',
+  'toolbar.collapseControls': 'Symbolleiste & Filter einklappen',
+  'toolbar.expandControls': 'Symbolleiste & Filter ausklappen',
 
   // File Menu
   'fileMenu.newFile': 'Neue Datei',

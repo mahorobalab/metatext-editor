@@ -44,6 +44,8 @@ export const zhCn: Messages = {
   'toolbar.unlockBody':
     '此文件当前受只读模式保护。无需解锁也可保存配套元数据（筛选、标记、样式）。',
   'toolbar.unlockConfirm': '解锁编辑',
+  'toolbar.collapseControls': '折叠工具栏和筛选栏',
+  'toolbar.expandControls': '展开工具栏和筛选栏',
 
   // File Menu
   'fileMenu.newFile': '新建文件',

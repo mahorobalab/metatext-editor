@@ -44,6 +44,8 @@ export const zhTw: Messages = {
   'toolbar.unlockBody':
     '此檔案目前受唯讀模式保護。無需解鎖亦可儲存配套中繼資料（篩選、標記、樣式）。',
   'toolbar.unlockConfirm': '解鎖編輯',
+  'toolbar.collapseControls': '摺疊工具列與篩選列',
+  'toolbar.expandControls': '展開工具列與篩選列',
 
   // File Menu
   'fileMenu.newFile': '新增檔案',

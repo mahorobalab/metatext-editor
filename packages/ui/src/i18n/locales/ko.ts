@@ -44,6 +44,8 @@ export const ko: Messages = {
   'toolbar.unlockBody':
     '이 파일은 현재 읽기 전용으로 보호되고 있습니다. 잠금을 해제하지 않아도 사이드카 메타데이터(필터, 마커, 스타일)는 저장할 수 있습니다.',
   'toolbar.unlockConfirm': '편집 잠금 해제',
+  'toolbar.collapseControls': '도구 모음 및 필터 접기',
+  'toolbar.expandControls': '도구 모음 및 필터 펼치기',
 
   // File Menu
   'fileMenu.newFile': '새 파일',

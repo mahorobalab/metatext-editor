@@ -185,6 +185,8 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
   const [dataVersion, setDataVersion] = useState(0);
   const [reloadTick, setReloadTick] = useState(0);
   const [openMenu, setOpenMenu] = useState<'none' | 'file' | 'edit' | 'unlock'>('none');
+  const [mobileToolsCollapsed, setMobileToolsCollapsed] = useState(false);
+  const [isCompactToolbar, setIsCompactToolbar] = useState(false);
   const [customNumFmt, setCustomNumFmt] = useState<string>('');
   const [headerContextMenu, setHeaderContextMenu] = useState<{
     visCols: number[];
@@ -1298,10 +1300,19 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
           setOpenMenu('none');
           setShowRulesModal(true);
         }}
+        mobileToolsCollapsed={mobileToolsCollapsed}
+        onToggleMobileToolsCollapsed={() => {
+          setMobileToolsCollapsed((prev) => {
+            const next = !prev;
+            if (next && openMenu === 'edit') setOpenMenu('none');
+            return next;
+          });
+        }}
+        onCompactModeChange={setIsCompactToolbar}
       />
 
       {/* Row 2: Dedicated Filter Bar (Regex / NOT / Numeric Compare / grep -C / Dedupe / Facets / Presets) */}
-      {csvData && (
+      {csvData && !(isCompactToolbar && mobileToolsCollapsed) && (
         <FilterBar
           inputRef={filterInputRef}
           query={filterQuery}

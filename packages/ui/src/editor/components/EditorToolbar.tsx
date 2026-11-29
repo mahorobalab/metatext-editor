@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FolderOpen, Menu, Palette } from 'lucide-react';
+import { ChevronDown, ChevronUp, FolderOpen, Menu, Palette } from 'lucide-react';
 import type { GridSelection } from '@glideapps/glide-data-grid';
 import type {
   CellStyle,
@@ -128,6 +128,9 @@ export interface EditorToolbarProps {
     forceNoWrapCols?: Set<number>,
   ) => void;
   onOpenRulesModal: () => void;
+  mobileToolsCollapsed?: boolean;
+  onToggleMobileToolsCollapsed?: () => void;
+  onCompactModeChange?: (isCompact: boolean) => void;
 }
 
 export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
@@ -147,7 +150,12 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
 
   const wrapSearchRow = toolbarWidth > 0 && toolbarWidth < (isLarge ? 1260 : 1060);
   const isCompactWidth = toolbarWidth > 0 && toolbarWidth < (isLarge ? 820 : 680);
-  const isUltraNarrow = toolbarWidth > 0 && toolbarWidth < (isLarge ? 520 : 440);
+  const isUltraNarrow = toolbarWidth > 0 && toolbarWidth < (isLarge ? 560 : 480);
+  const hideLowerControls = isCompactWidth && Boolean(p.mobileToolsCollapsed);
+
+  useEffect(() => {
+    p.onCompactModeChange?.(isCompactWidth);
+  }, [isCompactWidth, p.onCompactModeChange]);
 
   const styleButton = (
     <button
@@ -181,7 +189,7 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
         position: 'relative',
       }}
     >
-      {/* Group 1: Menu, Open (+ Style on normal widths; Style wraps to row 2 on ultra-narrow phones) */}
+      {/* Group 1: Menu, Open (+ mobile collapse toggle; Style on normal widths) */}
       <div
         style={{
           display: 'inline-flex',
@@ -222,13 +230,41 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
           </>
         )}
 
-        {!isUltraNarrow && styleButton}
+        {isCompactWidth && p.onToggleMobileToolsCollapsed && (
+          <ToolbarIconButton
+            isDark={p.isDark}
+            toolbarBorder={p.toolbarBorder}
+            fgColor={p.toolbarFg}
+            iconSize={p.iconSize}
+            active={Boolean(p.mobileToolsCollapsed)}
+            accent="blue"
+            ariaLabel={
+              p.mobileToolsCollapsed
+                ? t('toolbar.expandControls')
+                : t('toolbar.collapseControls')
+            }
+            title={
+              p.mobileToolsCollapsed
+                ? t('toolbar.expandControls')
+                : t('toolbar.collapseControls')
+            }
+            onClick={p.onToggleMobileToolsCollapsed}
+          >
+            {p.mobileToolsCollapsed ? (
+              <ChevronDown size={isLarge ? 20 : 15} />
+            ) : (
+              <ChevronUp size={isLarge ? 20 : 15} />
+            )}
+          </ToolbarIconButton>
+        )}
+
+        {!isUltraNarrow && !hideLowerControls && styleButton}
 
         {p.csvData && !isCompactWidth && <span style={{ opacity: 0.35 }}>|</span>}
       </div>
 
       {/* Group 2: Marker controls (+ wrapped Style button on ultra-narrow screens) */}
-      {(p.csvData || isUltraNarrow) && (
+      {!hideLowerControls && (p.csvData || isUltraNarrow) && (
         <div
           style={{
             display: 'inline-flex',
@@ -274,6 +310,7 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
       )}
 
       {/* Group 3: Search + Line Jump (inline on wide screens, single full-width row when narrow/mobile) */}
+      {!hideLowerControls && (
       <div
         style={{
           display: 'inline-flex',
@@ -322,6 +359,7 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
           />
         )}
       </div>
+      )}
 
       {/* Group 4: Right icons (always stays top-right) */}
       <div style={{ marginLeft: 'auto', order: wrapSearchRow ? 2 : 3, display: 'inline-flex' }}>

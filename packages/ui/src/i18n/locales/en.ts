@@ -45,6 +45,8 @@ export const en = {
   'toolbar.unlockBody':
     'This file is currently protected as Read-Only. Sidecar metadata (filters, markers, styles) can still be saved without unlocking.',
   'toolbar.unlockConfirm': 'Unlock Editing',
+  'toolbar.collapseControls': 'Collapse toolbar & filter',
+  'toolbar.expandControls': 'Expand toolbar & filter',
 
   // File Menu
   'fileMenu.newFile': 'New File',

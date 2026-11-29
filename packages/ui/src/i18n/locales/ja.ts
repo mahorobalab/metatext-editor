@@ -47,6 +47,8 @@ export const ja: Messages = {
   'toolbar.unlockBody':
     'このファイルは現在読み取り専用で保護されています。サイドカーのメタデータ（フィルタ、マーカー、スタイル）はロック解除なしでも保存できます。',
   'toolbar.unlockConfirm': '編集ロックを解除',
+  'toolbar.collapseControls': 'ツールバー・フィルタを折りたたむ',
+  'toolbar.expandControls': 'ツールバー・フィルタを展開',
 
   // File Menu
   'fileMenu.newFile': '新規作成',
