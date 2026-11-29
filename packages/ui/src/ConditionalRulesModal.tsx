@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUp, Plus, Sparkles, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, Pencil, Plus, Sparkles, Trash2, X } from 'lucide-react';
 import type { CellStyle, ConditionalRule, RuleOperator } from '@metatext-editor/schema';
 import { resolveStyleRef } from '@metatext-editor/core';
 import { useI18n, type MessageKey } from './i18n';
@@ -69,6 +69,7 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
   onChangeRules,
 }) => {
   const { t } = useI18n();
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [name, setName] = useState('');
   const [target, setTarget] = useState<'row' | 'cell'>('row');
   const [column, setColumn] = useState(columns[0]?.key ?? '');
@@ -81,12 +82,28 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
   );
   const [color, setColor] = useState<string | undefined>(undefined);
 
+  const resetForm = () => {
+    setEditingIndex(null);
+    setName('');
+    setTarget('row');
+    setColumn(columns[0]?.key ?? '');
+    setOperator('equals');
+    setValue('');
+    setBold(false);
+    setItalic(false);
+    setBackgroundColor(BG_SWATCH_COLORS[8]?.value);
+    setColor(undefined);
+  };
+
   useEffect(() => {
-    if (!open) return;
-    if (columns.length > 0 && !columns.some((c) => c.key === column)) {
+    if (!open) {
+      setEditingIndex(null);
+      return;
+    }
+    if (editingIndex === null && columns.length > 0 && !columns.some((c) => c.key === column)) {
       setColumn(columns[0]!.key);
     }
-  }, [open, columns, column]);
+  }, [open, columns, column, editingIndex]);
 
   const isDark = themeMode === 'dark';
   const bg = isDark ? '#09090b' : '#ffffff';
@@ -123,7 +140,27 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
   const hasStyle = bold || italic || Boolean(backgroundColor) || Boolean(color);
   const canAdd = Boolean(column) && (!needsValue || value.length > 0) && hasStyle;
 
-  const handleAdd = () => {
+  const startEditRuleFromList = (sourceList: ConditionalRule[], idx: number) => {
+    const rule = sourceList[idx];
+    if (!rule) return;
+    const resolved = resolveStyleRef(rule.style, styles);
+    setEditingIndex(idx);
+    setName(rule.name ?? '');
+    setTarget(rule.target ?? 'cell');
+    setColumn(rule.when.column);
+    setOperator(rule.when.operator);
+    setValue(rule.when.value ?? '');
+    setBold(Boolean(resolved?.bold));
+    setItalic(Boolean(resolved?.italic));
+    setBackgroundColor(resolved?.backgroundColor);
+    setColor(resolved?.color);
+  };
+
+  const startEditRule = (idx: number) => {
+    startEditRuleFromList(rules, idx);
+  };
+
+  const handleSubmit = () => {
     if (!canAdd) return;
     const style: CellStyle = {};
     if (bold) style.bold = true;
@@ -131,7 +168,7 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
     if (backgroundColor) style.backgroundColor = backgroundColor;
     if (color) style.color = color;
 
-    const newRule: ConditionalRule = {
+    const nextRule: ConditionalRule = {
       ...(name.trim() ? { name: name.trim() } : {}),
       target,
       when: {
@@ -141,9 +178,15 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
       },
       style,
     };
-    onChangeRules([...rules, newRule]);
-    setName('');
-    setValue('');
+    if (editingIndex !== null && editingIndex >= 0 && editingIndex < rules.length) {
+      const updated = rules.map((r, i) => (i === editingIndex ? nextRule : r));
+      onChangeRules(updated);
+      resetForm();
+    } else {
+      onChangeRules([...rules, nextRule]);
+      setName('');
+      setValue('');
+    }
   };
 
   const moveRule = (idx: number, delta: -1 | 1) => {
@@ -154,10 +197,17 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
     copy[idx] = copy[nextIdx]!;
     copy[nextIdx] = tmp;
     onChangeRules(copy);
+    if (editingIndex === idx) setEditingIndex(nextIdx);
+    else if (editingIndex === nextIdx) setEditingIndex(idx);
   };
 
   const deleteRule = (idx: number) => {
     onChangeRules(rules.filter((_, i) => i !== idx));
+    if (editingIndex === idx) {
+      resetForm();
+    } else if (editingIndex !== null && idx < editingIndex) {
+      setEditingIndex(editingIndex - 1);
+    }
   };
 
   const colLabelByKey = new Map(columns.map((c) => [c.key, c.label]));
@@ -221,6 +271,7 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
                     style={{
                       display: 'flex',
                       alignItems: 'center',
+                      justifyContent: 'space-between',
                       gap: 8,
                       padding: '5px 8px',
                       borderRadius: 6,
@@ -229,22 +280,67 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
                       fontSize: 11.5,
                     }}
                   >
-                    <span
+                    <button
+                      type="button"
+                      title={t('rules.editRule')}
+                      onClick={() => {
+                        onChangeRules(defaultRules);
+                        startEditRuleFromList(defaultRules, idx);
+                      }}
                       style={{
-                        padding: '1px 6px',
-                        borderRadius: 4,
-                        border: `1px solid ${border}`,
-                        background: resolved?.backgroundColor ?? 'transparent',
-                        color: resolved?.color ?? fg,
-                        fontSize: 11,
-                        flexShrink: 0,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        minWidth: 0,
+                        flex: 1,
+                        padding: 0,
+                        border: 'none',
+                        background: 'transparent',
+                        color: fg,
+                        cursor: 'pointer',
+                        textAlign: 'left',
                       }}
                     >
-                      Abc
-                    </span>
-                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {rule.name ?? `${colLabel} ${rule.when.operator}`}
-                    </span>
+                      <span
+                        style={{
+                          padding: '1px 6px',
+                          borderRadius: 4,
+                          border: `1px solid ${border}`,
+                          background: resolved?.backgroundColor ?? 'transparent',
+                          color: resolved?.color ?? fg,
+                          fontWeight: resolved?.bold ? 700 : 400,
+                          fontStyle: resolved?.italic ? 'italic' : 'normal',
+                          fontSize: 11,
+                          flexShrink: 0,
+                        }}
+                      >
+                        Abc
+                      </span>
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {rule.name ?? `${colLabel} ${rule.when.operator}`}
+                      </span>
+                    </button>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 3, flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        title={t('rules.editRule')}
+                        onClick={() => {
+                          onChangeRules(defaultRules);
+                          startEditRuleFromList(defaultRules, idx);
+                        }}
+                        style={{ ...btnStyle, padding: 4 }}
+                      >
+                        <Pencil size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        title={t('rules.deleteRule')}
+                        onClick={() => onChangeRules(defaultRules.filter((_, i) => i !== idx))}
+                        style={{ ...btnStyle, padding: 4, color: '#f43f5e' }}
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    </div>
                   </div>
                 );
               })}
@@ -267,6 +363,7 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
               {rules.map((rule, idx) => {
                 const resolved = resolveStyleRef(rule.style, styles);
                 const colLabel = colLabelByKey.get(rule.when.column) ?? rule.when.column;
+                const isEditing = editingIndex === idx;
                 return (
                   <div
                     key={`${rule.when.column}-${rule.when.operator}-${idx}`}
@@ -277,12 +374,33 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
                       gap: 8,
                       padding: '6px 8px',
                       borderRadius: 6,
-                      background: inputBg,
-                      border: `1px solid ${border}`,
+                      background: isEditing
+                        ? isDark
+                          ? 'rgba(59, 130, 246, 0.16)'
+                          : 'rgba(59, 130, 246, 0.08)'
+                        : inputBg,
+                      border: `1px solid ${isEditing ? '#3b82f6' : border}`,
                       fontSize: 12,
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1 }}>
+                    <button
+                      type="button"
+                      onClick={() => startEditRule(idx)}
+                      title={t('rules.editRule')}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        minWidth: 0,
+                        flex: 1,
+                        padding: 0,
+                        border: 'none',
+                        background: 'transparent',
+                        color: fg,
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                    >
                       <span
                         style={{
                           padding: '2px 7px',
@@ -309,8 +427,21 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
                           {rule.when.value !== undefined ? <code>{rule.when.value}</code> : null}
                         </div>
                       </div>
-                    </div>
+                    </button>
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 3, flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        title={t('rules.editRule')}
+                        onClick={() => startEditRule(idx)}
+                        style={{
+                          ...btnStyle,
+                          padding: 4,
+                          borderColor: isEditing ? '#3b82f6' : border,
+                          color: isEditing ? '#3b82f6' : fg,
+                        }}
+                      >
+                        <Pencil size={12} />
+                      </button>
                       <button
                         type="button"
                         title={t('rules.moveUp')}
@@ -347,9 +478,11 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
 
         <hr style={{ border: 'none', borderTop: `1px solid ${border}`, margin: '2px 0' }} />
 
-        {/* Add new rule */}
+        {/* Add or edit rule */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontWeight: 600, fontSize: 12 }}>{t('rules.addNewTitle')}</div>
+          <div style={{ fontWeight: 600, fontSize: 12 }}>
+            {editingIndex !== null ? t('rules.editTitle') : t('rules.addNewTitle')}
+          </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 130px', gap: 8 }}>
             <input
@@ -375,6 +508,9 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
               onChange={(e) => setColumn(e.target.value)}
               style={inputStyle}
             >
+              {column && !columns.some((c) => c.key === column) && (
+                <option value={column}>{column}</option>
+              )}
               {columns.map((c) => (
                 <option key={c.key} value={c.key}>
                   {c.label}
@@ -515,14 +651,19 @@ export const ConditionalRulesModal: React.FC<ConditionalRulesModalProps> = ({
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            {editingIndex !== null && (
+              <DialogButton variant="secondary" onClick={resetForm}>
+                <span>{t('common.cancel')}</span>
+              </DialogButton>
+            )}
             <DialogButton
               variant="primary"
               disabled={!canAdd}
-              onClick={handleAdd}
+              onClick={handleSubmit}
             >
-              <Plus size={13} />
-              <span>{t('rules.addRule')}</span>
+              {editingIndex !== null ? <Check size={13} /> : <Plus size={13} />}
+              <span>{editingIndex !== null ? t('rules.updateRule') : t('rules.addRule')}</span>
             </DialogButton>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CompactSelection,
   type DataEditorRef,
@@ -51,6 +51,36 @@ export function useMarkerActions({
     return map;
   }, [markers]);
 
+  const usedMarkerColors = useMemo(() => {
+    const set = new Set<MarkerColor>();
+    for (const m of markers) {
+      set.add(m.color ?? 'amber');
+    }
+    return set;
+  }, [markers]);
+
+  const [activeFilterColors, setActiveFilterColors] = useState<Set<MarkerColor>>(() => new Set());
+
+  // When entering "onlyMarked" mode, select all currently used marker colors by default
+  useEffect(() => {
+    if (onlyMarked) {
+      setActiveFilterColors(new Set(usedMarkerColors));
+    }
+  }, [onlyMarked]);
+
+  const toggleFilterMarkerColor = useCallback(
+    (color: MarkerColor) => {
+      if (!usedMarkerColors.has(color)) return;
+      setActiveFilterColors((prev) => {
+        const next = new Set(prev);
+        if (next.has(color)) next.delete(color);
+        else next.add(color);
+        return next;
+      });
+    },
+    [usedMarkerColors],
+  );
+
   useEffect(() => {
     if (onlyMarked && markerMap.size === 0) {
       setOnlyMarked(false);
@@ -63,10 +93,13 @@ export function useMarkerActions({
     const kept: number[] = [];
     for (let i = 0; i < src.length; i++) {
       const dr = src[i]!;
-      if (markerMap.has(dr)) kept.push(dr);
+      const m = markerMap.get(dr);
+      if (m && activeFilterColors.has(m.color ?? 'amber')) {
+        kept.push(dr);
+      }
     }
     return Int32Array.from(kept);
-  }, [filterIndices, onlyMarked, markerMap]);
+  }, [filterIndices, onlyMarked, markerMap, activeFilterColors]);
 
   const { markedViewRows, visibleMarkerRowSet } = useMemo(() => {
     if (markerMap.size === 0) {
@@ -257,6 +290,9 @@ export function useMarkerActions({
   return {
     markers,
     markerMap,
+    usedMarkerColors,
+    activeFilterColors,
+    toggleFilterMarkerColor,
     viewRowIndices,
     markedViewRows,
     visibleMarkerRowSet,

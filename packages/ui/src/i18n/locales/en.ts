@@ -22,10 +22,13 @@ export const en = {
   'toolbar.openFile': 'Open File',
   'toolbar.openFileEllipsis': 'Open File...',
   'toolbar.cellStylesTitle': 'Cell styles & row actions',
-  'toolbar.readOnly': 'Read-Only',
+  'toolbar.readOnly': 'Data Locked',
   'toolbar.unlocked': 'Unlocked',
-  'toolbar.readOnlyTooltip': 'Read-Only mode (click to unlock editing)',
-  'toolbar.unlockedTooltip': 'Editing unlocked (click to re-lock as Read-Only)',
+  'toolbar.readOnlyTooltip':
+    'Source file is protected (timestamp unchanged). Comments, styles & markers remain editable — click to unlock',
+  'toolbar.unlockedTooltip': 'Source editing unlocked (click to re-lock source file)',
+  'toolbar.lockDataTooltip':
+    'Lock source file (preserve timestamp; edit comments, styles & markers only)',
   'toolbar.readOnlyAria': 'Read-Only mode',
   'toolbar.unlockedAria': 'Editing unlocked',
   'toolbar.liveTailAria': 'Live Tail',
@@ -53,6 +56,9 @@ export const en = {
   'fileMenu.saveDownloadJsonl': 'Save / Download JSONL',
   'fileMenu.saveLog': 'Save Log',
   'fileMenu.saveDownloadLog': 'Save / Download Log',
+  'fileMenu.saveMetaOnly': 'Save Metadata Only',
+  'fileMenu.saveMetaOnlyTooltip':
+    'Saves .metatext.jsonc only without modifying the source file or its timestamp',
   'fileMenu.saveAs': 'Save As...',
   'fileMenu.closeFile': 'Close File',
   'fileMenu.undo': 'Undo',
@@ -333,6 +339,9 @@ export const en = {
   'rules.background': 'Background',
   'rules.textColor': 'Text Color',
   'rules.addRule': 'Add Rule',
+  'rules.editRule': 'Edit rule',
+  'rules.editTitle': 'Edit Rule',
+  'rules.updateRule': 'Update Rule',
 
   // About Modal
   'about.title': 'About MetaText Editor',

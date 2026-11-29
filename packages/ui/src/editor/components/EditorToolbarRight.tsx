@@ -82,7 +82,7 @@ export const EditorToolbarRight: React.FC<EditorToolbarRightProps> = ({
       position: 'relative',
     }}
   >
-    {(isReadOnly || activeFormat === 'jsonl' || activeFormat === 'log') && (
+    {isReadOnly || activeFormat === 'jsonl' || activeFormat === 'log' ? (
       <button
         type="button"
         title={isReadOnly ? t('toolbar.readOnlyTooltip') : t('toolbar.unlockedTooltip')}
@@ -122,6 +122,18 @@ export const EditorToolbarRight: React.FC<EditorToolbarRightProps> = ({
         {isReadOnly ? <Lock size={isLarge ? 15 : 12} /> : <Unlock size={isLarge ? 15 : 12} />}
         <span>{isReadOnly ? t('toolbar.readOnly') : t('toolbar.unlocked')}</span>
       </button>
+    ) : (
+      <ToolbarIconButton
+        isDark={isDark}
+        toolbarBorder={toolbarBorder}
+        fgColor={fgColor}
+        iconSize={iconSize}
+        ariaLabel={t('toolbar.lockDataTooltip')}
+        title={t('toolbar.lockDataTooltip')}
+        onClick={onLockReadOnly}
+      >
+        <Unlock size={basePx} />
+      </ToolbarIconButton>
     )}
     {canTail && (
       <ToolbarIconButton

@@ -53,8 +53,10 @@ export const FileMenuPopover: React.FC<FileMenuPopoverProps> = ({
   const { t } = useI18n();
   const [showNewFormats, setShowNewFormats] = useState(false);
 
-  const saveLabel =
-    activeFormat === 'jsonl'
+  const isMetadataOnlySave = isReadOnly || !dirtyCsv;
+  const saveLabel = isMetadataOnlySave
+    ? t('fileMenu.saveMetaOnly')
+    : activeFormat === 'jsonl'
       ? hostMode === 'web'
         ? t('fileMenu.saveDownloadJsonl')
         : t('fileMenu.saveJsonl')
@@ -150,6 +152,7 @@ export const FileMenuPopover: React.FC<FileMenuPopoverProps> = ({
       )}
       <button
         type="button"
+        title={isMetadataOnlySave ? t('fileMenu.saveMetaOnlyTooltip') : undefined}
         style={{
           ...menuItemStyle,
           opacity: saveDisabled ? 0.45 : 1,

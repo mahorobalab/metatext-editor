@@ -334,6 +334,9 @@ export const ko: Messages = {
   'rules.background': '배경색',
   'rules.textColor': '글자색',
   'rules.addRule': '규칙 추가',
+  'rules.editRule': '규칙 편집',
+  'rules.editTitle': '규칙 편집',
+  'rules.updateRule': '규칙 업데이트',
 
   // About Modal
   'about.title': 'MetaText Editor 정보',
@@ -445,4 +448,7 @@ export const ko: Messages = {
   'lineJump.historyTitle': '이동 기록 ({filtered}/{total})',
   'lineJump.noHistory': '일치하는 기록 없음',
   'lineJump.clearAria': '행 번호 지우기',
+  'toolbar.lockDataTooltip': '원본 파일 보호(타임스탬프 유지, 메모·스타일·마커만 편집)',
+  'fileMenu.saveMetaOnly': '메타데이터만 저장',
+  'fileMenu.saveMetaOnlyTooltip': '원본 파일과 타임스탬프를 변경하지 않고 .metatext.jsonc만 저장합니다',
 };

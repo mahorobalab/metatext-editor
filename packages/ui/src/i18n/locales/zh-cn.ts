@@ -333,6 +333,9 @@ export const zhCn: Messages = {
   'rules.background': '背景色',
   'rules.textColor': '文字颜色',
   'rules.addRule': '添加规则',
+  'rules.editRule': '编辑规则',
+  'rules.editTitle': '编辑规则',
+  'rules.updateRule': '更新规则',
 
   // About Modal
   'about.title': '关于 MetaText Editor',
@@ -444,4 +447,7 @@ export const zhCn: Messages = {
   'lineJump.historyTitle': '跳转历史 ({filtered}/{total})',
   'lineJump.noHistory': '无匹配历史',
   'lineJump.clearAria': '清除行号',
+  'toolbar.lockDataTooltip': '锁定源文件（保留时间戳，仅编辑批注、样式和标记）',
+  'fileMenu.saveMetaOnly': '仅保存元数据',
+  'fileMenu.saveMetaOnlyTooltip': '仅保存 .metatext.jsonc，不修改源文件及其时间戳',
 };

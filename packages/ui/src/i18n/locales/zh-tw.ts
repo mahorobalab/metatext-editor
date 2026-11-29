@@ -333,6 +333,9 @@ export const zhTw: Messages = {
   'rules.background': '背景色',
   'rules.textColor': '文字顏色',
   'rules.addRule': '新增規則',
+  'rules.editRule': '編輯規則',
+  'rules.editTitle': '編輯規則',
+  'rules.updateRule': '更新規則',
 
   // About Modal
   'about.title': '關於 MetaText Editor',
@@ -444,4 +447,7 @@ export const zhTw: Messages = {
   'lineJump.historyTitle': '跳轉紀錄 ({filtered}/{total})',
   'lineJump.noHistory': '無符合紀錄',
   'lineJump.clearAria': '清除列號',
+  'toolbar.lockDataTooltip': '鎖定來源檔案（保留時間戳記，僅編輯註解、樣式與標記）',
+  'fileMenu.saveMetaOnly': '僅儲存中繼資料',
+  'fileMenu.saveMetaOnlyTooltip': '僅儲存 .metatext.jsonc，不修改來源檔案與其時間戳記',
 };

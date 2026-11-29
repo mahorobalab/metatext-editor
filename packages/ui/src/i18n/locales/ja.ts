@@ -24,10 +24,13 @@ export const ja: Messages = {
   'toolbar.openFile': 'ファイルを開く',
   'toolbar.openFileEllipsis': 'ファイルを開く...',
   'toolbar.cellStylesTitle': 'セルスタイルと行操作',
-  'toolbar.readOnly': '読み取り専用',
+  'toolbar.readOnly': 'データ保護中',
   'toolbar.unlocked': '編集可能',
-  'toolbar.readOnlyTooltip': '読み取り専用モード（クリックして編集ロック解除）',
-  'toolbar.unlockedTooltip': '編集ロック解除中（クリックして読み取り専用に戻す）',
+  'toolbar.readOnlyTooltip':
+    '元ファイルは保護中（タイムスタンプ不変）。コメント・スタイル・マーカーは編集可能です（クリックで解除）',
+  'toolbar.unlockedTooltip': '元ファイル編集可能（クリックしてデータ保護に戻す）',
+  'toolbar.lockDataTooltip':
+    '元ファイルを保護（タイムスタンプを変えずにコメント・スタイル・マーカーのみ編集）',
   'toolbar.readOnlyAria': '読み取り専用モード',
   'toolbar.unlockedAria': '編集可能',
   'toolbar.liveTailAria': 'Live Tail',
@@ -55,6 +58,9 @@ export const ja: Messages = {
   'fileMenu.saveDownloadJsonl': 'JSONL を保存 / ダウンロード',
   'fileMenu.saveLog': 'ログを保存',
   'fileMenu.saveDownloadLog': 'ログを保存 / ダウンロード',
+  'fileMenu.saveMetaOnly': 'メタデータのみ保存',
+  'fileMenu.saveMetaOnlyTooltip':
+    '元ファイルのタイムスタンプを変更せず .metatext.jsonc のみ保存します',
   'fileMenu.saveAs': '名前を付けて保存...',
   'fileMenu.closeFile': 'ファイルを閉じる',
   'fileMenu.undo': '元に戻す',
@@ -334,6 +340,9 @@ export const ja: Messages = {
   'rules.background': '背景色',
   'rules.textColor': '文字色',
   'rules.addRule': 'ルールを追加',
+  'rules.editRule': 'ルールを編集',
+  'rules.editTitle': 'ルールを編集',
+  'rules.updateRule': 'ルールを更新',
 
   // About Modal
   'about.title': 'MetaText Editor について',

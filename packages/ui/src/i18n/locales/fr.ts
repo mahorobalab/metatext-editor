@@ -336,6 +336,9 @@ export const fr: Messages = {
   'rules.background': 'Arrière-plan',
   'rules.textColor': 'Texte',
   'rules.addRule': 'Ajouter la règle',
+  'rules.editRule': 'Modifier la règle',
+  'rules.editTitle': 'Modifier la règle',
+  'rules.updateRule': 'Mettre à jour',
 
   // About Modal
   'about.title': 'À propos de MetaText Editor',
@@ -447,4 +450,7 @@ export const fr: Messages = {
   'lineJump.historyTitle': 'Historique ({filtered}/{total})',
   'lineJump.noHistory': 'Aucun historique correspondant',
   'lineJump.clearAria': 'Effacer le numéro de ligne',
+  'toolbar.lockDataTooltip': 'Verrouiller le fichier source (horodatage conservé ; commentaires, styles et marqueurs uniquement)',
+  'fileMenu.saveMetaOnly': 'Enregistrer les métadonnées uniquement',
+  'fileMenu.saveMetaOnlyTooltip': 'Enregistre uniquement .metatext.jsonc sans modifier le fichier source ni son horodatage',
 };

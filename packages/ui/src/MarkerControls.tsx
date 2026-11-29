@@ -59,6 +59,9 @@ export interface MarkerControlsProps {
   onActiveColorChange: (color: MarkerColor) => void;
   onlyMarked: boolean;
   onOnlyMarkedChange: (next: boolean) => void;
+  usedMarkerColors?: Set<MarkerColor>;
+  activeFilterColors?: Set<MarkerColor>;
+  onToggleFilterColor?: (color: MarkerColor) => void;
   onToggleSelectedMarker: () => void;
   onJumpPrev: () => void;
   onJumpNext: () => void;
@@ -82,6 +85,9 @@ export const MarkerControls: React.FC<MarkerControlsProps> = ({
   onActiveColorChange,
   onlyMarked,
   onOnlyMarkedChange,
+  usedMarkerColors,
+  activeFilterColors,
+  onToggleFilterColor,
   onToggleSelectedMarker,
   onJumpPrev,
   onJumpNext,
@@ -178,7 +184,7 @@ export const MarkerControls: React.FC<MarkerControlsProps> = ({
         <span>{t('marker.label')}</span>
       </button>
 
-      {/* Color swatches */}
+      {/* Color swatches (normal: pick marker color / onlyMarked: OR-filter by used colors) */}
       <div
         style={{
           display: 'inline-flex',
@@ -190,6 +196,35 @@ export const MarkerControls: React.FC<MarkerControlsProps> = ({
       >
         {MARKER_COLORS.map((color) => {
           const pal = MARKER_PALETTE[color];
+          if (onlyMarked && usedMarkerColors && activeFilterColors && onToggleFilterColor) {
+            const isUsed = usedMarkerColors.has(color);
+            const isIncluded = isUsed && activeFilterColors.has(color);
+            return (
+              <button
+                key={color}
+                type="button"
+                disabled={!isUsed}
+                aria-pressed={isIncluded}
+                aria-label={t('marker.colorTooltip', { color: pal.label })}
+                title={pal.label}
+                onClick={() => onToggleFilterColor(color)}
+                style={{
+                  width: isLarge ? 13 : 10,
+                  height: isLarge ? 13 : 10,
+                  padding: 0,
+                  borderRadius: '50%',
+                  border: isIncluded
+                    ? `2px solid ${isDark ? '#f8fafc' : '#0f172a'}`
+                    : '1px solid rgba(128,128,128,0.45)',
+                  background: pal.bar,
+                  opacity: !isUsed ? 0.2 : isIncluded ? 1 : 0.55,
+                  cursor: isUsed ? 'pointer' : 'default',
+                  transition: 'opacity 0.12s ease',
+                }}
+              />
+            );
+          }
+
           const isCurrent = (selectedMarker?.color ?? activeColor) === color;
           return (
             <button

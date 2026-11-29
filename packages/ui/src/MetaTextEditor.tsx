@@ -434,6 +434,9 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
   const {
     markers,
     markerMap,
+    usedMarkerColors,
+    activeFilterColors,
+    toggleFilterMarkerColor,
     viewRowIndices,
     markedViewRows,
     visibleMarkerRowSet,
@@ -1232,6 +1235,9 @@ export const MetaTextEditor = React.forwardRef<MetaTextEditorHandle, MetaTextEdi
         onActiveMarkerColorChange={handleMarkerColorChange}
         onlyMarked={onlyMarked}
         onOnlyMarkedChange={setOnlyMarked}
+        usedMarkerColors={usedMarkerColors}
+        activeFilterColors={activeFilterColors}
+        onToggleFilterMarkerColor={toggleFilterMarkerColor}
         onToggleSelectedMarker={toggleMarkerOnSelection}
         onJumpPrevMarker={jumpPrevMarker}
         onJumpNextMarker={jumpNextMarker}

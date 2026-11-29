@@ -80,6 +80,9 @@ export interface EditorToolbarProps {
   onActiveMarkerColorChange: (color: MarkerColor) => void;
   onlyMarked: boolean;
   onOnlyMarkedChange: (next: boolean) => void;
+  usedMarkerColors: Set<MarkerColor>;
+  activeFilterColors: Set<MarkerColor>;
+  onToggleFilterMarkerColor: (color: MarkerColor) => void;
   onToggleSelectedMarker: () => void;
   onJumpPrevMarker: () => void;
   onJumpNextMarker: () => void;
@@ -135,17 +138,35 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
     ref={p.toolbarRef}
     style={{
       display: 'flex',
-      alignItems: 'center',
+      alignItems: 'flex-start',
       gap: isLarge ? 7 : 6,
       padding: isLarge ? '6px 10px' : '5px 10px',
       background: p.toolbarBg,
       borderBottom: `1px solid ${p.toolbarBorder}`,
       color: p.toolbarFg,
       fontSize: isLarge ? 13.5 : 12,
-      flexWrap: 'wrap',
       position: 'relative',
     }}
   >
+    {/* Left & center controls: wraps Search + Line Jump to row 2 when narrow, keeping right icons pinned top-right */}
+    <div
+      style={{
+        flex: 1,
+        minWidth: 0,
+        display: 'flex',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: isLarge ? '6px 7px' : '5px 6px',
+      }}
+    >
+      <div
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: isLarge ? 7 : 6,
+        }}
+      >
     {p.hostMode !== 'vscode' && (
       <>
         <ToolbarIconButton
@@ -205,6 +226,9 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
           onActiveColorChange={p.onActiveMarkerColorChange}
           onlyMarked={p.onlyMarked}
           onOnlyMarkedChange={p.onOnlyMarkedChange}
+          usedMarkerColors={p.usedMarkerColors}
+          activeFilterColors={p.activeFilterColors}
+          onToggleFilterColor={p.onToggleFilterMarkerColor}
           onToggleSelectedMarker={p.onToggleSelectedMarker}
           onJumpPrev={p.onJumpPrevMarker}
           onJumpNext={p.onJumpNextMarker}
@@ -220,44 +244,56 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = (p) => {
         <span style={{ opacity: 0.35 }}>|</span>
       </>
     )}
+      </div>
 
-    <EditorSearchBox
-      isDark={p.isDark}
-      toolbarBorder={p.toolbarBorder}
-      toolbarFg={p.toolbarFg}
-      btnStyle={p.btnStyle}
-      iconSize={p.iconSize}
-      searchQuery={p.searchQuery}
-      onSearchQueryChange={p.onSearchQueryChange}
-      matchCount={p.matchCount}
-      activeMatchIdx={p.activeMatchIdx}
-      onPrevMatch={p.onPrevMatch}
-      onNextMatch={p.onNextMatch}
-      historyItems={p.searchHistoryItems}
-      onPushHistory={p.onPushSearchHistory}
-      onRemoveHistory={p.onRemoveSearchHistory}
-      onClearHistory={p.onClearSearchHistory}
-      inputRef={p.searchInputRef}
-    />
+      {/* Search + Line Jump group (wraps cleanly as a unit when width is narrow) */}
+      <div
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: isLarge ? 7 : 6,
+        }}
+      >
+        <EditorSearchBox
+          isDark={p.isDark}
+          toolbarBorder={p.toolbarBorder}
+          toolbarFg={p.toolbarFg}
+          btnStyle={p.btnStyle}
+          iconSize={p.iconSize}
+          searchQuery={p.searchQuery}
+          onSearchQueryChange={p.onSearchQueryChange}
+          matchCount={p.matchCount}
+          activeMatchIdx={p.activeMatchIdx}
+          onPrevMatch={p.onPrevMatch}
+          onNextMatch={p.onNextMatch}
+          historyItems={p.searchHistoryItems}
+          onPushHistory={p.onPushSearchHistory}
+          onRemoveHistory={p.onRemoveSearchHistory}
+          onClearHistory={p.onClearSearchHistory}
+          inputRef={p.searchInputRef}
+        />
 
-    {p.csvData && (
-      <EditorLineJumpBox
-        isDark={p.isDark}
-        toolbarBorder={p.toolbarBorder}
-        toolbarFg={p.toolbarFg}
-        btnStyle={p.btnStyle}
-        iconSize={p.iconSize}
-        totalRows={p.viewRowIndices.length}
-        value={p.lineJumpValue}
-        onValueChange={p.onLineJumpValueChange}
-        onJumpToLine={p.onJumpToLine}
-        historyItems={p.lineJumpHistoryItems}
-        onPushHistory={p.onPushLineJumpHistory}
-        onRemoveHistory={p.onRemoveLineJumpHistory}
-        onClearHistory={p.onClearLineJumpHistory}
-        inputRef={p.lineJumpInputRef}
-      />
-    )}
+        {p.csvData && (
+          <EditorLineJumpBox
+            isDark={p.isDark}
+            toolbarBorder={p.toolbarBorder}
+            toolbarFg={p.toolbarFg}
+            btnStyle={p.btnStyle}
+            iconSize={p.iconSize}
+            totalRows={p.viewRowIndices.length}
+            value={p.lineJumpValue}
+            onValueChange={p.onLineJumpValueChange}
+            onJumpToLine={p.onJumpToLine}
+            historyItems={p.lineJumpHistoryItems}
+            onPushHistory={p.onPushLineJumpHistory}
+            onRemoveHistory={p.onRemoveLineJumpHistory}
+            onClearHistory={p.onClearLineJumpHistory}
+            inputRef={p.lineJumpInputRef}
+          />
+        )}
+      </div>
+    </div>
 
     <EditorToolbarRight
       isDark={p.isDark}
