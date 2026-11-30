@@ -17,12 +17,13 @@
     apps/vscode/package.nls.json
 
     GIF やスクリーンショット
-    
+
     metatext-editor\apps\vscode\media
     apps/vscode/README.md から参照
         ![...](media/...)
     pnpm.cmd package:vsix を実行すれば VSIX に同梱されます。        
-
+    > cd metatext-editor
+    > pnpm.cmd package:vsix
 
 ・GIF動画作成する
     ScreenToGif
