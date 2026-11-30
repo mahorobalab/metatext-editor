@@ -1,5 +1,5 @@
 {
-  "extension.description": "Fast CSV editor & viewer (100k+ rows, 60fps) for CSV, TSV, JSONL/NDJSON & logs with Git-friendly .metatext.jsonc styling, Shadow Git snapshots & .metatext.zip bundles.",
+  "extension.description": "Fast Text (CSV...) Grid-View editor & viewer (100k+ rows, 60fps) for CSV, TSV, JSONL/NDJSON & logs with Git-friendly .metatext.jsonc styling, Shadow Git snapshots & .metatext.zip bundles.",
   "command.openWithEditor": "MetaText Editor: Open with MetaText Editor",
   "config.language.description": "UI display language for MetaText Editor ('auto' follows the VS Code display language).",
   "config.defaultFontSize.description": "Default cell font size in pixels when not specified in .metatext.jsonc.",

@@ -29,6 +29,7 @@
     ScreenToGif
     横幅 800px〜1000px 程度・FPS 10〜15・容量 2〜3MB以内
 
+★★★★★
 ・ヘルプ用スクリーンショット
     対応言語のヘルプページ
     D:/Users/maedashingo/Documents/_MyDocument/Dev/_MyWork/mahorobalab/Mahoroba-Tools/MH-Portal/apps/metatext-editor.html

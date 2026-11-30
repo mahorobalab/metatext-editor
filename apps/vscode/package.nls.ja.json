@@ -1,5 +1,5 @@
 {
-  "extension.description": "JSONC サイドカーメタデータ (.metatext.jsonc) に対応した高速 CSV / TSV / JSONL / ログ エディタ＆ビューア",
+  "extension.description": "高速グリッド型表示テキストエディタ(CSV...) JSONC サイドカーメタデータ (.metatext.jsonc) に対応した高速 CSV / TSV / JSONL / ログ エディタ＆ビューア",
   "command.openWithEditor": "MetaText Editor: MetaText Editor で開く",
   "config.language.description": "MetaText Editor の UI 表示言語（'auto' で VS Code の表示言語に追従します）。",
   "config.defaultFontSize.description": ".metatext.jsonc で未指定のときに使うデフォルトのセル文字サイズ (px)。",
