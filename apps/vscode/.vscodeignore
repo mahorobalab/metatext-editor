@@ -11,3 +11,5 @@ vite.config.ts
 **/*.tsx
 **/*.map
 **/*.tsbuildinfo
+media/*.gif
+media/02_Clean-Git-Friendly_Sidecar.png
