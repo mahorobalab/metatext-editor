@@ -40,11 +40,9 @@ export const EditorLineJumpBox: React.FC<EditorLineJumpBoxProps> = ({
   const isLarge = iconSize === 'large';
   const [showHistory, setShowHistory] = useState(false);
 
-  const filteredHistory = useMemo(() => {
-    const q = value.trim();
-    if (!q) return historyItems;
-    return historyItems.filter((item) => item.includes(q));
-  }, [historyItems, value]);
+  // Line jump is numeric navigation: always show the full history
+  // (filtering by the current input would hide everything but the current value).
+  const filteredHistory = useMemo(() => historyItems, [historyItems]);
 
   const triggerJump = (raw: string, focusGrid = false) => {
     const num = Number(raw.trim());

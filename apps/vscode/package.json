@@ -1,6 +1,6 @@
 {
   "name": "metatext-editor",
-  "displayName": "MetaText Editor",
+  "displayName": "MetaText Editor - CSV / TSV / JSONL / Log",
   "description": "%extension.description%",
   "version": "1.0.0",
   "publisher": "mahorobalab",
@@ -11,13 +11,26 @@
     "type": "git",
     "url": "https://github.com/mahorobalab/metatext-editor"
   },
+  "bugs": "https://github.com/mahorobalab/metatext-editor/issues",
+  "galleryBanner": {
+    "color": "#18181b",
+    "theme": "dark"
+  },
   "private": true,
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Other",
-    "Visualization"
+    "Visualization",
+    "Data Science",
+    "Other"
+  ],
+  "keywords": [
+    "csv",
+    "csv editor",
+    "tsv",
+    "jsonl",
+    "log"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -176,6 +189,7 @@
     "build:ext": "esbuild src/extension.ts --bundle --platform=node --format=cjs --outfile=dist/extension.js --external:vscode --sourcemap",
     "build:webview": "vite build",
     "build": "pnpm run build:ext && pnpm run build:webview",
+    "package:vsix": "pnpm run build && pnpm dlx @vscode/vsce package --no-dependencies -o ../../dist/",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.webview.json --noEmit",
     "test": "vitest run --root ."
   },

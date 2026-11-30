@@ -8,6 +8,7 @@
     "dev:desktop": "pnpm --filter @metatext-editor/desktop tauri:dev",
     "build:desktop": "pnpm --filter @metatext-editor/desktop tauri:build",
     "build:pages": "pnpm --filter @metatext-editor/playground build && node scripts/build-pages.mjs",
+    "package:vsix": "pnpm --filter metatext-editor package:vsix",
     "sync:schema": "node scripts/sync-schema.mjs",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",

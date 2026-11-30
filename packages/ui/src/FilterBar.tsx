@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart2,
   BookmarkPlus,
@@ -12,6 +12,8 @@ import { computeColumnFacets } from '@metatext-editor/core';
 import type { ToolbarIconSize } from './dialogs/types';
 import { useInputHistory } from './useInputHistory';
 import { useI18n } from './i18n';
+
+const FILTER_PLACEHOLDER = 'status:blocked OR status:review -owner:suzuki amount:>50000';
 
 export interface FilterColumnOption {
   index: number;
@@ -74,6 +76,51 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   const [showHistory, setShowHistory] = useState(false);
   const [presetName, setPresetName] = useState('');
   const history = useInputHistory('metatext.filterHistory');
+
+  // Resizable filter input width (persisted)
+  const WIDTH_KEY = 'metatext.filterInputWidth';
+  const MIN_W = 120;
+  const MAX_W = 1200;
+  const [inputWidth, setInputWidth] = useState<number | null>(() => {
+    try {
+      const v = Number(window.localStorage.getItem(WIDTH_KEY));
+      return Number.isFinite(v) && v >= MIN_W ? Math.min(MAX_W, v) : null;
+    } catch {
+      return null;
+    }
+  });
+  const inputWrapRef = useRef<HTMLDivElement>(null);
+
+  const startResize = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = inputWrapRef.current?.getBoundingClientRect().width ?? inputWidth ?? 300;
+    let latest = startW;
+    const onMove = (ev: MouseEvent) => {
+      latest = Math.max(MIN_W, Math.min(MAX_W, startW + ev.clientX - startX));
+      setInputWidth(latest);
+    };
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      try {
+        window.localStorage.setItem(WIDTH_KEY, String(Math.round(latest)));
+      } catch {
+        // ignore
+      }
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
+  const resetWidth = () => {
+    setInputWidth(null);
+    try {
+      window.localStorage.removeItem(WIDTH_KEY);
+    } catch {
+      // ignore
+    }
+  };
 
   // Auto-record valid filter queries after user pauses typing (1.5s)
   useEffect(() => {
@@ -156,18 +203,24 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       </span>
 
       <div
+        ref={inputWrapRef}
         style={{
           position: 'relative',
           display: 'inline-flex',
           alignItems: 'center',
-          flex: '1 1 200px',
-          minWidth: 160,
-          maxWidth: isLarge ? 420 : 360,
+          ...(inputWidth !== null
+            ? { flex: '0 0 auto', width: inputWidth }
+            : {
+                flex: '1 1 200px',
+                minWidth: 160,
+                maxWidth: isLarge ? 420 : 360,
+              }),
         }}
       >
         <input
           ref={inputRef}
           type="text"
+          title={FILTER_PLACEHOLDER}
           value={query}
           onFocus={() => {
             if (history.items.length > 0) {
@@ -189,7 +242,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               setShowHistory(false);
             }
           }}
-          placeholder="status:blocked OR status:review -owner:suzuki amount:>50000"
+          placeholder={FILTER_PLACEHOLDER}
           style={{
             width: '100%',
             height: isLarge ? 32 : 26,
@@ -245,6 +298,21 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         >
           <ChevronDown size={isLarge ? 15 : 12} />
         </button>
+
+        {/* Drag handle: resize input width (double-click to reset) */}
+        <div
+          onMouseDown={startResize}
+          onDoubleClick={resetWidth}
+          style={{
+            position: 'absolute',
+            right: -5,
+            top: 0,
+            bottom: 0,
+            width: 8,
+            cursor: 'col-resize',
+            zIndex: 5,
+          }}
+        />
 
         {showHistory && (filteredHistory.length > 0 || query.trim().length === 0) && (
           <div
@@ -445,7 +513,18 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       )}
 
       {/* Result stats / error */}
-      <div style={{ marginLeft: 'auto', fontSize: isLarge ? 12 : 11, opacity: 0.8 }}>
+      <div
+        title={filterError ? undefined : !isFiltering ? t('filter.tip') : undefined}
+        style={{
+          marginLeft: 'auto',
+          fontSize: isLarge ? 12 : 11,
+          opacity: 0.8,
+          minWidth: 0,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        }}
+      >
         {filterError ? (
           <span style={{ color: '#ef4444' }}>{filterError}</span>
         ) : isFiltering ? (

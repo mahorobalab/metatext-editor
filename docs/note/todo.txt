@@ -1,5 +1,28 @@
 ・アイコン確認
     docs\note\icon.txt
+    ↓ 2026/11/29
+    "D:\Users\maedashingo\Documents\_MyDocument\Dev\_MyWork\mahorobalab\MetaText-Editor\metatext-editor-res\Icon\MetaTextEditor_20261129.svg"
+
+    SVG ファイル（MetaTextEditor_20261129.svg）は M / T / E が
+     Coolsville フォント指定の <text> 要素として含まれています。
+     PNG 版は同梱の MetaTextEditor_20261129.png から生成したため正しく描画されていますが、
+     他環境でも SVG の書体を完全に一致させたい場合は、Affinity 側で
+     「テキストをカーブに変換（アウトライン化）」して SVG を再書き出しすると確実です。
+
+ ・Visual Studio Marketplace 確認
+    apps/vscode/README.md
+    apps/vscode/CHANGELOG.md
+    apps/vscode/LICENSE
+    apps/vscode/package.json
+    apps/vscode/package.nls.json
+
+    GIF やスクリーンショット
+    
+    metatext-editor\apps\vscode\media
+    apps/vscode/README.md から参照
+        ![...](media/...)
+    pnpm.cmd package:vsix を実行すれば VSIX に同梱されます。        
+
 
 ・GIF動画作成する
     ScreenToGif
@@ -7,6 +30,7 @@
 
 ・ヘルプ用スクリーンショット
     対応言語のヘルプページ
+    D:/Users/maedashingo/Documents/_MyDocument/Dev/_MyWork/mahorobalab/Mahoroba-Tools/MH-Portal/apps/metatext-editor.html
 
 ・SchemaStore に登録 2026/11/29 承認待ち
     → docs\plan\json.schemastore.org
@@ -26,14 +50,19 @@
 
 ・リリース
     GIF動画作成する
-    VSIX (Visual Studio Marketplace
-        ・VS Code マーケットプレイス、 MS Store, BOOTH版
-    MSIX (Microsoft Store)
-        npm install @microsoft/winappcli --save-dev
-        ・VS Marketplaces CSV,TSV,Log,jsonl ヒットするよう調整
 
-・ビルド
-    一発で publishしたい
+    VSIX (Visual Studio Marketplace
+        ・VS Code マーケットプレイス
+        ・VS Marketplaces CSV,TSV,Log,jsonl ヒットするよう調整
+    MSIX (Microsoft Store)
+        MS Store
+        npm install @microsoft/winappcli --save-dev
+    EXE
+        BOOTH版
+
+    ・ビルド
+
+        一発で publishしたい
 ・アップデート
     ・BOOTH版、MH-updates使えるか
 

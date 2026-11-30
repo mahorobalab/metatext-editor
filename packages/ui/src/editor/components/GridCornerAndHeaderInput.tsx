@@ -46,7 +46,7 @@ export const GridCornerAndHeaderInput: React.FC<GridCornerAndHeaderInputProps> =
       <button
         type="button"
         aria-label={`Select all (${cornerLabel})`}
-        title={`Select all (${cornerLabel} reference style)`}
+        title={`Select all (${cornerLabel})`}
         onClick={onToggleSelectAll}
         style={{
           position: 'absolute',
@@ -58,7 +58,7 @@ export const GridCornerAndHeaderInput: React.FC<GridCornerAndHeaderInputProps> =
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: 0,
+          padding: '0 4px',
           border: 'none',
           borderRight: `1px solid ${gridTheme.borderColor ?? toolbarBorder}`,
           borderBottom: `1px solid ${gridTheme.borderColor ?? toolbarBorder}`,
@@ -72,7 +72,17 @@ export const GridCornerAndHeaderInput: React.FC<GridCornerAndHeaderInputProps> =
           boxSizing: 'border-box',
         }}
       >
-        <span style={{ opacity: 0.78 }}>{cornerLabel}</span>
+        <span
+          style={{
+            opacity: 0.78,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            maxWidth: '100%',
+          }}
+        >
+          {cornerLabel}
+        </span>
         <span
           aria-hidden="true"
           style={{
@@ -82,13 +92,12 @@ export const GridCornerAndHeaderInput: React.FC<GridCornerAndHeaderInputProps> =
             width: 0,
             height: 0,
             borderLeft: '6px solid transparent',
-            borderBottom: `6px solid ${
-              isAllSelected
+            borderBottom: `6px solid ${isAllSelected
                 ? '#3b82f6'
                 : isDark
                   ? 'rgba(148, 163, 184, 0.55)'
                   : 'rgba(100, 116, 139, 0.55)'
-            }`,
+              }`,
             pointerEvents: 'none',
           }}
         />
