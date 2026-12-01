@@ -1,35 +1,101 @@
-★★★★★
-・ヘルプ用スクリーンショット
-    対応言語のヘルプページ
-    D:/Users/maedashingo/Documents/_MyDocument/Dev/_MyWork/mahorobalab/Mahoroba-Tools/MH-Portal/apps/metatext-editor.html
 
 ・アイコン確認
     docs\note\icon.txt
-    ↓ 2026/11/29
-    "D:\Users\maedashingo\Documents\_MyDocument\Dev\_MyWork\mahorobalab\MetaText-Editor\metatext-editor-res\Icon\MetaTextEditor_20261129.svg"
 
-    SVG ファイル（MetaTextEditor_20261129.svg）は M / T / E が
-     Coolsville フォント指定の <text> 要素として含まれています。
-     PNG 版は同梱の MetaTextEditor_20261129.png から生成したため正しく描画されていますが、
-     他環境でも SVG の書体を完全に一致させたい場合は、Affinity 側で
-     「テキストをカーブに変換（アウトライン化）」して SVG を再書き出しすると確実です。
+
+・Feature
+    Gemini案
+        docs\plan\v1.1-features-and-desktop-differentiation-plan.md
+        ◯ 1. セルコメント機能               → 自分案
+        ◯ 2A. 最前面固定 (Always on Top)    → 自分案
+        ◯ 2B. 最近開いたファイル＆フォルダで開く
+
+        後 2C. クリップボードから新規グリッド展開
+        ◯ 3. 履歴・メタデータ＆Live Tail フローティング化 → 自分案
+
+        後 4. フィルタ結果 / マーカー行の別 CSV 書き出し
+        後 5. 2ファイル差分比較ビュー（CSV Diff）
+
+    自分案
+        1.0に含める
+        ・コメント書き込み機能
+        ・ラインジャンプ 検索の右
+        ・フィルタで ↓キーで履歴
+        ・Ctrl+F 検索、Ctrl+FF フィルター
+        デスクトップ版のみ
+        ・フローティングウィンドウは、デスクトップ版のみ
+        ・デスクトップ版は、最前面は、メイン、履歴、Live Tail 個別でできる
+        ・デスクトップ版は、マウスフロートコメント表示(クリック不要)、コメントリスト(履歴ウィンドウと同じタブ)
+        ・デスクトップ版は、履歴・メタデータパネル、Live Tailフローティング対応
+
+        1.1以降
+        ・ウィンドウ分割機能
+        ・フィルタ結果 / マーカー行の別 CSV 書き出し
+        ・Diff → 後回し
+        ・ファイル分割、行単位、条件 
+        ・列挙型ウィンドウ分割
+        ・GBクラスのファイルがフリーズせずに開けるか → チューニングの余地ありだったはず
+        ・.gz 読込
+        ・マーカー別フィルター
+        ・型バリデーション
+        ・入力補完
+        ・条件付き書式
+
+
+・スマホ表示
+    デフォルトで履歴ウィンドウでてて見えない
+    サンプルのメタデータのコメントが日本語
+    右下のリンクは閉じた状態で
+    サンプルが固定列 スマホで操作不明になる 固定列なしをサンプル
+    ステータスバーが見えない
+    iPhoneでスタイルが見えない
+
+・GIF動画作成する
+    ScreenToGif
+    横幅 800px〜1000px 程度・FPS 10〜15・容量 2〜3MB以内
+
+・ヘルプ用スクリーンショット
+
+・SchemaStore に登録
+    → docs\plan\json.schemastore.org
+    json.schemastore.org
+
+    https://mahorobalab.github.io/metatext-spec/
+    に
+    https://mahorobalab.github.io/metatext-editor/app/
+    追加
+
+・Web Playground追加
+    https://mahorobalab.github.io/metatext
+
+
+・概要に関連アプリのリンク
 
 ・Web版のカードのURL 確定
     ・アマゾンアソシエイトも？ X 審査だるい
         → 忍者AdMax 検討
 
+・デスクトップ版のメリット洗い出す
+    メモリー節約
+
+・ヘルプ作成
+    MH-Portalの方で作業
+    ・MH-Portal に載せる ヘルプリンク
+
 ・リリース
-    → _RELEASE.txt
+    GIF動画作成する
+    VSIX (Visual Studio Marketplace
+        ・VS Code マーケットプレイス、 MS Store, BOOTH版
+    MSIX (Microsoft Store)
+        npm install @microsoft/winappcli --save-dev
+        ・VS Marketplaces CSV,TSV,Log,jsonl ヒットするよう調整
 
 ・ビルド
-    → _BUILD.txt
-
+    一発で publishしたい
 ・アップデート
     ・BOOTH版、MH-updates使えるか
 
-・インストールテスト
-    → _INSTALL.txt
-    開発版は、毎回署名が必要
+・Windows版の差別化ポイント洗い出し
 
 
 ・ README.mdに追記
@@ -37,58 +103,11 @@
 	• 公式の実行版（Windows / macOS 用インストーラー・ストア版）は Microsoft Store / BOOTH で配布（販売）している旨を記載（将来リンクを貼る場所を用意）。
 	• GitHub Releases でのバイナリ配布は行わない旨を明記。
 
--- 済 --
-
-・デスクトップ版のメリット洗い出す
-    メモリー節約
-
-・概要に関連アプリのリンク
-
-・ヘルプ作成
-    MH-Portalの方で作業
-    ・MH-Portal に載せる ヘルプリンク
-
-・Windows版の差別化ポイント洗い出し
-
-・Feature
-    Gemini案
-        docs\plan\v1.1-features-and-desktop-differentiation-plan.md
-        済 1. セルコメント機能               → 自分案
-        済 2A. 最前面固定 (Always on Top)    → 自分案
-        済 2B. 最近開いたファイル＆フォルダで開く デスクトップのみ
-        済 3. 履歴・メタデータ＆Live Tail フローティング化 → 自分案
-
-
-    自分案
-        1.0に含める
-            済・スキーマとヘルプとアバウトに反映
-            済・マーカー のみをORで選べるように
-            済・条件付き書式(スタイル)の編集
-            済・サイドパネルの幅
-            済・マウスフロートコメント表示(クリック不要)、コメントリスト(履歴ウィンドウと同じタブ)
-            済・コメント書き込み機能
-            済・ラインジャンプ 検索の右
-            済・編集ロック、データロック(メタデータのみOK)
-            済・ショートカット
-                済・Ctrl+F 検索、フィルターCtrl+G
-                済・スタイルの太字、斜体のショートカット
-            済・スマホ表示
-                デフォルトで履歴ウィンドウでてて見えない
-                サンプルのメタデータのコメントが日本語
-                右下のリンクは閉じた状態で
-                サンプルが固定列 スマホで操作不明になる 固定列なしをサンプル
-                ステータスバーが見えない
-                iPhoneでスタイルが見えない
-        デスクトップ版のみ
-            済・最前面表示
-            済・フローティングウィンドウは、デスクトップ版のみ
-            済・デスクトップ版は、履歴・メタデータパネル、Live Tailフローティング対応、個別で最前面
 
 
 
 -- 保留 --
 
-・背景色に黄色が欲しい Excel互換？ → 保留
 ・デスクトップ版にもエクスプローラーあると便利だけど保留
 ・MetaTextの商標を将来取る？
 ・スキーマ定義エディタ
@@ -111,6 +130,7 @@
     企業でも個人でも導入の心理的ハードルがゼロなので広まりやすい
     万が一バズって「そろそろ防衛したいな」と思ったら、その時点で新バージョンからライセンス変更することもできる
 
+-- 済 --
 
 
 
