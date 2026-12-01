@@ -1,0 +1,60 @@
+・Visual Studio Marketplace 確認
+    apps/vscode/README.md
+    apps/vscode/CHANGELOG.md
+    apps/vscode/LICENSE
+    apps/vscode/package.json
+    apps/vscode/package.nls.json
+
+    metatext-editor\apps\vscode\media
+    apps/vscode/README.md から参照
+        ![...](media/...)
+    pnpm.cmd package:vsix を実行すれば VSIX に同梱されます。        
+    > cd metatext-editor
+    > pnpm.cmd package:vsix
+
+    →  GitHub
+
+・GIF動画作成する
+    ScreenToGif
+    横幅 800px〜1000px 程度・FPS 10〜15・容量 2〜3MB以内
+
+    1280x720
+    ダークモード
+
+    VS Code Extensionなし起動
+
+& "C:\Users\maedashingo\AppData\Local\Programs\Microsoft VS Code\Code.exe" --user-data-dir="C:\tmp\code\vscode-clean" --extensions-dir="C:\tmp\code\vscode-ext" --locale=en
+
+    ※
+    PowerShellでプログラムのパスをダブルクォーテーション（"）で囲んで実行する場合は、先頭に呼び出し演算子 & をつける必要があります（& がないと、ただの文字列として解釈されてしまい構文エラーになります）。
+
+    GIF動画作成する
+
+    VSIX (Visual Studio Marketplace
+        ・VS Code マーケットプレイス
+        ・VS Marketplaces CSV,TSV,Log,jsonl ヒットするよう調整
+
+---------------------------------------
+Microsoft Store
+    MSIX (Microsoft Store)
+        MS Store
+        npm install @microsoft/winappcli --save-dev
+
+---------------------------------------
+BOOTH版
+    EXEビルド
+    readme.txt
+    readme_ja.txt
+
+---------------------------------------
+スキーマに変更がある場合は再申請
+
+・SchemaStore に登録 2026/11/29 承認待ち → 11/30 承認
+    → docs\plan\json.schemastore.org
+    json.schemastore.org
+
+    https://mahorobalab.github.io/metatext-spec/
+    に
+    https://mahorobalab.github.io/metatext-editor/app/
+    追加 → 下にある
+

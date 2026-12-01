@@ -1,0 +1,19 @@
+MSIX Dev版
+
+インストール手順
+
+自己署名の MSIX は、そのままではインストールできません。先に証明書を信頼させる必要があります。
+
+PowerShell を管理者として開き、metatext-editor ディレクトリで証明書をインポートします。
+powershell
+Import-Certificate -FilePath dist\MetaTextEditor-dev.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+dist\MetaTextEditor_1.0.1.0.msix をダブルクリックして、「インストール」を押します。コマンドで入れる場合は、次のとおりです。
+powershell
+Add-AppxPackage dist\MetaTextEditor_1.0.1.0.msix
+
+インストールすると、スタートメニューに「MetaText Editor」が出ます。
+
+注意点
+-SelfSign は実行のたびに新しい証明書を作ります。作り直したら、2 回目以降も手順 1 で .cer をインポートし直してください。
+同じ version の MSIX を再インストールするときは、先に既存のものをアンインストールしてください。バージョンを上げたものを上書きインストールするなら不要です。
+Store に出す MSIX は、署名なしの pnpm.cmd package:msix で作ります。この -SelfSign 版は手元の確認用です。

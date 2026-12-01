@@ -1,6 +1,6 @@
 {
   "name": "@metatext-editor/desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,7 @@
     "build": "vite build",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
+    "tauri:msi": "tauri build --config src-tauri/tauri.msi.conf.json",
     "typecheck": "tsc --noEmit",
     "test": "echo \"no tests in desktop\""
   },

@@ -1,0 +1,114 @@
+===============================
+★★★ バージョンを変更する ★★★
+apps/desktop/package.json
+
+apps/vscode/package.json VSIXのみ
+===============================
+
+機能の変更がなくとも実装が変わったら x.x.? の最後の値を上げる
+
+すべて以下に出力される
+metatext-editor\dist
+
+■ Windows .exe 版 ※ローカル起動 BOOTH用
+
+    > cd metatext-editor
+    > pnpm.cmd build:desktop
+
+    apps\desktop\src-tauri\target\release\MetaTextEditor.exe
+
+    ※ BOOTHに出す場合は、各言語のreadme.text を用意してZIPに含める
+
+■ VSIX Visual Studio Marketplace版
+
+    ※ バージョン管理の番号が他とは違うので確認
+
+    > cd metatext-editor
+    > pnpm.cmd package:vsix
+
+    Ex:
+    metatext-editor\dist\metatext-editor-1.0.0.vsix
+
+■ MSIX Microsoft Store版
+
+    # Store 提出用（未署名）。exe のビルド、version 同期、パッケージ化まで一括
+    > cd metatext-editor
+    > pnpm.cmd package:msix
+
+    Ex:
+    metatext-editor\dist\MetaTextEditor_1.0.0.0.msix
+
+    
+    □ ローカルでインストールを試す用（自己署名）
+    > cd metatext-editor
+
+    # ビルド〜署名〜インストールまで全部
+    pnpm.cmd package:msix:dev
+
+    # ビルド済み exe を使って、署名〜インストールだけ試す
+    pnpm.cmd package:msix:dev -- -SkipBuild
+
+
+    xxx
+    > cd ..\
+    > powershell -ExecutionPolicy Bypass -File scripts\build-msix.ps1 -SelfSign
+
+
+
+■ MSI Windowsインストーラー版 (将来的)
+
+    > cd metatext-editor
+    > pnpm.cmd package:msi
+
+    Ex: 8個自動的にできる
+    metatext-editor/dist/MetaText Editor_1.0.0_x64_zh-TW.msi
+    metatext-editor/dist/MetaText Editor_1.0.0_x64_de-DE.msi
+    metatext-editor/dist/MetaText Editor_1.0.0_x64_en-US.msi
+    metatext-editor/dist/MetaText Editor_1.0.0_x64_es-ES.msi
+    metatext-editor/dist/MetaText Editor_1.0.0_x64_fr-FR.msi
+    metatext-editor/dist/MetaText Editor_1.0.0_x64_ja-JP.msi
+    metatext-editor/dist/MetaText Editor_1.0.0_x64_ko-KR.msi
+    metatext-editor/dist/MetaText Editor_1.0.0_x64_zh-CN.msi
+
+    ※ アプリの対応言語を増やしたら変更する必要がある → 8ファイル出来上がる
+    metatext-editor\apps\desktop\src-tauri\tauri.msi.conf.json
+
+    ※ Claudeさん説明
+    Tauri の WiX は、1 つの .msi で複数言語を切り替える形式には対応していません。
+    言語ごとに別ファイルになります。
+    インストールしたアプリ本体の言語は、アプリ側の多言語対応で決まります。
+    インストーラーの言語とは別です。
+    設定は tauri.msi.conf.json の language 配列で、言語を増減できます。
+
+
+
+
+---- 以下は参考情報 ----
+
+===============================================================================
+# 1. apps/desktop/package.json の "version" を編集
+# 2. ビルド（exe の version が自動で揃う）
+pnpm.cmd build:desktop
+# 3. MSIX も同じ version で作る（-Version 省略可）
+powershell -ExecutionPolicy Bypass -File scripts\build-msix.ps1 -IdentityName "C5312704.MetaTextEditor" -Publisher "CN=E1B3D065-DC01-4A55-9BF6-B8AA00292276" -PublisherDisplayName "まほろばラボ"
+===============================================================================
+
+# Store 提出用（未署名。Partner Center の Product identity の値を指定）
+powershell -ExecutionPolicy Bypass -File scripts\build-msix.ps1 `
+-IdentityName "<Package/Identity/Name>" -Publisher "<CN=...>" -PublisherDisplayName "<表示名>" -Version 1.0.1.0
+
+# exe を再ビルドせず MSIX だけ作り直す
+... -SkipBuild
+
+# ローカルでインストールを試す用（自己署名）
+> cd metatext-editor
+> powershell -ExecutionPolicy Bypass -File scripts\build-msix.ps1 -SelfSign
+
+-Publisher は、Partner Center の画面にある Package/Identity/Publisher の値です。Microsoft が発行者(あなたのアカウント)ごとに割り当てた ID で、CN= で始まります。値は CN=E1B3D065-DC01-4A55-9BF6-B8AA0029… と途中で切れて見えています。末尾が見えないので、右側のコピーアイコンでコピーしてください。
+
+> cd metatext-editor
+> powershell -ExecutionPolicy Bypass -File scripts\build-msix.ps1 `
+    -IdentityName "C5312704.MetaTextEditor" `
+    -Publisher "CN=E1B3D065-DC01-4A55-9BF6-B8AA00292276" `
+    -PublisherDisplayName "まほろばラボ" `
+    -Version 1.0.0.0

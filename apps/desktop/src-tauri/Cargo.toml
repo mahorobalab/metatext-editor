@@ -1,6 +1,6 @@
 [package]
 name = "metatext-editor"
-version = "1.0.0"
+version = "1.0.1"
 description = "MetaText Editor Desktop App"
 authors = ["MahorobaLab"]
 edition = "2021"

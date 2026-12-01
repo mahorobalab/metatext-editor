@@ -1,0 +1,20 @@
+Exe のバージョンは、基本的に tauri.conf.json の "version" で決まります。
+ただし、同じ 1.0.0 が 3 か所にあり、揃えて変える運用が安全です。
+
+ファイル	                            場所	役割
+apps/desktop/src-tauri/tauri.conf.json	5行目   "version"	Tauri が使う正式なバージョン(exe のファイルプロパティなどに反映)
+apps/desktop/src-tauri/Cargo.toml	    3行目   version	Rust クレートのバージョン
+apps/desktop/package.json	            3行目   "version"	pnpm パッケージのバージョン
+
+tauri.conf.json にバージョンがあるときは、それが優先されます。あとで食い違いが出ないよう、
+3 つとも同じ値にしておくと安全です。
+
+MSIX との関係
+
+MSIX のバージョンは別物で、-Version オプションで指定します。
+形式は x.y.z.0 の 4 桁です。exe のバージョンを 1.0.1 にしたら、
+MSIX は -Version 1.0.1.0 にして揃えるのがおすすめです。
+
+↓
+★★★
+apps/desktop/package.json を正とする運用にする → _BUILD.txt
