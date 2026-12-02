@@ -857,6 +857,7 @@ export function activate(context: vscode.ExtensionContext): void {
   };
   context.subscriptions.push(
     vscode.window.registerCustomEditorProvider(MetaTextEditorProvider.viewType, provider, editorOpts),
+    vscode.window.registerCustomEditorProvider('metatext.optionalEditor', provider, editorOpts),
     vscode.window.registerCustomEditorProvider('metatext.bundleEditor', provider, editorOpts),
     vscode.window.registerFileDecorationProvider({
       provideFileDecoration(uri: vscode.Uri): vscode.FileDecoration | undefined {
@@ -903,7 +904,9 @@ export function activate(context: vscode.ExtensionContext): void {
       }
       const targetViewType = lowerPath.endsWith('.metatext.zip')
         ? 'metatext.bundleEditor'
-        : MetaTextEditorProvider.viewType;
+        : lowerPath.endsWith('.jsonl') || lowerPath.endsWith('.ndjson') || lowerPath.endsWith('.log')
+          ? 'metatext.optionalEditor'
+          : MetaTextEditorProvider.viewType;
       await vscode.commands.executeCommand('vscode.openWith', targetUri, targetViewType);
     }),
   );

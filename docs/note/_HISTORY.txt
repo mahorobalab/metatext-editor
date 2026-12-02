@@ -1,7 +1,9 @@
-Date        Version Target
-2026/11/30  1.0.0   VSIX
-2026/12/01  1.0.1   MSIX
-2026/12/01  1.0.1   EXE
+Date        Version Summary
+2026/11/30  1.0.0   VSIX  
+2026/12/??  1.0.1   MSIX, EXE build 
+                    CSV, TSV default
+
+
 
 
 
